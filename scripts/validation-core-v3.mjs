@@ -228,7 +228,7 @@ export function runPortableValidation() {
     check('V3_HOME_CSS_ACCESSIBILITY', /:focus-visible/.test(homeCss) && /prefers-reduced-motion/.test(homeCss) && /@media/.test(homeCss), 'Homepage focus, reduced-motion and responsive controls preserved.');
     check('V3_EVIDENCE_DISCLOSURES', /30 SYNTHETIC RECORDS/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
       /not a Jira screenshot/.test(home.text) && /ten-case fictional Atlassian layer and eight-case foundation are separate/.test(home.text) &&
-      /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text) && /Each identifies its fictional scenario or synthetic data and the evidence supporting its results/.test(home.text),
+      /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text) && /Each states its own fictional or synthetic scope, decisions and supporting evidence/.test((one(home.nodes, n => n.tag === 'section' && n.attrs.id === 'work')?.text ?? '').replace(/\s+/g, ' ')),
     'Three illustrations and work samples retain their synthetic/local qualifications and distinct evidence sets.');
     check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'BigQuery Data Skill Badge', 'Databricks'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
@@ -262,9 +262,9 @@ export function runPortableValidation() {
     }), 'Clearly labeled page outlines use existing fragments in the intended order.');
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
-    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && routeOf(opening[0], 'index.html') === '/irw/' &&
-      /Read the implementation-readiness case/.test(opening[0].text) && opening[1].attrs.href === '#work' && /on this page/.test(opening[1].text),
-    'Opening action opens the flagship; secondary action explicitly stays on this page.');
+    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === '#independent-work' &&
+      /Explore delivered work/.test(opening[0].text) && opening[1].attrs.href === '#work' && /on this page/.test(opening[1].text),
+    'Opening action opens delivered work; secondary action explicitly stays on this page.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
       return links.filter(a => routeOf(a, 'index.html') === routePaths[i]).length === 2 &&

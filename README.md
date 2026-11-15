@@ -1,3 +1,11 @@
+# Tyler Windes — delivered-work portfolio
+
+The homepage foregrounds actual consulting, delivered document/search and photography tools, and the separate advisory contribution to a released app. Existing public demonstrations remain three projects; IRW stays within PORT-0002 with ten Atlassian UAT cases distinct from eight foundation cases. No private tool data/source, client names or new project metrics are included.
+
+This repository contains the reviewed website source. Existing build, validation, recovery and evidence controls remain. The opening-action regression expectation changes to the real delivered-work anchor; assertions and case count are retained.
+
+## Existing source/build instructions
+
 # Tyler Windes Portfolio - Three Project Site
 
 Source for [tyler-windes.com](https://tyler-windes.com/), a published static portfolio that brings three related work samples into one consistent project path.

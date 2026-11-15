@@ -329,3 +329,8 @@ em{font-family:var(--display);font-weight:400}
  .case-actions .case-primary { border: 1px solid #17211c; background: #fff; color: #17211c; }
  .feature-actions .case-source, .feature-copy .case-name a { color: #17211c; }
 }
+
+/* Delivered-work evidence precedes the retained public demonstrations. */
+.delivered-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:1rem}.delivered-cards article{border-top:2px solid currentColor;padding-top:1rem}.delivered-cards h3{font-size:1.35rem;line-height:1.25}.delivered-cards .overline{font-size:.7rem;letter-spacing:.08em}.delivered-cards p{overflow-wrap:anywhere}
+@media(max-width:768px){.delivered-cards{grid-template-columns:1fr}}
+@media print{.delivered-cards{display:block}.delivered-cards article{break-inside:avoid}}
