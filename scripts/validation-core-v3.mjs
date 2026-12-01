@@ -263,8 +263,8 @@ export function runPortableValidation() {
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
     check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === '#independent-work' &&
-      /Explore delivered work/.test(opening[0].text) && opening[1].attrs.href === '#work' && /on this page/.test(opening[1].text),
-    'Opening action opens delivered work; secondary action explicitly stays on this page.');
+      /Explore delivered work/.test(opening[0].text) && opening[1].attrs.href === '#work' && /Explore case studies/.test(opening[1].text),
+    'Opening actions link directly to delivered work and case studies on this page.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
       return links.filter(a => routeOf(a, 'index.html') === routePaths[i]).length === 2 &&
