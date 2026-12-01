@@ -8,7 +8,11 @@ import { join, relative } from 'node:path';
 import { projectRoot, runPublicationValidation } from './validation-core.mjs';
 
 const ORIGIN = 'https://tyler-windes.com';
-const IMAGE = `${ORIGIN}/assets/irw-social-preview.png`;
+const HOME_IMAGE = 'assets/portfolio-social-preview.png';
+const INTEGRATION_IMAGE = 'assets/integration-reliability-social-preview.png';
+const IRW_PDF = 'assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf';
+const IRW_EXHIBIT = '../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf#page=4';
+const RUNBOOK_EXHIBIT = 'https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/docs/SUPPORT_RUNBOOK.md#incident-2--service-unavailable-exhaustion-followed-by-replay';
 const PROFILE = 'https://github.com/Tyler-Windes';
 const LINKEDIN = 'https://www.linkedin.com/in/tylerwindes';
 const REPOSITORIES = [
@@ -18,14 +22,31 @@ const REPOSITORIES = [
 ];
 const CASES = ['irw/index.html', 'projects/workflow-intake-analysis.html', 'projects/saas-integration-reliability-support-troubleshooting.html'];
 const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html'];
+const DOWNLOADS = [
+  [0, 'evidence/uat-cases-results.csv', 9862, '77CA4079582A96A82393D9CB2AB560F732ECE177081A033023649B31DCDD9145'],
+  [0, 'evidence/defect-retests.csv', 2899, 'EF35EF87BB231FB3325AA03B19553893773BC7CBE9F44A82298095AE74161594'],
+  [1, 'reports/examples/sql/summary_metrics.csv', 246, '4E7A3F4ED8F7BE119BCD91C3F11E88AA5109EA69BF4452959468ECB1FE9561EE'],
+  [1, 'reports/examples/sql/review_required_records.csv', 595, '939EA6830AA2BE9A39497FC0DE844027100FFBE7F83363EE2526CFC82AFC20AD'],
+  [2, 'evidence/structured-execution-trace.jsonl', 17162, '12B4367F65AC15B80AD98CC035A2A93FE6B47C67943D91B12C7997A3480601A3'],
+];
+const EVIDENCE_REVISIONS = [
+  'e2663e0b951baf0ac4d059975264867bb2ea7a78',
+  '8beb564837c14ddb263dfb3eb17c143189740be2',
+  '3e982233b4df0029614068d9ebe21409580ae608',
+];
+const exhibitUrl = (caseIndex, file) => REPOSITORIES[caseIndex] + '/blob/' + EVIDENCE_REVISIONS[caseIndex] + '/' + file;
+const RECONCILIATION_EXHIBIT = exhibitUrl(2, 'evidence/execution-and-reconciliation.json');
+const evidenceFile = source => source.split('/').at(-1);
 const STATIC = ['.nojekyll', ...HTML, 'assets/favicon.svg', 'assets/irw-social-preview.png',
-  'assets/social-preview-1200x630.png', 'assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf', 'homepage.css', 'styles.css', 'robots.txt', 'sitemap.xml'].sort();
+  'assets/social-preview-1200x630.png', IRW_PDF, HOME_IMAGE, INTEGRATION_IMAGE,
+  ...DOWNLOADS.map(([, source]) => 'assets/evidence/' + evidenceFile(source)), 'homepage.css', 'styles.css', 'robots.txt', 'sitemap.xml'].sort();
 export const replacements = Object.freeze({
   ASCII_DASHES_ON_REFRESHED_SURFACES: 'V3_UTF8_TEXT_INTEGRITY',
   STATIC_SOURCE_SET: 'V3_STATIC_SOURCE_SET',
   BUILD_FILE_SET: 'V3_BUILD_FILE_SET',
   BUILD_MANIFEST_TOPOLOGY: 'V3_MANIFEST_TOPOLOGY',
   PAGE_METADATA_INDEX_HTML: 'V3_HOME_METADATA',
+  PAGE_METADATA_PROJECTS_SAAS_INTEGRATION_RELIABILITY_SUPPORT_TROUBLESHOOTING_HTML: 'V3_INTEGRATION_METADATA',
   PAGE_ACCESSIBILITY_INDEX_HTML: 'V3_HOME_ACCESSIBILITY',
   HOME_THREE_PROJECTS: 'V3_THREE_PROJECTS',
   IRW_SCOPE_BOUNDARY: 'V3_IRW_SCOPE',
@@ -117,7 +138,7 @@ export function runPortableValidation() {
       }
       check('V3_LEGACY_COVERAGE', legacy.check_count === 119 && new Set(legacy.checks.map(c => c.id)).size === 119 &&
         Object.keys(replacements).every(key => legacy.checks.some(c => c.id === key)) && legacy.checks.some(c => c.id === 'PACKAGE_WORKFLOW'),
-      '119 fresh legacy results accounted for; Fourteen exact layout/navigation/access replacements and one migrated package binding; authenticated access remains explicitly labeled.');
+      '119 fresh legacy results accounted for; fifteen exact layout, navigation, access and social-preview replacements and one migrated package binding; authenticated access remains explicitly labeled.');
     } catch (error) {
       // Missing/malformed inputs must not reuse a previous successful report.
       check('V3_LEGACY_EXECUTION', false, error.message);
@@ -133,13 +154,13 @@ export function runPortableValidation() {
 
     const source = [...files('src').map(p => p.slice(4)), ...files('assets')];
     const built = files('dist').map(p => p.slice(5));
-    check('V3_STATIC_SOURCE_SET', same(source, STATIC), 'Exactly 15 approved files, including homepage.css: ' + JSON.stringify(source));
-    check('V3_BUILD_FILE_SET', same(built, STATIC), 'Exactly the same 15 files in dist: ' + JSON.stringify(built));
+    check('V3_STATIC_SOURCE_SET', same(source, STATIC), 'Exactly 22 approved static files: ' + JSON.stringify(source));
+    check('V3_BUILD_FILE_SET', same(built, STATIC), 'Exactly the same 22 files in dist: ' + JSON.stringify(built));
     const manifest = json('validation/build-manifest.json');
     check('V3_MANIFEST_TOPOLOGY', manifest.schema_version === '1.0.0' &&
       manifest.build_mode === 'DeterministicThreeProjectSiteBaseUrlGeneration' && manifest.site_base_url === ORIGIN &&
       manifest.output_root === 'dist' && same(manifest.source_roots ?? [], ['src', 'assets']) &&
-      manifest.file_count === 15 && same((manifest.entries ?? []).map(e => e.relative_path), STATIC),
+      manifest.file_count === STATIC.length && same((manifest.entries ?? []).map(e => e.relative_path), STATIC),
     'Exact file set/count, no duplicates, authorized origin and deterministic build mode.');
     const entryByPath = new Map((manifest.entries ?? []).map(e => [e.relative_path, e]));
     for (const p of STATIC) {
@@ -172,7 +193,7 @@ export function runPortableValidation() {
     const home = docs.get('index.html');
     const meta = (key, attr = 'name') => one(select(home, 'meta'), n => n.attrs[attr] === key)?.attrs.content;
     const title = one(select(home, 'title'), () => true)?.text;
-    const alt = 'Tyler Windes - Implementation Readiness Workspace, a synthetic case study';
+    const alt = 'Tyler Windes portfolio: technical implementation and business systems analysis';
     const irwLinks = select(docs.get('irw/index.html'), 'a');
     check('V3_IRW_COMPANION_ACCESS',
       !!one(irwLinks, n => n.attrs.href === 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM' && n.text.trim() === 'Read the Atlassian case study - no sign-in') &&
@@ -181,7 +202,17 @@ export function runPortableValidation() {
       !!one(irwLinks, n => n.attrs.href === REPOSITORIES[0]),
     'Primary HTML case retains foundation link and distinguishes exact no-login reader, portable PDF and secondary authenticated workspace.');
 
-    const png = bytes('dist/assets/irw-social-preview.png');
+    function matchingSocialPreview(doc, image, altText) {
+      const findMeta = (name, attr = 'name') => one(select(doc, 'meta'), n => n.attrs[attr] === name)?.attrs.content;
+      const url = ORIGIN + '/' + image;
+      const output = bytes('dist/' + image);
+      return findMeta('og:image', 'property') === url &&
+        findMeta('og:image:width', 'property') === '1200' && findMeta('og:image:height', 'property') === '630' &&
+        findMeta('og:image:alt', 'property') === altText && findMeta('twitter:card') === 'summary_large_image' &&
+        findMeta('twitter:image') === url && findMeta('twitter:image:alt') === altText &&
+        output.length >= 24 && output.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) &&
+        output.toString('ascii', 12, 16) === 'IHDR' && output.readUInt32BE(16) === 1200 && output.readUInt32BE(20) === 630;
+    }
     check('V3_HOME_METADATA', one(select(home, 'html'), n => n.attrs.lang === 'en') &&
       /Technical Implementation Consultant/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
       /width=device-width/.test(meta('viewport') ?? '') && meta('robots') === 'index, follow' &&
@@ -189,14 +220,24 @@ export function runPortableValidation() {
       meta('og:description', 'property') === meta('description') &&
       one(select(home, 'link'), n => n.attrs.rel === 'canonical')?.attrs.href === `${ORIGIN}/` &&
       meta('og:type', 'property') === 'website' && meta('og:url', 'property') === `${ORIGIN}/` &&
-      meta('og:title', 'property') === title && meta('og:image', 'property') === IMAGE &&
-      meta('og:image:width', 'property') === '1730' && meta('og:image:height', 'property') === '909' &&
-      meta('og:image:alt', 'property') === alt && meta('twitter:card') === 'summary_large_image' &&
-      meta('twitter:image') === IMAGE && meta('twitter:image:alt') === alt &&
-      one(select(home, 'link'), n => n.attrs.rel === 'icon')?.attrs.href === 'assets/favicon.svg' &&
-      png.length >= 24 && png.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) &&
-      png.toString('ascii', 12, 16) === 'IHDR' && png.readUInt32BE(16) === 1730 && png.readUInt32BE(20) === 909,
-    'Unique canonical and complete matching OG/Twitter metadata, with actual IRW image dimensions and synthetic alt text.');
+      meta('og:title', 'property') === title && matchingSocialPreview(home, HOME_IMAGE, alt) &&
+      one(select(home, 'link'), n => n.attrs.rel === 'icon')?.attrs.href === 'assets/favicon.svg',
+    'Homepage canonical, indexing and complete matching OG/Twitter metadata with actual 1200×630 portfolio image.');
+
+    const integration = docs.get(CASES[2]);
+    const integrationMeta = (key, attr = 'name') => one(select(integration, 'meta'), n => n.attrs[attr] === key)?.attrs.content;
+    const integrationUrl = ORIGIN + '/' + CASES[2];
+    check('V3_INTEGRATION_METADATA',
+      !!one(select(integration, 'html'), n => n.attrs.lang === 'en') &&
+      /width=device-width/.test(integrationMeta('viewport') ?? '') && integrationMeta('robots') === 'index, follow' &&
+      /synthetic local integration/i.test(integrationMeta('description') ?? '') &&
+      integrationMeta('og:description', 'property') === integrationMeta('description') &&
+      integrationMeta('og:type', 'property') === 'article' && integrationMeta('og:url', 'property') === integrationUrl &&
+      integrationMeta('og:title', 'property') === 'SaaS Integration Reliability & Support Troubleshooting' &&
+      one(select(integration, 'link'), n => n.attrs.rel === 'canonical')?.attrs.href === integrationUrl &&
+      one(select(integration, 'link'), n => n.attrs.rel === 'icon')?.attrs.href === '../assets/favicon.svg' &&
+      matchingSocialPreview(integration, INTEGRATION_IMAGE, 'SaaS Integration Reliability case study with retries, replay and reconciliation'),
+    'Integration canonical, indexing and complete matching OG/Twitter metadata with actual 1200×630 case image.');
 
     const ids = home.nodes.filter(n => 'id' in n.attrs).map(n => n.attrs.id);
     check('V3_HOME_ACCESSIBILITY', select(home, 'h1').length === 1 && new Set(ids).size === ids.length &&
@@ -270,18 +311,52 @@ export function runPortableValidation() {
       return links.filter(a => routeOf(a, 'index.html') === routePaths[i]).length === 2 &&
         links.some(a => a.attrs.href === REPOSITORIES[i] && /View .* evidence on GitHub/.test(tidy(a.text)));
     }), 'Each card offers a linked case label, a case action and a readable source action.');
-    const expectedArtifacts = [
-      ['irw/index.html', REPOSITORIES[0], ['evidence/uat-cases-results.csv', 'evidence/defect-retests.csv']],
-      ['projects/workflow-intake-analysis.html', REPOSITORIES[1], ['reports/examples/sql/summary_metrics.csv', 'reports/examples/sql/review_required_records.csv']],
-      ['projects/saas-integration-reliability-support-troubleshooting.html', REPOSITORIES[2], ['evidence/execution-and-reconciliation.json', 'evidence/structured-execution-trace.jsonl']],
+    const expectedArtifacts = DOWNLOADS.map(([caseIndex, file]) => [caseIndex, exhibitUrl(caseIndex, file)]);
+    expectedArtifacts.push([2, RECONCILIATION_EXHIBIT]);
+    check('V3_DIRECT_ARTIFACTS', expectedArtifacts.every(([caseIndex, url]) => {
+      const viewer = one(select(docs.get(CASES[caseIndex]), 'a'), a => a.attrs.href === url);
+      return viewer && !Object.hasOwn(viewer.attrs, 'download') && /^View .+ on GitHub \((?:CSV|JSON|JSONL)\)$/.test(viewer.text.trim());
+    }), 'Each of the six selected public evidence files has one clearly labeled version-pinned GitHub viewer.');
+    for (const [caseIndex, rawPath, expectedBytes, expectedSha] of DOWNLOADS) {
+      const name = evidenceFile(rawPath);
+      const asset = 'assets/evidence/' + name;
+      const landing = docs.get(CASES[caseIndex]);
+      const file = existsSync(absolute(asset)) ? bytes(asset) : null;
+      const served = existsSync(absolute('dist/' + asset)) ? bytes('dist/' + asset) : null;
+      const viewer = one(select(landing, 'a'), a => a.attrs.href === exhibitUrl(caseIndex, rawPath));
+      const link = one(select(landing, 'a'), a => a.attrs.href === '../' + asset && a.attrs.download === name);
+      const uses = [...docs.values()].flatMap(d => select(d, 'a')).filter(a => a.attrs.href === '../' + asset);
+      check('V3_DOWNLOAD_' + id(name),
+        file && served && file.length === expectedBytes && sha(file) === expectedSha && file.equals(served) &&
+        viewer && link && link.parent === viewer.parent && link.parent.tag === 'li' &&
+        uses.length === 1 && /^Download .+ \((?:CSV|JSONL)\)$/.test(link.text.trim()),
+        name + ': approved source bytes, exact build copy and one descriptive same-case download beside its GitHub viewer.');
+    }
+    const features = [
+      [CASES[0], IRW_EXHIBIT, 'See the failed test, correction and retest (PDF, p. 4)'],
+      [CASES[2], RUNBOOK_EXHIBIT, 'See the failed delivery and replay'],
     ];
-    check('V3_DIRECT_ARTIFACTS', expectedArtifacts.every(([p, repo, paths]) => paths.every(file => {
-      const matches = select(docs.get(p), 'a').filter(a => a.attrs.href === `${repo}/blob/main/${file}`);
-      return matches.length === 1 && /\((?:CSV|JSON|JSONL)\)/.test(matches[0].text);
-    })), 'Exactly one descriptive link to each of the six selected public evidence files.');
+    check('V3_FEATURED_EXHIBITS', features.every(([path, href, label]) => {
+      const doc = docs.get(path);
+      const hero = one(doc.nodes, n => hasClass(n, 'project-hero'));
+      const exhibit = one(doc.nodes, n => hasClass(n, 'featured-exhibit'));
+      const a = one(select(doc, 'a'), n => n.attrs.href === href && n.text.trim() === label);
+      const reconciliation = select(doc, 'a').filter(n => n.attrs.href === RECONCILIATION_EXHIBIT);
+      return hero && exhibit && a && under(exhibit, hero) && under(a, exhibit) &&
+        (path !== CASES[2] || (reconciliation.length === 1 && under(reconciliation[0], exhibit)));
+    }), 'Each opening case feature links to its exact page or incident anchor. Integration also links to final reconciliation.');
     const foundation = one(docs.get('irw/index.html').nodes, n => n.attrs.id === 'foundation-artifacts');
-    check('V3_ARTIFACT_CONTEXT', foundation && /eight-case platform-neutral model/.test(foundation.text) && /not the test records for the separate ten-case/.test(foundation.text),
-    'Public foundation files are not misrepresented as ten-case Atlassian test evidence.');
+    check('V3_ARTIFACT_CONTEXT', foundation && hasClass(foundation.parent, 'case-copy') && /eight-case platform-neutral model/.test(foundation.text) &&
+      /UAT-004 passed the assignment and reassignment check/.test(foundation.text) && /separate ten-case Jira and Confluence implementation/.test(foundation.text),
+    'Foundation assignment evidence is separate from the Atlassian dependency test.');
+    const readingNotes = select(docs.get(CASES[0]), 'dl').find(n => hasClass(n, 'evidence-reading-notes'));
+    const intakeArtifacts = one(docs.get(CASES[1]).nodes, n => n.attrs.id === 'validation-artifacts');
+    check('V3_EVIDENCE_READER_CONTEXT', readingNotes && under(readingNotes, foundation) &&
+      ['UAT-002 / DEF-001', 'ClarificationRequested', 'Recalculation returned it to Submitted',
+        'DEF-002 / UAT-007', 'allowed closure without a requester decision', 'corrected rule rejected that attempt',
+        'UAT-005', 'all four fields', 'contains no test of a Blocked transition with a field missing'].every(value => readingNotes.text.includes(value)) &&
+      intakeArtifacts && ['17 distinct findings', '20 observations', 'WF-005 (source CSV row 6)'].every(value => intakeArtifacts.text.includes(value)),
+    'Original evidence is paired with the reader notes on expected behavior, observed failures, retests and distinct intake totals.');
     check('V3_NO_EM_DASHES', HTML.every(p => !/\u2014|&mdash;?|&#0*8212;?|&#x0*2014;?/i.test(text(`src/${p}`) + text(`dist/${p}`))),
     'Site HTML and metadata contain no literal or encoded em dash.');
     const legacyRedirect = text('dist/projects/implementation-readiness-support-transition.html');
@@ -290,13 +365,8 @@ export function runPortableValidation() {
     'New internal links use the direct IRW route while the original legacy redirect remains available.');
 
     const prohibited = [], linkErrors = [];
-    const allowed = new Set([...REPOSITORIES, LINKEDIN, PROFILE, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
-      "https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/main/evidence/uat-cases-results.csv",
-      "https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/main/evidence/defect-retests.csv",
-      "https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/main/reports/examples/sql/summary_metrics.csv",
-      "https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/main/reports/examples/sql/review_required_records.csv",
-      "https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/main/evidence/execution-and-reconciliation.json",
-      "https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/main/evidence/structured-execution-trace.jsonl",
+    const allowed = new Set([...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
+      ...expectedArtifacts.map(([, url]) => url),
     ]);
     for (const [path, doc] of docs) {
       for (const n of doc.nodes) {
@@ -314,7 +384,11 @@ export function runPortableValidation() {
           let target = decodeURIComponent(url.pathname).slice(1);
           if (!target || target.endsWith('/')) target += 'index.html';
           const fragment = decodeURIComponent(url.hash.slice(1));
-          if (!built.includes(target) || (fragment && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) linkErrors.push(`${path}: missing ${value}`);
+          const pdfExhibit = path === CASES[0] && n.tag === 'a' && attribute === 'href' &&
+            value === IRW_EXHIBIT && target === IRW_PDF && fragment === 'page=4';
+          if (!built.includes(target) || (fragment && !pdfExhibit && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
+            linkErrors.push(path + ': missing ' + value);
+          }
         }
       }
     }

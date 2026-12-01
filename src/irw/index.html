@@ -48,7 +48,12 @@
         <a class="breadcrumb" href="../index.html#work">Back to selected work</a>
         <p class="eyebrow">Requirements - Jira - Confluence - UAT - Support</p>
         <h1 id="project-title">Implementation Readiness Workspace</h1>
-        <p class="hero-lead">In a fictional service-request workflow, I made requirements, ownership, testing and handoff decisions visible in Jira and Confluence. Failed tests stayed in the record until corrections were retested.</p>
+        <p class="hero-lead">In a fictional service-request workflow, I made requirements, ownership, testing and handoff decisions visible in Jira and Confluence. I kept the original failures alongside the passing retests.</p>
+        <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
+          <h2 id="featured-exhibit-title">Fixing a Jira dependency test</h2>
+          <p>Atlassian UAT-004 (IRW-82) failed because the test record misread the dependency. I checked both issues, updated the test references and descriptions to show that IRW-76 blocks IRW-75, and reran the test. I kept the original failure alongside the passing retest.</p>
+          <a class="text-link" href="../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf#page=4">See the failed test, correction and retest (PDF, p. 4)</a>
+        </aside>
         <div class="project-link-card" aria-labelledby="project-links-title">
           <div>
             <p class="project-context">Project records</p>
@@ -97,17 +102,25 @@
           <p>I first developed a platform-neutral implementation-readiness model. It defines intake, routing, readiness, transition, rollback, early-life support, and ownership handoff without tying the work to one product.</p>
           <p>I then applied the same capability area in a working Jira and Confluence workspace. IRW uses a separate ten-requirement and ten-test model to validate the Atlassian implementation.</p>
           <blockquote class="judgment-call"><p>The original eight validation cases test the platform-neutral model. The ten IRW cases test the Jira and Confluence implementation. I keep the two sets separate because they answer different questions.</p></blockquote>
+          <div class="artifact-links" id="foundation-artifacts">
+            <h3>Inspect the platform-neutral foundation</h3>
+            <p>These files document the eight-case platform-neutral model. In this set, UAT-004 passed the assignment and reassignment check. The separate ten-case Jira and Confluence implementation has its own UAT-004 dependency test (IRW-82), featured above.</p>
+            <h4>How to read the original CSV rows</h4>
+            <dl class="evidence-reading-notes">
+              <dt>UAT-002 / DEF-001: resubmitting after clarification</dt>
+              <dd><strong>Expected:</strong> Recalculate completeness and return to Submitted after the reporting period and exception-filter details are supplied. <strong>First run:</strong> A stale result kept the request in ClarificationRequested. <strong>Retest:</strong> Recalculation returned it to Submitted and the test passed.</dd>
+              <dt>DEF-002 / UAT-007: closing a request</dt>
+              <dd><strong>First run:</strong> The model allowed closure without a requester decision. <strong>Retest:</strong> The corrected rule rejected that attempt, sent a requester rejection back to InProgress for rework and allowed closure after explicit acceptance.</dd>
+              <dt>UAT-005: recording a blocker</dt>
+              <dd>The run rejected direct closure from Assigned and accepted the Blocked transition with all four fields: owner, reason, next action and next update. The record contains no test of a Blocked transition with a field missing.</dd>
+            </dl>
+            <ul>
+              <li><a href="https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/e2663e0b951baf0ac4d059975264867bb2ea7a78/evidence/uat-cases-results.csv">View foundation UAT results on GitHub (CSV)</a> <a href="../assets/evidence/uat-cases-results.csv" download="uat-cases-results.csv">Download foundation UAT results (CSV)</a></li>
+              <li><a href="https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/e2663e0b951baf0ac4d059975264867bb2ea7a78/evidence/defect-retests.csv">View foundation defect retests on GitHub (CSV)</a> <a href="../assets/evidence/defect-retests.csv" download="defect-retests.csv">Download foundation defect retests (CSV)</a></li>
+            </ul>
+          </div>
         </div>
-      
-        <div class="artifact-links" id="foundation-artifacts">
-          <h3>Inspect the platform-neutral foundation</h3>
-          <p>These files document the eight-case platform-neutral model. They are not the test records for the separate ten-case Jira and Confluence implementation.</p>
-          <ul>
-            <li><a href="https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/main/evidence/uat-cases-results.csv">View foundation UAT cases (CSV)</a></li>
-            <li><a href="https://github.com/Tyler-Windes/implementation-readiness-support-transition/blob/main/evidence/defect-retests.csv">View foundation defects and retests (CSV)</a></li>
-          </ul>
-        </div>
-</div>
+      </div>
     </section>
 
     <section class="section section-tinted case-section" id="problem" aria-labelledby="problem-title">
@@ -177,7 +190,7 @@
           <article class="decision-card">
             <p class="decision-number">UAT-004</p>
             <h3>Dependency interpretation</h3>
-            <p>A later test record used a stale interpretation of the intake-to-triage dependency. IRW-82 preserved the failure, correction, and passing retest from both linked issues.</p>
+            <p>Atlassian test UAT-004 used a stale interpretation of the intake-to-triage dependency. I corrected the test record in IRW-82, checked both linked issues and kept the failed result with the passing retest.</p>
           </article>
           <article class="decision-card">
             <p class="decision-number">UAT-006</p>

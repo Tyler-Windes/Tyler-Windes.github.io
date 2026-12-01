@@ -14,11 +14,13 @@
   <meta property="og:title" content="SaaS Integration Reliability &amp; Support Troubleshooting">
   <meta property="og:description" content="A synthetic local integration case study covering API contracts, mapping, idempotency, retries, dead letter, replay, reconciliation, and troubleshooting.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/projects/saas-integration-reliability-support-troubleshooting.html">
-  <meta property="og:image" content="{{SITE_BASE_URL}}/assets/social-preview-1200x630.png">
+  <meta property="og:image" content="{{SITE_BASE_URL}}/assets/integration-reliability-social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tyler Windes - Technical Consultant and Systems Analyst">
+  <meta property="og:image:alt" content="SaaS Integration Reliability case study with retries, replay and reconciliation">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{SITE_BASE_URL}}/assets/integration-reliability-social-preview.png">
+  <meta name="twitter:image:alt" content="SaaS Integration Reliability case study with retries, replay and reconciliation">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -46,6 +48,12 @@
         <p class="eyebrow">Synthetic local integration-reliability work sample</p>
         <h1 id="project-title">SaaS Integration Reliability &amp; Support Troubleshooting</h1>
         <p class="hero-lead">I tested repeated, out-of-order and failed account updates, recovery behavior and final-state reconciliation in a local integration.</p>
+        <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
+          <h2 id="featured-exhibit-title">From retry exhaustion to verified recovery</h2>
+          <p>In this synthetic local run, the target returned HTTP 503 on all three attempts for EVENT-0008. The workflow kept the failed delivery. After the simulated fault cleared, replay TRACE-0012 linked back to the failure and applied the update.</p>
+          <a class="text-link" href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/docs/SUPPORT_RUNBOOK.md#incident-2--service-unavailable-exhaustion-followed-by-replay">See the failed delivery and replay</a>
+          <p>The final reconciliation found three matching target records and zero exceptions. <a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/execution-and-reconciliation.json">View final reconciliation on GitHub (JSON)</a>.</p>
+        </aside>
         <div class="project-link-card" aria-labelledby="integration-links-title"><div><p class="project-context">Project proof</p><h2 id="integration-links-title">Review the executable evidence behind the case study</h2></div><div class="project-link-list"><a class="button button-primary" href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting">View repository</a><a class="text-link" href="../index.html#work">Compare selected work <span aria-hidden="true">→</span></a></div></div>
         <dl class="project-facts">
           <div><dt>Local implementation</dt><dd>Python reference orchestrator</dd></div>
@@ -74,8 +82,7 @@
           <h3>Inspect the local execution evidence</h3>
           <p>These files contain the synthetic local run results and trace records. They do not describe a customer system or live n8n execution.</p>
           <ul>
-            <li><a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/main/evidence/execution-and-reconciliation.json">Inspect execution and reconciliation results (JSON)</a></li>
-            <li><a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/main/evidence/structured-execution-trace.jsonl">Inspect the execution trace (JSONL)</a></li>
+            <li><a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl">View execution trace on GitHub (JSONL)</a> <a href="../assets/evidence/structured-execution-trace.jsonl" download="structured-execution-trace.jsonl">Download the execution trace (JSONL)</a></li>
           </ul>
         </div>
 </div></section>

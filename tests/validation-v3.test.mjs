@@ -56,7 +56,13 @@ function record(name, root, outcome, start) {
 // not come from the implementation's replacement table or validation helpers.
 const scenarios = [
   ['npm-wrong-canonical', 'npm', r => edit(r, 'src/index.html', 'rel="canonical" href="{{SITE_BASE_URL}}/"', 'rel="canonical" href="{{SITE_BASE_URL}}/wrong/"'), 'V3_HOME_METADATA'],
-  ['npm-wrong-social', 'npm', r => edit(r, 'src/index.html', 'property="og:image" content="{{SITE_BASE_URL}}/assets/irw-social-preview.png"', 'property="og:image" content="{{SITE_BASE_URL}}/assets/social-preview-1200x630.png"'), 'V3_HOME_METADATA'],
+  ['npm-wrong-social', 'npm', r => edit(r, 'src/index.html', 'property="og:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png"', 'property="og:image" content="{{SITE_BASE_URL}}/assets/social-preview-1200x630.png"'), 'V3_HOME_METADATA'],
+  ['integration-wrong-social', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', 'name="twitter:image" content="{{SITE_BASE_URL}}/assets/integration-reliability-social-preview.png"', 'name="twitter:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png"'), 'V3_INTEGRATION_METADATA'],
+  ['corrupt-exhibit', 'source', r => writeFileSync(join(r, 'assets/evidence/uat-cases-results.csv'), 'corrupt'), 'V3_DOWNLOAD_UAT_CASES_RESULTS_CSV'],
+  ['wrong-exhibit-pair', 'source', r => edit(r, 'src/irw/index.html', 'download="uat-cases-results.csv"', 'download="defect-retests.csv"'), 'V3_DOWNLOAD_UAT_CASES_RESULTS_CSV'],
+  ['wrong-pdf-exhibit-page', 'source', r => edit(r, 'src/irw/index.html', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=4', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=5'), 'V3_LINKS_AND_ASSETS'],
+  ['missing-blocker-coverage-limit', 'source', r => edit(r, 'src/irw/index.html', 'The record contains no test of a Blocked transition with a field missing.', 'The test rejected a Blocked transition with a field missing.'), 'V3_EVIDENCE_READER_CONTEXT'],
+  ['wrong-runbook-exhibit-anchor', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', '#incident-2--service-unavailable-exhaustion-followed-by-replay', '#incident-3'), 'V3_LINKS_AND_ASSETS'],
   ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes designs and builds'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes designs and builds','Tyler Windes designs and builds Amkha')); }, 'V3_HOME_METADATA'],
   ['extra-source-file', 'source', r => writeFileSync(join(r, 'src/unapproved.txt'), 'unexpected'), 'V3_STATIC_SOURCE_SET'],
   ['missing-source-stylesheet', 'source', r => rmSync(join(r, 'src/homepage.css')), 'V3_STATIC_SOURCE_SET'],
@@ -85,7 +91,7 @@ const scenarios = [
   ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="irw/">Implementation readiness', 'href="#work">Implementation readiness'), 'V3_PRIMARY_NAVIGATION'],
   ['navigation-wrong-current', 'source', r => edit(r, 'src/irw/index.html', 'aria-current="page"', 'aria-current="step"'), 'V3_PRIMARY_NAVIGATION'],
   ['artifact-context-confusion', 'source', r => edit(r, 'src/irw/index.html', 'eight-case platform-neutral model', 'ten-case Atlassian test run'), 'V3_ARTIFACT_CONTEXT'],
-  ['artifact-file-removed', 'source', r => edit(r, 'src/projects/workflow-intake-analysis.html', '/blob/main/reports/examples/sql/summary_metrics.csv', '/blob/main/reports/examples/sql/missing.csv'), 'V3_DIRECT_ARTIFACTS'],
+  ['artifact-file-removed', 'source', r => edit(r, 'src/projects/workflow-intake-analysis.html', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/summary_metrics.csv', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/missing.csv'), 'V3_DIRECT_ARTIFACTS'],
   ['encoded-em-dash', 'source', r => edit(r, 'src/index.html', '</body>', '<p>Unsupported punctuation &mdash; test.</p></body>'), 'V3_NO_EM_DASHES'],
   ['arbitrary-github-file', 'source', r => edit(r, 'src/index.html', '</body>', '<a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/main/unapproved.txt">Unapproved file</a></body>'), 'V3_LINKS_AND_ASSETS'],
 ];
