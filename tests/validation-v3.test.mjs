@@ -60,7 +60,12 @@ const scenarios = [
   ['integration-wrong-social', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', 'name="twitter:image" content="{{SITE_BASE_URL}}/assets/integration-reliability-social-preview.png"', 'name="twitter:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png"'), 'V3_INTEGRATION_METADATA'],
   ['corrupt-exhibit', 'source', r => writeFileSync(join(r, 'assets/evidence/uat-cases-results.csv'), 'corrupt'), 'V3_DOWNLOAD_UAT_CASES_RESULTS_CSV'],
   ['wrong-exhibit-pair', 'source', r => edit(r, 'src/irw/index.html', 'download="uat-cases-results.csv"', 'download="defect-retests.csv"'), 'V3_DOWNLOAD_UAT_CASES_RESULTS_CSV'],
-  ['wrong-pdf-exhibit-page', 'source', r => edit(r, 'src/irw/index.html', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=4', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=5'), 'V3_LINKS_AND_ASSETS'],
+  ['wrong-readiness-exhibit-anchor', 'source', r => edit(r, 'src/irw/index.html', 'evidence.html#failure-and-retest', 'evidence.html#missing'), 'V3_LINKS_AND_ASSETS'],
+  ['search-fallback-unwired', 'source', r => edit(r, 'src/work/document-search/index.html', 'id="search-interface" hidden', 'id="search-interface"'), 'V3_SEARCH_FALLBACK'],
+  ['retargeted-retest-pdf-page', 'source', r => edit(r, 'src/irw/index.html', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=4', 'IRW_Case_Study_and_Selected_Evidence.pdf#page=5'), 'V3_LINKS_AND_ASSETS'],
+  ['unapproved-search-script', 'source', r => edit(r, 'src/work/document-search/index.html', '</body>', '<script src="unapproved.js"></script></body>'), 'V3_STATIC_ONLY'],
+  ['corrupted-signed-scan', 'source', r => writeFileSync(join(r, 'src/work/document-search/records/GR-0417.pdf'), 'invalid scan'), 'V3_SEARCH_SOURCE_RECORDS_GR_0417_PDF'],
+  ['private-resume-contact', 'source', r => edit(r, 'src/resume/index.html', '</main>', '<p>private@example.test</p></main>'), 'V3_PUBLIC_RESUME'],
   ['missing-blocker-coverage-limit', 'source', r => edit(r, 'src/irw/index.html', 'The record contains no test of a Blocked transition with a field missing.', 'The test rejected a Blocked transition with a field missing.'), 'V3_EVIDENCE_READER_CONTEXT'],
   ['wrong-runbook-exhibit-anchor', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', '#incident-2--service-unavailable-exhaustion-followed-by-replay', '#incident-3'), 'V3_LINKS_AND_ASSETS'],
   ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes designs and builds'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes designs and builds','Tyler Windes designs and builds Amkha')); }, 'V3_HOME_METADATA'],
@@ -74,7 +79,7 @@ const scenarios = [
   ['built-changed-after-build', 'built', r => writeFileSync(join(r, 'dist/homepage.css'), readFileSync(join(r, 'dist/homepage.css'), 'utf8') + '\n/* corrupt output */'), 'V3_BUILD_PARITY_HOMEPAGE_CSS'],
   ['broken-local-target', 'source', r => edit(r, 'src/index.html', 'href="projects/workflow-intake-analysis.html"', 'href="projects/missing.html"'), 'LINKS_INDEX_HTML'],
   ['broken-skip-target', 'source', r => edit(r, 'src/index.html', 'class="skip" href="#main"', 'class="skip" href="#missing"'), 'V3_HOME_ACCESSIBILITY'],
-  ['customer-disclaimer-removed', 'source', r => edit(r, 'src/irw/index.html', 'It does not represent customer work, production administration, measured outcomes, a completed Jira dashboard, or a deployed Forge application.', 'Customer work.'), 'V3_IRW_SCOPE'],
+  ['customer-disclaimer-removed', 'source', r => edit(r, 'src/irw/index.html', 'No customer or production release is represented.', 'Customer work.'), 'V3_IRW_SCOPE'],
   ['fictional-disclaimer-removed', 'source', r => { const p=join(r,'src/irw/index.html'); writeFileSync(p,readFileSync(p,'utf8').replaceAll(/fictional/gi,'actual')); }, 'V3_IRW_SCOPE'],
   ['injected-script', 'source', r => edit(r, 'src/index.html', '</body>', '<script>alert(1)</script></body>'), 'NO_ACTIVE_CODE_SURFACE'],
   ['404-injected-script', 'source', r => edit(r, 'src/404.html', '</body>', '<script>alert(1)</script></body>'), 'V3_STATIC_ONLY'],
@@ -85,7 +90,7 @@ const scenarios = [
   ['unicode-corruption', 'source', r => edit(r, 'src/index.html', 'Tyler Windes', 'Tyler \ufffd Windes'), 'V3_UTF8_TEXT_INTEGRITY'],
   ['private-drive-path', 'source', r => edit(r, 'src/index.html', '</body>', '<p>Z:/restricted/source.txt</p></body>'), 'V3_NO_PRIVATE_PATHS'],
   ['missing-third-project', 'source', r => edit(r, 'src/index.html', 'class="case integration-case"', 'class="removed-project"'), 'V3_THREE_PROJECTS'],
-  ['stale-forge-claim', 'source', r => edit(r, 'src/irw/index.html', 'not implemented or deployed', 'implemented and deployed'), 'V3_IRW_SCOPE'],
+  ['stale-forge-claim', 'source', r => edit(r, 'src/irw/index.html', 'Jira reporting and the Forge readiness view remain planned', 'Jira reporting and the Forge readiness view were deployed'), 'V3_IRW_SCOPE'],
   ['wrong-package-binding', 'built', r => edit(r, 'package.json', 'npm run build && node scripts/validate-public-v3.mjs', 'node scripts/validate-public.mjs'), 'PACKAGE_WORKFLOW'],
   ['invalid-manifest-json', 'built', r => writeFileSync(join(r, 'validation/build-manifest.json'), '{broken'), 'V3_EXECUTION'],
   ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="irw/">Implementation readiness', 'href="#work">Implementation readiness'), 'V3_PRIMARY_NAVIGATION'],
@@ -117,7 +122,7 @@ test('portable gate accepts current content and rejects real defects with fresh 
   for (const name of ['positive-current', 'positive-legal-unicode']) {
     await t.test(name, () => {
       const root = copy(name);
-      if (name.endsWith('unicode')) edit(root, 'src/index.html', 'The work doesn\'t stop', 'The work doesn\'t stop - café example');
+      if (name.endsWith('unicode')) edit(root, 'src/index.html', 'fictional receiving file', 'fictional receiving file - café example');
       assert.equal(command(root, 'build').status, 0);
       const start = Date.now(), outcome = command(root, 'direct');
       const { report, failed } = record(name, root, outcome, start);
@@ -180,7 +185,12 @@ test('rendered print and reader-spacing regressions', {
     let port;
     for (let i = 0; i < 100; i++) {
       const active = join(profile, 'DevToolsActivePort');
-      if (existsSync(active)) { port = Number(readFileSync(active, 'utf8').split('\n')[0]); break; }
+      try {
+        port = Number(readFileSync(active, 'utf8').split('\n')[0]);
+        if (Number.isInteger(port) && port > 0) break;
+      } catch (error) {
+        if (!['ENOENT', 'EBUSY'].includes(error.code)) throw error;
+      }
       assert.ok(!exited, 'Chrome exited before initialization'); await sleep(50);
     }
     assert.ok(port, 'Chrome debugging endpoint available');
@@ -356,7 +366,12 @@ test('F-03 HTTP-backed missing-page assets and recovery', {
     let port;
     for (let i = 0; i < 100; i++) {
       const active = join(profile, 'DevToolsActivePort');
-      if (existsSync(active)) { try { port = Number(readFileSync(active, 'utf8').split('\n')[0]); if (port) break; } catch (e) { if (e.code !== 'EBUSY') throw e; } }
+      try {
+        port = Number(readFileSync(active, 'utf8').split('\n')[0]);
+        if (Number.isInteger(port) && port > 0) break;
+      } catch (error) {
+        if (!['ENOENT', 'EBUSY'].includes(error.code)) throw error;
+      }
       assert.ok(!exited, 'F03_CHROME_STARTUP'); await sleep(80);
     }
     assert.ok(port, 'F03_CHROME_ENDPOINT');

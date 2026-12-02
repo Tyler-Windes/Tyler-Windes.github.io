@@ -11,7 +11,8 @@ const ORIGIN = 'https://tyler-windes.com';
 const HOME_IMAGE = 'assets/portfolio-social-preview.png';
 const INTEGRATION_IMAGE = 'assets/integration-reliability-social-preview.png';
 const IRW_PDF = 'assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf';
-const IRW_EXHIBIT = '../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf#page=4';
+const IRW_EXHIBIT = 'evidence.html#failure-and-retest';
+const IRW_HANDOUT = 'assets/documents/IRW_Failure_Correction_and_Retest_Handout.pdf';
 const RUNBOOK_EXHIBIT = 'https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/docs/SUPPORT_RUNBOOK.md#incident-2--service-unavailable-exhaustion-followed-by-replay';
 const PROFILE = 'https://github.com/Tyler-Windes';
 const LINKEDIN = 'https://www.linkedin.com/in/tylerwindes';
@@ -21,7 +22,14 @@ const REPOSITORIES = [
   `${PROFILE}/saas-integration-reliability-support-troubleshooting`,
 ];
 const CASES = ['irw/index.html', 'projects/workflow-intake-analysis.html', 'projects/saas-integration-reliability-support-troubleshooting.html'];
-const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html'];
+const SEARCH = 'work/document-search/index.html';
+const READER = 'irw/evidence.html';
+const RESUME = 'resume/index.html';
+const RESUME_PDF = 'assets/documents/Tyler_Windes_Public_Resume.pdf';
+const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html', SEARCH, READER, RESUME];
+const SEARCH_SCRIPTS = ['catalog.js', 'engine.js', 'app.js'];
+const SITEMAP_ROUTES = ['/', '/irw/', '/irw/evidence.html', '/work/document-search/', '/resume/',
+  '/projects/workflow-intake-analysis.html', '/projects/saas-integration-reliability-support-troubleshooting.html'];
 const DOWNLOADS = [
   [0, 'evidence/uat-cases-results.csv', 9862, '77CA4079582A96A82393D9CB2AB560F732ECE177081A033023649B31DCDD9145'],
   [0, 'evidence/defect-retests.csv', 2899, 'EF35EF87BB231FB3325AA03B19553893773BC7CBE9F44A82298095AE74161594'],
@@ -37,10 +45,39 @@ const EVIDENCE_REVISIONS = [
 const exhibitUrl = (caseIndex, file) => REPOSITORIES[caseIndex] + '/blob/' + EVIDENCE_REVISIONS[caseIndex] + '/' + file;
 const RECONCILIATION_EXHIBIT = exhibitUrl(2, 'evidence/execution-and-reconciliation.json');
 const evidenceFile = source => source.split('/').at(-1);
-const STATIC = ['.nojekyll', ...HTML, 'assets/favicon.svg', 'assets/irw-social-preview.png',
-  'assets/social-preview-1200x630.png', IRW_PDF, HOME_IMAGE, INTEGRATION_IMAGE,
+const SEARCH_PINS = Object.freeze({
+  "records/PO-0427.pdf": "6122871DD314C7E010C961EA7037B0194D09742C3D6D92A06B2C77EB3093543B",
+  "records/PK-0416.pdf": "E2665F5A0780BF9CE9705674E801615F14AC1F77E178E7AAEE2E720E233EC00B",
+  "records/GR-0417.pdf": "B056DDA1B8E11EC0DDF8BBBA06C61A512BE560EDFEBAC27BC98F5BB24AEEE4FA",
+  "records/CN-0418.pdf": "BC2EAC671DFC927AFF6C7F677E6BD8E751A33F4E0ECE578D376383005BEF82A9",
+  "records/GR-0421.pdf": "33FC3605DE671852410CF4BB8466D275F372D4447280925517D5C1F2B17C84B3",
+  "records/PO-0421.pdf": "4306CCDAB77D4F7C76541F4BC02DFBDC55A0C8551A63745829BE744771669CAE",
+  "records/GR-0415.pdf": "4561976639D125FC765B7FEA717854747D87CB9D656CC2A9544FA6756A43DF28",
+  "previews/CN-0418-p1.png": "DCF4EBA6B380922B5FF8991328389AF52CA002913EA83F859FDF8EEDB558998E",
+  "previews/GR-0415-p1.png": "D9DFE3D9BFFD73E82C145629247A62C335BA59C6D9F5C48890B96CAA50C16D73",
+  "previews/GR-0417-p1.png": "F23DB3D774DE23797B7BC0CE9B85ED8BF55DBEB459F8467906D6C54C087F9182",
+  "previews/GR-0417-p2.png": "1A228410E894B5C541E08689ACF379C669C186FF3E801DE1A98FA85601AFD7BA",
+  "previews/GR-0421-p1.png": "811464E4DFCC9FF5D631A3BE952C9C328A23744D0CD06A5F0B269BCEB8E6EC91",
+  "previews/PK-0416-p1.png": "4816A9F22507E8D4485EE1827047C2AA48E83A28083866F2528AE3515C8A67F5",
+  "previews/PO-0421-p1.png": "682F4581DFABD4AC583DF49AEF68B96B45B6E074F61F65A0B038CF94A1E2CF06",
+  "previews/PO-0427-p1.png": "39F18AA9DF7553E5B52D05757BDB7E295BAC5D4950F83121B9EC590EA4BDBDF7",
+  "previews/PO-0427-p2.png": "0621064DDDB63E5B69D44ED1B6DC6C42E9CD762F72CD185DBF66AB11C52966DB",
+  "catalog.js": "44CFA7FDB5A845A305481F9415DBA1CD51EEC634EC1BC2EB931C72E5AC79AB47",
+  "engine.js": "6FFF5B72DBCA5D7EB607548F097A6AF8BE0D70893D9B0EED14CA28104CB4AE3B",
+  "app.js": "D0490C4FA6917CFB2E064EF565F0DDC6AA3063CA87589A1EEF40F5848F6F1BED",
+  "style.css": "1CA80FE5E0A5B9AEB6EB87B50A12CF61AA7E11EC9FFFFE55D865990ECBB0EED8"
+});
+const STATIC = ['.nojekyll', ...HTML, ...Object.keys(SEARCH_PINS).map(p => 'work/document-search/' + p), 'work/document-search/no-script.css', 'assets/favicon.svg', 'assets/irw-social-preview.png',
+  'assets/social-preview-1200x630.png', IRW_PDF, IRW_HANDOUT, 'irw/case-study.css', RESUME_PDF, HOME_IMAGE, INTEGRATION_IMAGE,
   ...DOWNLOADS.map(([, source]) => 'assets/evidence/' + evidenceFile(source)), 'homepage.css', 'styles.css', 'robots.txt', 'sitemap.xml'].sort();
 export const replacements = Object.freeze({
+  PORT1_CONTENT_PRESERVED: 'V3_INTAKE_PROOF',
+  ZERO_REVIEW_STAGE_RESIDUE: 'V3_PUBLIC_TEXT',
+  BUILD_PARITY_SITEMAP_XML: 'V3_SITEMAP',
+  SITEMAP_CANONICAL_ROUTES: 'V3_SITEMAP',
+  IRW_SOCIAL_METADATA_IRW_INDEX_HTML: 'V3_CASE_SHARE_CARDS',
+  IRW_SOCIAL_IMAGE_DISTINCT_PNG: 'V3_CASE_SHARE_CARDS',
+  PAGE_METADATA_404_HTML: 'V3_404_METADATA',
   ASCII_DASHES_ON_REFRESHED_SURFACES: 'V3_UTF8_TEXT_INTEGRITY',
   STATIC_SOURCE_SET: 'V3_STATIC_SOURCE_SET',
   BUILD_FILE_SET: 'V3_BUILD_FILE_SET',
@@ -138,7 +175,7 @@ export function runPortableValidation() {
       }
       check('V3_LEGACY_COVERAGE', legacy.check_count === 119 && new Set(legacy.checks.map(c => c.id)).size === 119 &&
         Object.keys(replacements).every(key => legacy.checks.some(c => c.id === key)) && legacy.checks.some(c => c.id === 'PACKAGE_WORKFLOW'),
-      '119 fresh legacy results accounted for; fifteen exact layout, navigation, access and social-preview replacements and one migrated package binding; authenticated access remains explicitly labeled.');
+      '119 fresh legacy results accounted for; the named layout, navigation, access, share-card and route replacements and one migrated package binding; authenticated access remains explicitly labeled.');
     } catch (error) {
       // Missing/malformed inputs must not reuse a previous successful report.
       check('V3_LEGACY_EXECUTION', false, error.message);
@@ -154,8 +191,8 @@ export function runPortableValidation() {
 
     const source = [...files('src').map(p => p.slice(4)), ...files('assets')];
     const built = files('dist').map(p => p.slice(5));
-    check('V3_STATIC_SOURCE_SET', same(source, STATIC), 'Exactly 22 approved static files: ' + JSON.stringify(source));
-    check('V3_BUILD_FILE_SET', same(built, STATIC), 'Exactly the same 22 files in dist: ' + JSON.stringify(built));
+    check('V3_STATIC_SOURCE_SET', same(source, STATIC), 'Exact approved static file list: ' + JSON.stringify(source));
+    check('V3_BUILD_FILE_SET', same(built, STATIC), 'Exact approved build file list: ' + JSON.stringify(built));
     const manifest = json('validation/build-manifest.json');
     check('V3_MANIFEST_TOPOLOGY', manifest.schema_version === '1.0.0' &&
       manifest.build_mode === 'DeterministicThreeProjectSiteBaseUrlGeneration' && manifest.site_base_url === ORIGIN &&
@@ -170,34 +207,74 @@ export function runPortableValidation() {
       if (present && HTML.includes(p)) expected = Buffer.from(text(sourcePath).replaceAll('{{SITE_BASE_URL}}', ORIGIN));
       // The unchanged builder generates these two files; the retained legacy
       // BUILD_PARITY and ROBOTS/SITEMAP checks recompute their exact contents.
-      const generated = ['robots.txt', 'sitemap.xml'].includes(p);
+      const generated = p === 'robots.txt';
+      if (present && p === 'sitemap.xml') expected = Buffer.from([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...SITEMAP_ROUTES.map(route => '  <url>\n    <loc>' + ORIGIN + route + '</loc>\n  </url>'),
+        '</urlset>', '',
+      ].join('\n'));
       const output = present ? bytes(`dist/${p}`) : null, entry = entryByPath.get(p);
       check(`V3_BUILD_PARITY_${id(p)}`, present && (generated ? legacy?.checks.some(c => c.id === `BUILD_PARITY_${id(p)}` && c.result === 'PASS') : expected.equals(output)), `${p}: current source-to-output parity.`);
       check(`V3_BUILD_HASH_${id(p)}`, present && entry?.size_bytes === output.length && entry?.sha256 === sha(output), `${p}: freshly computed output length and SHA-256.`);
     }
 
-    const companionPath = 'assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf';
-    const companion = existsSync(absolute(companionPath)) ? bytes(companionPath) : Buffer.alloc(0);
-    const pdfSyntax = companion.toString('latin1');
-    check('V3_IRW_PDF_ASSET', companion.subarray(0, 5).toString() === '%PDF-' &&
-      /%%EOF\s*$/.test(pdfSyntax) && (pdfSyntax.match(/\/Type\s*\/Page\b/g) ?? []).length === 7 &&
-      !/\/(?:Encrypt|JavaScript|JS|Launch|EmbeddedFiles|OpenAction|AA)\b/.test(pdfSyntax),
-    'Exact companion asset is a seven-page PDF; known active, encrypted or embedded-file entries are rejected. Exact editorial/source review remains separate.');
+    const xml = text('dist/sitemap.xml');
+    check('V3_SITEMAP', same([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), SITEMAP_ROUTES.map(route => ORIGIN + route)) &&
+      !xml.includes('404.html'), 'Sitemap lists each approved public route once and excludes the 404 page.');
+    for (const [name, digest] of Object.entries(SEARCH_PINS)) {
+      const relative = 'work/document-search/' + name;
+      check('V3_SEARCH_SOURCE_' + id(name), sha(bytes('src/' + relative)) === digest && sha(bytes('dist/' + relative)) === digest,
+        name + ': exact approved exhibit source bytes and build parity.');
+    }
+    for (const [path, count, checkId] of [[IRW_PDF, 7, 'V3_IRW_PDF_ASSET'], [IRW_HANDOUT, 1, 'V3_IRW_HANDOUT_PDF']]) {
+      const data = existsSync(absolute(path)) ? bytes(path).toString('latin1') : '';
+      check(checkId, data.startsWith('%PDF-') && /%%EOF\s*$/.test(data) &&
+        (data.match(/\/Type\s*\/Page\b/g) ?? []).length === count &&
+        /\/StructTreeRoot\b/.test(data) && /\/Outlines\b/.test(data) && /\/Lang\s*\(en\)/.test(data) &&
+        !/\/(?:Encrypt|JavaScript|JS|Launch|EmbeddedFiles|OpenAction|AA)\b|(?:file:|127\.0\.0\.1|localhost)/i.test(data),
+      path + ': English tagged PDF with the expected page count and outline, with no local paths or active content.');
+    }
 
-    const textPaths = [...files('src'), ...files('content'), ...files('dist')].filter(p => /\.(?:html|css|json|txt|xml)$/.test(p));
+    const textPaths = [...files('src'), ...files('content'), ...files('dist')].filter(p => /\.(?:html|css|js|json|txt|xml)$/.test(p));
     const active = textPaths.map(p => text(p)); // fatal UTF-8 decoder
     check('V3_UTF8_TEXT_INTEGRITY', active.every(s => !/[\ufffd\u0000-\u0008\u000b\u000c\u000e-\u001f]|â[€€™“”]/u.test(s)), 'Valid UTF-8, no replacement/control/mojibake characters; Unicode punctuation is allowed.');
     check('V3_NO_PRIVATE_PATHS', !/\b[a-z]:[\\/]|file:\/\/|\/Users\/|\/home\/|\/mnt\/data/i.test(active.join('\n')), 'No local absolute paths in deployable text or content records.');
 
+    const copy = [...files('src'), ...files('content')].filter(p => /\.(?:html|css|json|js)$/.test(p));
+    const residue = /(?:professional-quality|human-led|applicant-coaching|placeholder-copy|review-stage-only|\b(?:todo|fixme)\b)/i;
+    check('V3_PUBLIC_TEXT', copy.every(p => !residue.test(text(p)) &&
+      (p === 'src/404.html' || !/content=["']noindex\b/i.test(text(p)))), 'No staging copy or index suppression outside the 404.');
+    const intake = json('content/projects/workflow-intake-analysis.json');
+    check('V3_INTAKE_PROOF', intake.data_class === 'Synthetic' &&
+      same(intake.results.map(r => r.value), ['30', '21', '9', '420', '15', '12/12']) &&
+      intake.why_built.some(p => /later in the batch/.test(p)) &&
+      /WF-806.+WF-807/.test(text('dist/' + CASES[1])),
+      'Intake source, later-row example, and the original result counts remain available.');
     const docs = new Map(HTML.filter(p => existsSync(absolute(`dist/${p}`))).map(p => [p, parse(text(`dist/${p}`))]));
+    const reader = docs.get(READER);
+    const crosswalk = select(reader, 'tr').filter(row => select(reader, 'th').some(cell =>
+      under(cell, row) && /^REQ-\d{3}$/.test(cell.text.trim())));
+    const stories = ['17','18','25','26','27','35','36','37','43','19'];
+    check('V3_READINESS_HTML_REISSUE', crosswalk.length === 10 &&
+      crosswalk.every((row, i) => {
+        const id = String(i+1).padStart(3,'0');
+        return row.text.includes('REQ-'+id) && row.text.includes('UAT-'+id) &&
+          row.text.includes('IRW-'+stories[i]) && select(reader, 'th').some(cell => under(cell, row) && cell.attrs.scope === 'row');
+      }) && !!one(reader.nodes, n => n.attrs.id === 'failure-and-retest') &&
+      /September 3, 2026/.test(reader.text) && /Not Assessed/.test(reader.text),
+      'Semantic HTML includes all ten mappings, a stable retest heading, and the dated decision plus the separate Not Assessed condition.');
     const home = docs.get('index.html');
+
     const meta = (key, attr = 'name') => one(select(home, 'meta'), n => n.attrs[attr] === key)?.attrs.content;
     const title = one(select(home, 'title'), () => true)?.text;
     const alt = 'Tyler Windes portfolio: technical implementation and business systems analysis';
     const irwLinks = select(docs.get('irw/index.html'), 'a');
     check('V3_IRW_COMPANION_ACCESS',
       !!one(irwLinks, n => n.attrs.href === 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM' && n.text.trim() === 'Read the Atlassian case study - no sign-in') &&
-      !!one(irwLinks, n => n.attrs.href === '../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf' && n.text.trim() === 'Download the case study and selected evidence (PDF)') &&
+      !!one(irwLinks, n => n.attrs.href === '../' + IRW_PDF && n.text.trim() === 'Download the full case study (7-page PDF)') &&
+      !!one(irwLinks, n => n.attrs.href === '../' + IRW_HANDOUT && n.text.trim() === 'Download the failure and retest handout (1-page PDF)') &&
+      !!one(irwLinks, n => n.attrs.href === '../' + IRW_PDF + '#page=4' && n.text.trim() === 'Open the full case at the retests (PDF, page 4)') &&
       !!one(irwLinks, n => n.attrs.href === 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169' && n.text.trim() === 'Open the Atlassian workspace - sign-in required') &&
       !!one(irwLinks, n => n.attrs.href === REPOSITORIES[0]),
     'Primary HTML case retains foundation link and distinguishes exact no-login reader, portable PDF and secondary authenticated workspace.');
@@ -213,6 +290,24 @@ export function runPortableValidation() {
         output.length >= 24 && output.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])) &&
         output.toString('ascii', 12, 16) === 'IHDR' && output.readUInt32BE(16) === 1200 && output.readUInt32BE(20) === 630;
     }
+    const intakeImage='assets/social-preview-1200x630.png';
+    const irwImage='assets/irw-social-preview.png';
+    function pngSized(name) {
+      const data=bytes(name);
+      return data.length>24 && data.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])) &&
+        data.readUInt32BE(16)===1200 && data.readUInt32BE(20)===630;
+    }
+    const altFor = (doc, property) => one(select(doc,'meta'), n => n.attrs.property === property)?.attrs.content;
+    check('V3_CASE_SHARE_CARDS', pngSized(intakeImage) &&
+      pngSized(irwImage) && sha(bytes(intakeImage)) !== sha(bytes(irwImage)) &&
+      matchingSocialPreview(docs.get(CASES[0]),irwImage,'Jira dependency failure, correction and passing retest in a fictional implementation') &&
+      matchingSocialPreview(docs.get(CASES[1]),intakeImage,'Intake analysis: a reference to a later row, a batch-wide check and a reverse-order test') &&
+      ['og:title','og:description','og:image:alt'].every(k => altFor(docs.get(CASES[0]),k) !== altFor(docs.get(CASES[1]),k)),
+      'Separate readiness and intake cards match their own titles, image sizes and alternatives.');
+    const missing = docs.get('404.html');
+    check('V3_404_METADATA', !!one(select(missing,'meta'), n=>n.attrs.name==='robots'&&n.attrs.content==='noindex, follow') &&
+      !!one(select(missing,'link'),n=>n.attrs.rel==='canonical'&&n.attrs.href===ORIGIN+'/404.html'),
+      'The error page remains canonical and discourages indexing.');
     check('V3_HOME_METADATA', one(select(home, 'html'), n => n.attrs.lang === 'en') &&
       /Technical Implementation Consultant/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
       /width=device-width/.test(meta('viewport') ?? '') && meta('robots') === 'index, follow' &&
@@ -254,10 +349,9 @@ export function runPortableValidation() {
         select(home, 'a').some(a => under(a, n) && a.attrs.href === REPOSITORIES[i])),
     'Exactly three distinct case articles, IRW first, each linked to its own local case and authentic repository.');
     const irw = docs.get('irw/index.html').text;
-    check('V3_IRW_SCOPE', /fictional implementation/i.test(irw) && /does not represent customer work/i.test(irw) &&
+    check('V3_IRW_SCOPE', /fictional implementation/i.test(irw) && /No customer or production release is represented/i.test(irw) &&
       /earned the Atlassian Credentialed in Forge Fundamentals certificate/i.test(irw) &&
-      /remain planned, not implemented or deployed/i.test(irw) &&
-      /No Forge source, app identity, build, installation, or runtime result is claimed/i.test(irw) &&
+      /Jira reporting and the Forge readiness view remain planned/i.test(irw) &&
       /original eight validation cases/i.test(irw) && /ten IRW cases/i.test(irw) &&
       !/I am completing the Atlassian Forge certification path/i.test(irw),
     'Awarded certificate distinguished from unimplemented Forge/dashboard, fictional/customer scope and separate 8/10 evidence sets.');
@@ -267,14 +361,14 @@ export function runPortableValidation() {
     }), 'Homepage stylesheet exists, is built with parity and loads only on the homepage.');
     const homeCss = text('dist/homepage.css');
     check('V3_HOME_CSS_ACCESSIBILITY', /:focus-visible/.test(homeCss) && /prefers-reduced-motion/.test(homeCss) && /@media/.test(homeCss), 'Homepage focus, reduced-motion and responsive controls preserved.');
-    check('V3_EVIDENCE_DISCLOSURES', /30 SYNTHETIC RECORDS/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
-      /not a Jira screenshot/.test(home.text) && /ten-case fictional Atlassian layer and eight-case foundation are separate/.test(home.text) &&
+    check('V3_EVIDENCE_DISCLOSURES', /Results from 30 synthetic intake records/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
+      /Illustration of the fictional Jira workflow/.test(home.text) && /The ten Jira cases and eight foundation cases are separate/.test(home.text) &&
       /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text) && /Each states its own fictional or synthetic scope, decisions and supporting evidence/.test((one(home.nodes, n => n.tag === 'section' && n.attrs.id === 'work')?.text ?? '').replace(/\s+/g, ' ')),
     'Three illustrations and work samples retain their synthetic/local qualifications and distinct evidence sets.');
     check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'BigQuery Data Skill Badge', 'Databricks'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
     const contact = one(home.nodes, n => hasClass(n, 'connect-links'));
-    check('V3_CONTACT_CHANNELS', contact && same(select(home, 'a').filter(a => under(a, contact)).map(a => a.attrs.href), [LINKEDIN, PROFILE]), 'Homepage contact block contains exactly the approved LinkedIn and GitHub links.');
+    check('V3_CONTACT_CHANNELS', contact && same(select(home, 'a').filter(a => under(a, contact)).map(a => a.attrs.href), ['resume/', LINKEDIN, PROFILE]), 'Homepage contact block has the internal résumé and the two approved professional links.');
 
 
     // Current navigation and exact evidence destinations are a bounded successor
@@ -303,9 +397,9 @@ export function runPortableValidation() {
     }), 'Clearly labeled page outlines use existing fragments in the intended order.');
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
-    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === '#independent-work' &&
-      /Explore delivered work/.test(opening[0].text) && opening[1].attrs.href === '#work' && /Explore case studies/.test(opening[1].text),
-    'Opening actions link directly to delivered work and case studies on this page.');
+    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === 'work/document-search/' &&
+      /Try the document search/.test(opening[0].text) && opening[1].attrs.href === '#work' && /View case studies/.test(opening[1].text),
+    'Opening actions link to the document-search exhibit and case studies.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
       return links.filter(a => routeOf(a, 'index.html') === routePaths[i]).length === 2 &&
@@ -333,18 +427,18 @@ export function runPortableValidation() {
         name + ': approved source bytes, exact build copy and one descriptive same-case download beside its GitHub viewer.');
     }
     const features = [
-      [CASES[0], IRW_EXHIBIT, 'See the failed test, correction and retest (PDF, p. 4)'],
+      [CASES[0], IRW_EXHIBIT, 'Read the failure, correction and retest'],
       [CASES[2], RUNBOOK_EXHIBIT, 'See the failed delivery and replay'],
     ];
     check('V3_FEATURED_EXHIBITS', features.every(([path, href, label]) => {
       const doc = docs.get(path);
       const hero = one(doc.nodes, n => hasClass(n, 'project-hero'));
-      const exhibit = one(doc.nodes, n => hasClass(n, 'featured-exhibit'));
+      const exhibit = one(doc.nodes, n => n.tag === 'aside' && hasClass(n, 'featured-exhibit'));
       const a = one(select(doc, 'a'), n => n.attrs.href === href && n.text.trim() === label);
       const reconciliation = select(doc, 'a').filter(n => n.attrs.href === RECONCILIATION_EXHIBIT);
       return hero && exhibit && a && under(exhibit, hero) && under(a, exhibit) &&
         (path !== CASES[2] || (reconciliation.length === 1 && under(reconciliation[0], exhibit)));
-    }), 'Each opening case feature links to its exact page or incident anchor. Integration also links to final reconciliation.');
+    }), 'Each opening case feature links to its readiness evidence or incident anchor. Integration also links to final reconciliation.');
     const foundation = one(docs.get('irw/index.html').nodes, n => n.attrs.id === 'foundation-artifacts');
     check('V3_ARTIFACT_CONTEXT', foundation && hasClass(foundation.parent, 'case-copy') && /eight-case platform-neutral model/.test(foundation.text) &&
       /UAT-004 passed the assignment and reassignment check/.test(foundation.text) && /separate ten-case Jira and Confluence implementation/.test(foundation.text),
@@ -367,10 +461,20 @@ export function runPortableValidation() {
     const prohibited = [], linkErrors = [];
     const allowed = new Set([...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
       ...expectedArtifacts.map(([, url]) => url),
+      ...['YTM0YTYwNjRhOWNmNDE5OGExZTcxNjk5ZTJkOGVkZjg','OWM2MmVlMTk3MTdkNDBlMjlhMjYxMjFlY2Y0Y2Y4ZmI','YWUwNmMyZTM3ZDEwNDI1ZWI3OWVjZWEwNzNjMGY2Nzg']
+        .map(id => 'https://tyler-windes.atlassian.net/wiki/external/' + id),
+      ...['tests/fixtures/workflow_edge_cases.csv#L7','tests/test_core_validation.py#L136-L154',
+        'data/raw/workflow_intake_sample.csv#L6','data/examples/validation_findings.csv#L5-L6'].map(file => exhibitUrl(1,file)),
+      ...['#L24-L30','#L42-L44'].map(lines => exhibitUrl(2,'evidence/structured-execution-trace.jsonl'+lines)),
     ]);
     for (const [path, doc] of docs) {
       for (const n of doc.nodes) {
-        if (['script','form','iframe','object','embed','base'].includes(n.tag) || Object.keys(n.attrs).some(k => /^on/i.test(k) || ['srcdoc','srcset','action','formaction'].includes(k))) prohibited.push(`${path}: ${n.tag}`);
+        const safeSearchElement = path === SEARCH && (
+          (n.tag === 'form' && n.attrs.id === 'search-form' && Object.keys(n.attrs).length === 1) ||
+          (n.tag === 'script' && SEARCH_SCRIPTS.includes(n.attrs.src) && Object.keys(n.attrs).length === 1 && !n.text.trim())
+        );
+        if ((['script','form','iframe','object','embed','base'].includes(n.tag) && !safeSearchElement) ||
+            Object.keys(n.attrs).some(k => /^on/i.test(k) || ['srcdoc','srcset','action','formaction'].includes(k))) prohibited.push(`${path}: ${n.tag}`);
         for (const attribute of ['href','src','poster']) {
           if (!(attribute in n.attrs)) continue;
           const value = n.attrs[attribute];
@@ -384,17 +488,52 @@ export function runPortableValidation() {
           let target = decodeURIComponent(url.pathname).slice(1);
           if (!target || target.endsWith('/')) target += 'index.html';
           const fragment = decodeURIComponent(url.hash.slice(1));
-          const pdfExhibit = path === CASES[0] && n.tag === 'a' && attribute === 'href' &&
-            value === IRW_EXHIBIT && target === IRW_PDF && fragment === 'page=4';
-          if (!built.includes(target) || (fragment && !pdfExhibit && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
+          const scanPage = path === SEARCH && n.tag === 'a' && attribute === 'href' &&
+            value === 'records/GR-0417.pdf#page=2' && target === 'work/document-search/records/GR-0417.pdf';
+          const retestPage = path === CASES[0] && n.tag === 'a' && attribute === 'href' &&
+            value === '../' + IRW_PDF + '#page=4' && target === IRW_PDF;
+          if (!built.includes(target) || (fragment && !scanPage && !retestPage && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
             linkErrors.push(path + ': missing ' + value);
           }
         }
       }
     }
-    const assetText = [...files('src'), ...files('assets'), ...files('dist')].filter(p => /\.(?:css|svg|html)$/.test(p)).map(text).join('\n');
+    const safeNames = new Set(SEARCH_SCRIPTS);
+    const searchDoc = docs.get(SEARCH);
+    const foundScripts = select(searchDoc, 'script').map(n => n.attrs.src);
+    const foundForm = select(searchDoc, 'form').filter(n => n.attrs.id === 'search-form');
+    if (!same(foundScripts, [...safeNames]) || foundForm.length!==1) prohibited.push('Search must use only the three approved local scripts and one search form');
+    const assetText = [...files('src'), ...files('assets'), ...files('dist')]
+      .filter(p => /\.(?:css|svg|html)$/.test(p)).map(p => {
+        const body = text(p);
+        return p.endsWith('/' + SEARCH)
+          ? body.replace(/<script src="(?:catalog|engine|app)\.js"><\/script>/g, '')
+          : body;
+      }).join('\n');
     if (/<\s*(?:script|iframe|object|embed)\b|\bon\w+\s*=|@import\b|url\(\s*["']?\s*(?:https?:|\/\/|data:)|javascript:/i.test(assetText)) prohibited.push('Active or external asset content');
-    check('V3_STATIC_ONLY', prohibited.length === 0, prohibited.join('; ') || 'All six routes and CSS/SVG remain static, form-free and free of active handlers or remote assets.');
+    check('V3_STATIC_ONLY', prohibited.length === 0, prohibited.join('; ') || 'Only the approved local search route uses scripts and a search form.');
+    const recovery = one(searchDoc.nodes,n=>n.attrs.id==='search-fallback');
+    const staticSources = one(searchDoc.nodes,n=>n.attrs.id==='static-source-list');
+    const controls = one(searchDoc.nodes,n=>n.attrs.id==='search-interface');
+    check('V3_SEARCH_FALLBACK', recovery && staticSources && controls && Object.hasOwn(controls.attrs,'hidden') &&
+      under(foundForm[0],controls) && !!one(searchDoc.nodes,n=>n.attrs.id==='signed-count-transcript') &&
+      same(select(searchDoc,'a').filter(a=>under(a,recovery)).map(a=>a.attrs.href),
+        ['#signed-count-transcript','records/GR-0417.pdf#page=2','#static-source-list']) &&
+      same(select(searchDoc,'a').filter(a=>under(a,staticSources)).map(a=>a.attrs.href),
+        Object.keys(SEARCH_PINS).filter(name=>name.startsWith('records/'))) &&
+      !!one(searchDoc.nodes,n=>n.attrs.id==='source-transcript'&&n.text.includes('108 received and 12 short')&&n.text.includes('April 21')),
+      'Static recovery, signed page 2, and seven source records remain usable before search initialization.');
+    const resume = docs.get(RESUME);
+    const resumeSyntax = bytes(RESUME_PDF).toString('latin1');
+    check('V3_PUBLIC_RESUME_PDF', resumeSyntax.startsWith('%PDF-') && /\/Lang\s*\(en\)/.test(resumeSyntax) &&
+      /\/StructTreeRoot\b/.test(resumeSyntax) && /\/Outlines\b/.test(resumeSyntax) &&
+      (resumeSyntax.match(/\/Type\s*\/Page\b/g) ?? []).length === 1 &&
+      !/\/(?:Encrypt|JavaScript|Launch|EmbeddedFiles|OpenAction|AA)\b|(?:file:|127\.0\.0\.1|localhost|mailto:|tel:)/i.test(resumeSyntax) &&
+      !!one(select(resume,'a'),n=>n.attrs.href==='../'+RESUME_PDF),
+      'One-page English tagged public résumé derived from the local semantic source; no local or private links.');
+    check('V3_PUBLIC_RESUME', select(resume,'h1').length===1 && /Technical Implementation Consultant/.test(resume.text) &&
+      !/(?:mailto:|tel:|@|\b\d{3}[-.]\d{3}[-.]\d{4}\b)/i.test(text('dist/'+RESUME)),
+      'Dedicated public résumé contains professional links and no private contact fields.');
     check('V3_LINKS_AND_ASSETS', linkErrors.length === 0, linkErrors.join('; ') || 'Case-sensitive local targets/fragments/assets exist; external channels are exactly allowlisted.');
   } catch (error) {
     check('V3_EXECUTION', false, `${error.name}: ${error.message}`);

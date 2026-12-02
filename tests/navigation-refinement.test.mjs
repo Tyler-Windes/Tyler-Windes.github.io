@@ -23,30 +23,45 @@ for(const [i,page] of pages.entries()){
  test(`local outline has actual fragment targets: ${page}`,()=>{const h=read(page),links=anchors(nav(h,'On this page'));assert.ok(links.length>=5);for(const a of links){assert.ok(a.href.startsWith('#'));assert.ok(h.includes(`id="${a.href.slice(1)}"`));}});
 }
 test('homepage outline matches section order including independent work',()=>assert.deepEqual(anchors(nav(read('index.html'),'On this page')).map(a=>a.href),['#background','#independent-work','#work','#approach','#learning','#connect']));
-test('homepage opening action opens delivered work; secondary explicitly jumps',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'#independent-work');assert.match(a[0].text,/Explore delivered work/);assert.equal(a[1]?.href,'#work');assert.match(a[1]?.text,/Explore case studies/);});
+test('homepage opening action opens delivered work; secondary explicitly jumps',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'work/document-search/');assert.match(a[0].text,/Try the document search/);assert.equal(a[1]?.href,'#work');assert.match(a[1]?.text,/View case studies/);});
 test('three homepage cards expose two direct case links and one source action each',()=>{const h=read('index.html'),cards=[...h.matchAll(/<article\b[^>]*aria-labelledby="(?:featured|data|integration)-title"[^>]*>([\s\S]*?)<\/article>/g)];assert.equal(cards.length,3);for(let i=0;i<3;i++){const a=anchors(cards[i][1]);assert.equal(a.filter(a=>target(a.href,'index.html')===destinations[i]).length,2);const actions=cards[i][1].indexOf('class="case-actions');assert.ok(actions>=0);if(i>0)assert.ok(actions<cards[i][1].indexOf('<figure'));assert.ok(a.some(a=>/View .+ evidence on GitHub/.test(a.text)));}});
 for(const [page,repo,revision,paths] of artifactSets)test(`two exact evidence files linked: ${page}`,()=>{const a=anchors(read(page));for(const p of paths){const matches=a.filter(x=>x.href===`https://github.com/Tyler-Windes/${repo}/blob/${revision}/${p}`);assert.equal(matches.length,1);assert.match(matches[0].text,/\((CSV|JSON|JSONL)\)/);}});
 test('foundation files are explicitly separated from ten-case IRW evidence',()=>{const h=read('irw/index.html'),block=/<div class="artifact-links" id="foundation-artifacts">([\s\S]*?)<\/div>/.exec(h)?.[1]??'';assert.match(block,/eight-case/i);assert.match(block,/separate ten-case/i);assert.match(block,/platform-neutral/);});
 test('no literal or encoded em dashes in site HTML or metadata',()=>{for(const p of [...pages,'404.html','projects/implementation-readiness-support-transition.html'])assert.doesNotMatch(read(p),/\u2014|&mdash;|&#0*8212;|&#x0*2014;/i,p);});
 test('new cross-case links do not pass through old redirect',()=>{for(const p of pages)assert.ok(anchors(read(p)).every(a=>!a.href?.includes('implementation-readiness-support-transition.html')),p);assert.match(read('projects/implementation-readiness-support-transition.html'),/http-equiv="refresh" content="0; url=\.\.\/irw\/"/);});
-test('approved simpler labels and planned status retained',()=>{assert.match(read('projects/workflow-intake-analysis.html'),/>Scope and limitations<\/h2>/);assert.match(read(pages[3]),/>Local implementation<\/dt>/);assert.match(read('irw/index.html'),/>Planned extensions<\/dt>/);assert.match(read('irw/index.html'),/>Planned reporting and Forge extensions<\/h2>/);assert.match(read('irw/index.html'),/remain planned, not implemented or deployed/);});
-test('approved intro and failure-history wording are exact',()=>{const h=clean(read('index.html'));assert.ok(h.includes('I built a document search tool around how people remember and look for records, and a photo curation app that lets users review or reverse automated selections. Both are still in use. I bring that same attention to verification and handoff to systems analysis, implementation and workflow automation.'));assert.ok(h.includes('I kept Validation separate from Done and recorded passing retests alongside the original failures.'));});
-
+test('approved simpler labels and planned status retained',()=>{assert.match(read('projects/workflow-intake-analysis.html'),/>Scope and limitations<\/h2>/);assert.match(read(pages[3]),/>Local implementation<\/dt>/);assert.match(read('irw/index.html'),/Jira reporting and the Forge readiness view remain planned/);});
+test('homepage surfaces the search and the evidence-based role',()=>{
+  const h=clean(read('index.html'));
+  assert.ok(h.includes('Technical Implementation Consultant | Business Systems Analyst'));
+  assert.ok(h.includes('I kept Validation separate from Done and recorded passing retests alongside the original failures.'));
+  assert.ok(anchors(read('index.html')).some(a=>a.href==='work/document-search/'&&/receiving file/.test(a.text)));
+  assert.ok(anchors(read('index.html')).some(a=>a.href==='resume/'&&a.text==='View résumé'));
+});
+test('readiness opens the stable failure-and-retest anchor',()=>{
+  assert.ok(anchors(read('irw/index.html')).some(a=>a.href==='evidence.html#failure-and-retest'));
+  const source=read('irw/evidence.html');
+  assert.match(source,/id="failure-and-retest"/);
+  assert.match(source,/<dt>Retest<\/dt>/);
+  assert.equal((source.match(/<th scope="row">REQ-\d{3}<\/th>/g)||[]).length,10);
+});
 
 // IRW portable companion: public reader, exact static PDF and real preview HTTP.
 test('IRW companion card distinguishes public reader, PDF and authenticated workspace',()=>{
   const card=/<div class="project-link-list">([\s\S]*?)<\/div>/.exec(read('irw/index.html'))?.[1]??'';
   const links=anchors(card);
   assert.ok(links.some(a=>a.href==='https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM'&&a.text==='Read the Atlassian case study - no sign-in'),'IRW_PUBLIC_READER_MISSING');
-  assert.ok(links.some(a=>a.href==='../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf'&&a.text==='Download the case study and selected evidence (PDF)'),'IRW_PDF_LINK_MISSING');
+  assert.ok(links.some(a=>a.href==='../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf'&&a.text==='Download the full case study (7-page PDF)'),'IRW_PDF_LINK_MISSING');
+  assert.ok(links.some(a=>a.href==='../assets/documents/IRW_Failure_Correction_and_Retest_Handout.pdf'&&a.text==='Download the failure and retest handout (1-page PDF)'),'IRW_HANDOUT_LINK');
   assert.ok(links.some(a=>a.href==='https://github.com/Tyler-Windes/implementation-readiness-support-transition'),'IRW_FOUNDATION_LINK');
   assert.ok(links.some(a=>a.href==='https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169'&&/workspace.*sign-in required/i.test(a.text)),'IRW_AUTHENTICATED_WORKSPACE_LABEL');
 });
-test('IRW companion is a seven-page static PDF source copied exactly by build',()=>{
+test('IRW companion is a seven-page tagged PDF source copied exactly by build',()=>{
   let pdf;try{pdf=readFileSync(join(root,'assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf'));}catch{assert.fail('IRW_PDF_SOURCE_MISSING');}
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-','IRW_PDF_MAGIC');
   assert.match(pdf.subarray(-32).toString(),/%%EOF\s*$/,'IRW_PDF_EOF');
   assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,7,'IRW_PDF_SEVEN_PAGES');
+  assert.match(pdf.toString('latin1'),/\/StructTreeRoot\b/,'IRW_PDF_TAGS');
+  assert.match(pdf.toString('latin1'),/\/Outlines\b/,'IRW_PDF_BOOKMARKS');
   assert.deepEqual(readFileSync(join(root,'dist/assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf')),pdf,'IRW_PDF_BUILD_PARITY');
 });
 test('IRW PDF preview serves application/pdf with exact bytes and nosniff',async()=>{

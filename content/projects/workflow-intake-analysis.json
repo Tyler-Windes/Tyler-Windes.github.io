@@ -5,10 +5,9 @@
   "subtitle": "A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.",
   "data_class": "Synthetic",
   "why_built": [
-    "I built this project to show how I approach inconsistent operational data: define the business rules, preserve uncertainty, separate records that are ready for use from those that require review, and produce results that can be traced back to their source.",
-    "I wanted the project to show that I can translate an ambiguous business problem into clear requirements, validation logic, SQL-backed analysis, tested technical outputs, and documentation that both technical and business stakeholders can use."
+    "A duplicate reference can point to a row later in the batch. The identity check reads the whole batch so its result is independent of row order."
   ],
-  "lead_problem": "Inconsistent intake data can create false confidence. An unknown value may be silently converted into an affirmative fact, while records that still require context may be mixed into the same dataset as records that are ready for reporting.",
+  "lead_problem": "The source values must stay visible when the validation result will be reviewed or used downstream.",
   "human_judgment": "One issue that stood out to me was how an unknown boolean value was handled. Converting an unclear value to true may make the record easier to process, but it also invents a fact that was not present in the source. I decided that the uncertainty needed to remain visible and the record should be routed for review instead.",
   "design_decisions": [
     "Separate valid records from review-required records so questionable input remains visible without weakening the meaning of the valid dataset.",
@@ -22,12 +21,30 @@
     "Traceability and technical/business communication"
   ],
   "results": [
-    { "value": "30", "label": "Synthetic intake records" },
-    { "value": "21", "label": "Validated records" },
-    { "value": "9", "label": "Review-required records" },
-    { "value": "420", "label": "Field-level traceability rows" },
-    { "value": "15", "label": "Named SQL exports" },
-    { "value": "12/12", "label": "Report reconciliations" }
+    {
+      "value": "30",
+      "label": "Synthetic intake records"
+    },
+    {
+      "value": "21",
+      "label": "Validated records"
+    },
+    {
+      "value": "9",
+      "label": "Review-required records"
+    },
+    {
+      "value": "420",
+      "label": "Field-level traceability rows"
+    },
+    {
+      "value": "15",
+      "label": "Named SQL exports"
+    },
+    {
+      "value": "12/12",
+      "label": "Report reconciliations"
+    }
   ],
   "links": {
     "repository_name": "workflow-intake-analysis-demo",

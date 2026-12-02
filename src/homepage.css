@@ -236,14 +236,11 @@ em{font-family:var(--display);font-weight:400}
 
 
 
-/* PRIVATE DESIGN CONTRAST CORRECTION: readable featured project heading on dark background */
-
 .featured .feature-copy h3 { color: #ffffff; }
 
 .featured .feature-copy h3 em { color: #c9dfce; }
 
 
-/* Bounded final polish — retain accepted visual language, improve touch access and evidence links. */
 .top nav a { display: inline-flex; align-items: center; min-height: 28px; }
 .proof-link { display: inline-flex; align-items: center; min-height: 28px; margin-top: 5px; color: #244b3c; font-weight: 650; font-size: 11px; }
 .eyebrow-muted, .visual-kicker { color: #526356; }
@@ -258,7 +255,6 @@ em{font-family:var(--display);font-weight:400}
  .section-intro { margin-bottom: 35px; }
 }
 
-/* Measured contrast/touch refinements; color family and approved design retained. */
 .visual-step .step-id, .approach-steps article > span { color: #87522f; }
 .row-icon.review { color: #70411f; }
 .unknown-note { color: #536558; }
@@ -266,7 +262,6 @@ em{font-family:var(--display);font-weight:400}
 .incident-end span { color: #48614f; }
 .text-action, .footer-grid a { display: inline-flex; align-items: center; min-height: 28px; }
 
-/* Independent experience addition; existing project structure and visual system retained. */
 .independent-section{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:66px;padding-bottom:58px;border-bottom:1px solid var(--line)}
 .independent-intro h2{font-size:42px;max-width:16ch;margin-bottom:22px}
 .independent-detail ul{margin:0 0 22px;padding-left:21px}
@@ -276,7 +271,6 @@ em{font-family:var(--display);font-weight:400}
 @media(max-width:760px){.independent-section{padding-top:38px;padding-bottom:35px}.independent-intro h2{font-size:35px}}
 @media print{.independent-section{display:block;padding-top:20px;padding-bottom:20px}.independent-intro h2{font-size:24px;max-width:none}.independent-detail li{break-inside:avoid}.independent-context,.independent-proof{color:#000}}
 
-/* Focused navigation and case-discovery refinement. */
 .top.navigation-header .primary-links, .top.navigation-header .professional-links { width: auto; justify-content: flex-start; }
 .top.navigation-header nav a { min-height: 44px; font-size: 14px; white-space: normal; }
 .top.navigation-header .professional-links a { font-size: 13px; }
@@ -330,7 +324,30 @@ em{font-family:var(--display);font-weight:400}
  .feature-actions .case-source, .feature-copy .case-name a { color: #17211c; }
 }
 
-/* Delivered-work evidence precedes the retained public demonstrations. */
 .delivered-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:1rem}.delivered-cards article{border-top:2px solid currentColor;padding-top:1rem}.delivered-cards h3{font-size:1.35rem;line-height:1.25}.delivered-cards .overline{font-size:.7rem;letter-spacing:.08em}.delivered-cards p{overflow-wrap:anywhere}
 @media(max-width:768px){.delivered-cards{grid-template-columns:1fr}}
 @media print{.delivered-cards{display:block}.delivered-cards article{break-inside:avoid}}
+
+.hero:has(.hero-inner):not(:has(.hero-aside)){grid-template-columns:minmax(0,1fr)}
+.hero:has(.hero-inner):not(:has(.hero-aside)) .hero-inner{max-width:880px}
+
+.hero-availability{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;color:var(--muted);margin-bottom:14px;font-size:14px}
+.hero-availability a{display:inline-flex;align-items:center;min-height:32px;color:var(--deep);font-weight:700}
+@media(max-width:480px){
+ .top.navigation-header .top-inner{padding:9px 0;gap:3px}
+ .top.navigation-header nav a{min-height:32px}
+ .hero{padding-top:22px}
+ .hero h1{font-size:clamp(31px,9vw,37px);margin-bottom:15px}
+ .hero-intro{margin-bottom:12px}
+ .hero-availability{gap:0 13px;font-size:13px}
+}
+@media(max-width:360px){
+ .top.navigation-header .top-inner{padding-block:6px}
+ .top.navigation-header .primary-links{row-gap:0}
+ .top.navigation-header nav a{min-height:30px}
+ .hero{padding-top:16px}
+ .hero .overline{font-size:11px;letter-spacing:.08em;margin-bottom:12px}
+ .hero h1{font-size:29px;line-height:1.08;text-wrap:wrap;max-width:none;margin-bottom:12px}
+ .hero-intro{line-height:1.5}
+ .hero-availability{margin-bottom:10px}
+}

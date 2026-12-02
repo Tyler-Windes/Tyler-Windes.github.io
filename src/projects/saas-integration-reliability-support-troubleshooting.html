@@ -47,7 +47,12 @@
         <a class="breadcrumb" href="../index.html#work">← Back to selected work</a>
         <p class="eyebrow">Synthetic local integration-reliability work sample</p>
         <h1 id="project-title">SaaS Integration Reliability &amp; Support Troubleshooting</h1>
-        <p class="hero-lead">I tested repeated, out-of-order and failed account updates, recovery behavior and final-state reconciliation in a local integration.</p>
+        <p class="hero-lead">In a synthetic local run, EVENT-0007 recovered from rate limiting. The comparison still caught a deliberately injected difference in the target’s support_priority field.</p>
+        <section class="featured-exhibit" aria-labelledby="retry-result">
+          <h2 id="retry-result">The request succeeded. The target field still needed checking.</h2>
+          <p>The first attempt for EVENT-0007 returned HTTP 429. The second returned 200. A separate test then injected a support_priority mismatch. The final comparison caught the difference, and a controlled repair restored the expected value from the latest valid source.</p>
+          <p><a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl#L24-L30">Read the retry trace</a> · <a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl#L42-L44">Read the mismatch and repair trace</a></p>
+        </section>
         <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
           <h2 id="featured-exhibit-title">From retry exhaustion to verified recovery</h2>
           <p>In this synthetic local run, the target returned HTTP 503 on all three attempts for EVENT-0008. The workflow kept the failed delivery. After the simulated fault cleared, replay TRACE-0012 linked back to the failure and applied the update.</p>
@@ -95,6 +100,7 @@
 
     <nav class="project-switcher shell" aria-label="Explore other projects"><a href="workflow-intake-analysis.html"><span>Published foundation</span><strong>Workflow Intake Analysis</strong></a><a href="../irw/"><span>Previous case study</span><strong>Implementation Readiness</strong></a></nav>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><p>Tyler Windes · SaaS Integration Reliability &amp; Support Troubleshooting</p><p><a href="../index.html">Return to portfolio</a></p></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><p>Tyler Windes · SaaS Integration Reliability &amp; Support Troubleshooting</p><p><a href="../index.html">Return to portfolio</a></p></div>  <p class="shell case-contact"><a href="../resume/">View Tyler’s résumé</a> · <a href="https://www.linkedin.com/in/tylerwindes">Contact Tyler on LinkedIn</a></p>
+</footer>
 </body>
 </html>

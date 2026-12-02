@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search a sample purchasing and receiving file. Compare the supplier record with a signed count and inspect the original page.">
+<title>Document search | Tyler Windes</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{{SITE_BASE_URL}}/work/document-search/">
+</head>
+<body>
+<a class="skip" href="#source-transcript">Skip to sources</a>
+<header class="top"><div class="wrap bar"><a class="wordmark" href="../../index.html#independent-work"><span class="monogram" aria-hidden="true">TW</span>Tyler Windes</a><span class="bar-end">Document search exhibit</span></div></header>
+<main class="wrap">
+  <div class="intro"><div class="intro-main"><h1>Search the receiving file.</h1><p>I built a document-search tool that is still in use. This walkthrough uses seven fictional receiving records and an interface built for the example.</p></div>
+  <aside class="brief"><span class="eyebrow">Receiving question</span><h2>How many cartons of amber bottles actually arrived on April 17?</h2><p>Compare the signed count with the supplier’s packing slip.</p></aside></div>
+  <noscript><link rel="stylesheet" href="no-script.css"></noscript>
+  <aside id="search-fallback" class="note" aria-labelledby="search-fallback-heading">
+    <h2 id="search-fallback-heading">Read the shipment records</h2>
+    <p id="search-fallback-status" role="status">The transcript and original records are available here.</p>
+    <ul>
+      <li><a href="#signed-count-transcript">Read the signed-count transcript</a></li>
+      <li><a href="records/GR-0417.pdf#page=2">Open the original signed scan (PDF, page 2)</a></li>
+      <li><a href="#static-source-list">Browse all seven original records</a></li>
+    </ul>
+  </aside>
+  <div id="search-interface" hidden>
+  <section id="interactive-search" class="finder" aria-labelledby="search-title"><form id="search-form">
+    <div class="search-label"><h2 id="search-title">Search records</h2><span id="index-size"></span></div>
+    <div class="query-row"><label class="sr-only" for="query">Words, order number or document ID</label><div class="query-wrap"><span class="search-symbol" aria-hidden="true"></span><input type="search" id="query" autocomplete="off" spellcheck="false" value="short shipment of amber bottles" placeholder="Words, order number or document ID"></div><button class="primary" type="submit">Search</button></div>
+    <div class="filters"><div class="filter-item"><label for="as-of">Through date</label><input type="date" id="as-of" value="2026-04-17"></div><div class="filter-item"><label for="kind">Record type</label><select id="kind"><option value="">All types</option></select></div><button class="flat" type="button" id="browse">Browse all records</button></div>
+  </form><div class="examples"><span>Try a search</span><button type="button" data-example="short">Short shipment</button><button type="button" data-example="order">Trace PO-0427</button><button type="button" data-example="replacement">Replacement receipt</button></div></section>
+  <div class="workspace">
+    <section class="hits" aria-labelledby="results-title"><div class="pane-title"><h2 id="results-title">Matching pages</h2><span id="result-count">…</span></div><p class="sr-only" id="live" aria-live="polite"></p><div id="list" class="list"></div></section>
+    <section class="source" id="source" aria-labelledby="source-title"><div class="pane-title source-bar"><h2 id="source-title">Source page</h2><button class="flat" type="button" id="copy">Copy citation</button></div>
+      <div id="source-content"><div class="source-head"><div class="source-meta" id="source-meta"></div><h3 id="doc-title"></h3><div class="proof-actions"><a class="link" id="original" target="_blank" rel="noopener">Open original PDF <span aria-hidden="true">↗</span></a><button type="button" class="flat" id="view-order">Trace this order</button></div></div>
+      <div class="quote"><span class="eyebrow" id="quote-label">From this page</span><p id="quote"></p></div>
+      <details id="compare-controls" class="compare-controls"><summary>Compare with another source</summary><label for="other-page">Related page</label><select id="other-page"></select><div id="comparison" hidden></div></details>
+      <div class="preview-tools"><span id="method"></span><div class="pages"><button type="button" id="prev" aria-label="Previous page of this document">‹</button><span id="page-num"></span><button type="button" id="next" aria-label="Next page of this document">›</button></div></div>
+      <div class="paper-wrap"><div class="paper"><img id="page-img" alt=""><div id="overlay" aria-hidden="true"></div></div></div>
+      <details class="transcript" id="text-details"><summary>Read extracted page text</summary><div id="transcript"></div></details></div>
+      <p class="blank" id="blank" hidden>Select a matching page to inspect the original.</p>
+      <p id="copy-status" role="status" class="copy-status"></p>
+    </section>
+  </div>
+  </div>
+  <section class="note"><h2>Why the source stays visible</h2><p>The supplier listed 120 cartons. The receiving team counted 108. I keep the original page beside each search result because both numbers can be right and answer different questions. An image-only count sheet is searchable too. You can check the extracted text against the page itself.</p></section>
+
+  <section id="source-transcript" class="note" aria-labelledby="records-heading">
+    <h2 id="records-heading">Signed dock count and source files</h2>
+    <p>Search example: <strong>short shipment of amber bottles</strong>, through April 17, 2026. The purchase order and packing slip each list 120 cartons. The signed dock count records 108 received and 12 short.</p>
+    <p>The supplier promised a replacement on April 18. The April 21 receiving report confirms that 12 more cartons arrived.</p>
+    <details id="signed-count-transcript" open><summary>Read the signed dock count transcript (April 17, page 2)</summary><ol><li>ALDERLINE SUPPLY CO.</li><li>PURCHASING AND RECEIVING</li><li>Signed dock count</li><li>COUNT DATE PURCHASE ORDER</li><li>17 Apr 2026 PO-0427</li><li>Short shipment</li><li>Item AG-250 / 250 mL amber bottles</li><li>Expected on the packing slip: 120 cartons</li><li>Physically counted and received: 108 cartons</li><li>Short shipment: 12 cartons</li><li>Receiving note</li><li>Count completed at Juniper Dock after unloading.</li><li>Recount verified by R. Orr: 108 cartons.</li><li>Post 108 cartons to stock. Leave 12 open against PO-0427.</li><li>Signed: M. Vale / Dock receiver / 17 Apr 2026, 11:42</li><li>RECORD / GR-0417</li><li>ATTACHMENT</li><li>Count sheet / original</li></ol></details>
+    <p><a href="records/GR-0417.pdf#page=2">Open the signed dock count scan (PDF, page 2)</a></p>
+    <ul id="static-source-list"><li><a href="records/GR-0415.pdf">Receiving report (GR-0415, 2026-04-15)</a></li><li><a href="records/PO-0421.pdf">Purchase order (PO-0421, 2026-04-08)</a></li><li><a href="records/GR-0421.pdf">Replacement receipt (GR-0421, 2026-04-21)</a></li><li><a href="records/CN-0418.pdf">Supplier confirmation (CN-0418, 2026-04-18)</a></li><li><a href="records/GR-0417.pdf">Receiving report (GR-0417, 2026-04-17)</a></li><li><a href="records/PK-0416.pdf">Packing slip (PK-0416, 2026-04-16)</a></li><li><a href="records/PO-0427.pdf">Purchase order (PO-0427, 2026-04-10)</a></li></ul>
+  </section>
+</main>
+<footer><div class="wrap bar"><span>Tyler Windes · Technical implementation &amp; business systems analysis</span><a href="../../index.html#independent-work">Portfolio ↗</a></div></footer>
+<script src="catalog.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>

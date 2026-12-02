@@ -21,6 +21,9 @@ const validationRoot = join(projectRoot, "validation");
 const htmlRoutes = [
   "index.html",
   "irw/index.html",
+  "irw/evidence.html",
+  "work/document-search/index.html",
+  "resume/index.html",
   "projects/workflow-intake-analysis.html",
   "projects/implementation-readiness-support-transition.html",
   "projects/saas-integration-reliability-support-troubleshooting.html",
@@ -29,6 +32,9 @@ const htmlRoutes = [
 const sitemapRoutes = [
   "/",
   "/irw/",
+  "/irw/evidence.html",
+  "/work/document-search/",
+  "/resume/",
   "/projects/workflow-intake-analysis.html",
   "/projects/saas-integration-reliability-support-troubleshooting.html",
 ];

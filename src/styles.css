@@ -1452,3 +1452,33 @@ dd {
  .artifact-links { break-inside: avoid; }
  .artifact-links a { color: #17211c; }
 }
+
+.reader-document { max-width: 53rem; padding-block: 2.5rem 4rem; }
+.reader-document h1 { line-height: 1.1; margin-block: .7em .4em; }
+.reader-document h2 { font-size: 1.55rem; margin-block: 1.5em .5em; }
+.reader-document h3 { margin-block: 1em .25em; }
+.reader-role { font-size: 1.2rem; font-weight: 650; }
+.reader-table { width: 100%; border-collapse: collapse; margin-block: 1em; }
+.reader-table caption { text-align: left; font-weight: bold; margin-bottom: .35rem; }
+.reader-table th, .reader-table td { padding: .55rem; border: 1px solid #bfcfc8; text-align: left; vertical-align: top; }
+.reader-table th { background: #eff5f2; }
+.case-contact { padding-block: .7rem; }
+@page { size: Letter; margin: .65in; }
+@media print {
+  .reader-document { width: 100%; max-width: none; padding: 0; font-size: 11pt; }
+  .reader-document h1 { font-size: 26pt; }
+  .reader-document h2 { font-size: 15pt; break-after: avoid; }
+  .reader-document .screen-only, body:has(.reader-document) .site-header, body:has(.reader-document) .skip-link { display: none; }
+  .reader-table tr { break-inside: avoid; }
+}
+
+@media print {
+  body:has(.resume-document) { background: #fff; }
+  .reader-document.resume-document { line-height: 1.35; }
+  .resume-document h1 { margin-block: .4em .25em; }
+  .resume-document h2 { margin-block: .9em .35em; }
+  .resume-document h3 { margin-block: .65em .2em; font-size: 13.5pt; }
+  .resume-document p { margin-block: .4em .6em; }
+  .resume-document ul { margin-block: .35em .65em; }
+  .resume-document li { break-inside: avoid; }
+}

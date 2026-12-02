@@ -1,0 +1,29 @@
+.case-study-document { max-width: 53rem; }
+.case-study-section + .case-study-section { margin-top: 3.5rem; padding-top: 1.8rem; border-top: 1px solid #cbd7d1; }
+.case-byline { color: #35564b; font-weight: 700; margin-bottom: 1.2rem; }
+.case-deck { font-size: 1.25rem; line-height: 1.4; }
+.case-reader-nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block: 1.4rem; }
+.case-reader-nav a { min-height: 36px; display: inline-flex; align-items: center; }
+.case-table-scroll { max-width: 100%; overflow-x: auto; }
+.requirements-table { min-width: 32rem; }
+.case-retelling dt { font-weight: 700; margin-top: .8em; }
+.case-retelling dd { margin: .15em 0 .65em; }
+.case-study-section :is(h1,h2,h3) { scroll-margin-top: 1rem; }
+@media print {
+  body:has(.case-study-document) { background: #fff; }
+  .reader-document.case-study-document { line-height: 1.35; font-size: 11pt; }
+  .case-study-section + .case-study-section { break-before: page; margin: 0; padding: 0; border: 0; }
+  .case-study-section h1 { margin: .6em 0 .5em; font-size: 33pt; }
+  .case-study-section h2 { margin: 0 0 .7em; font-size: 23pt; }
+  .case-study-section h3 { margin: 1em 0 .3em; font-size: 14pt; break-after: avoid; }
+  .case-study-section p { margin: 0 0 .8em; }
+  .case-study-section ul { margin-block: .35em .7em; }
+  .case-study-section li { margin-bottom: .15em; }
+  .case-deck { font-size: 14pt; }
+  .case-table-scroll { overflow: visible; }
+  .requirements-table { min-width: 0; }
+  .case-study-section .reader-table th, .case-study-section .reader-table td { padding: .35em .55em; }
+  .case-study-section thead { display: table-header-group; }
+  .case-study-section tbody tr { break-inside: avoid; }
+  .case-study-section dt { break-after: avoid; }
+}
