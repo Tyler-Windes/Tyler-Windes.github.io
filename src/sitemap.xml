@@ -7,6 +7,21 @@
     <loc>{{SITE_BASE_URL}}/irw/</loc>
   </url>
   <url>
+    <loc>{{SITE_BASE_URL}}/irw/evidence.html</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/work/storefront-rules/</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/work/delivering-search/</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/work/document-search/</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/resume/</loc>
+  </url>
+  <url>
     <loc>{{SITE_BASE_URL}}/projects/workflow-intake-analysis.html</loc>
   </url>
   <url>

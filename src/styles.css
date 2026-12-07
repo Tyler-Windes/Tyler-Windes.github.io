@@ -1482,3 +1482,11 @@ dd {
   .resume-document ul { margin-block: .35em .65em; }
   .resume-document li { break-inside: avoid; }
 }
+
+.operating-case .case-attribution { margin: 2rem 0 .25rem; color: #31574a; font-weight: 650; }
+.operating-case h1 { margin-top: .3rem; max-width: 19ch; }
+.operating-case .reader-lead { max-width: 62ch; font-size: 1.15rem; line-height: 1.55; }
+.operating-case .case-next { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #c6d2ca; }
+@media screen and (max-width: 360px) {
+  .reader-document h1 { font-size: 2rem; }
+}

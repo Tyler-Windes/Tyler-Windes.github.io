@@ -26,9 +26,9 @@ const SEARCH = 'work/document-search/index.html';
 const READER = 'irw/evidence.html';
 const RESUME = 'resume/index.html';
 const RESUME_PDF = 'assets/documents/Tyler_Windes_Public_Resume.pdf';
-const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html', SEARCH, READER, RESUME];
+const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html', SEARCH, READER, RESUME, 'work/storefront-rules/index.html', 'work/delivering-search/index.html'];
 const SEARCH_SCRIPTS = ['catalog.js', 'engine.js', 'app.js'];
-const SITEMAP_ROUTES = ['/', '/irw/', '/irw/evidence.html', '/work/document-search/', '/resume/',
+const SITEMAP_ROUTES = ['/', '/irw/', '/irw/evidence.html', '/work/storefront-rules/', '/work/delivering-search/', '/work/document-search/', '/resume/',
   '/projects/workflow-intake-analysis.html', '/projects/saas-integration-reliability-support-troubleshooting.html'];
 const DOWNLOADS = [
   [0, 'evidence/uat-cases-results.csv', 9862, '77CA4079582A96A82393D9CB2AB560F732ECE177081A033023649B31DCDD9145'],
@@ -76,6 +76,8 @@ export const replacements = Object.freeze({
   BUILD_PARITY_SITEMAP_XML: 'V3_SITEMAP',
   SITEMAP_CANONICAL_ROUTES: 'V3_SITEMAP',
   IRW_SOCIAL_METADATA_IRW_INDEX_HTML: 'V3_CASE_SHARE_CARDS',
+  IRW_SOCIAL_METADATA_PROJECTS_IMPLEMENTATION_READINESS_SUPPORT_TRANSITION_HTML: 'V3_IRW_COMPATIBILITY_SHARE_CARD',
+  LINKS_INDEX_HTML: 'V3_LINKS_AND_ASSETS',
   IRW_SOCIAL_IMAGE_DISTINCT_PNG: 'V3_CASE_SHARE_CARDS',
   PAGE_METADATA_404_HTML: 'V3_404_METADATA',
   ASCII_DASHES_ON_REFRESHED_SURFACES: 'V3_UTF8_TEXT_INTEGRITY',
@@ -268,7 +270,7 @@ export function runPortableValidation() {
 
     const meta = (key, attr = 'name') => one(select(home, 'meta'), n => n.attrs[attr] === key)?.attrs.content;
     const title = one(select(home, 'title'), () => true)?.text;
-    const alt = 'Tyler Windes portfolio: technical implementation and business systems analysis';
+    const alt = 'Tyler Windes portfolio: business systems analysis and technical implementation';
     const irwLinks = select(docs.get('irw/index.html'), 'a');
     check('V3_IRW_COMPANION_ACCESS',
       !!one(irwLinks, n => n.attrs.href === 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM' && n.text.trim() === 'Read the Atlassian case study - no sign-in') &&
@@ -304,6 +306,7 @@ export function runPortableValidation() {
       matchingSocialPreview(docs.get(CASES[1]),intakeImage,'Intake analysis: a reference to a later row, a batch-wide check and a reverse-order test') &&
       ['og:title','og:description','og:image:alt'].every(k => altFor(docs.get(CASES[0]),k) !== altFor(docs.get(CASES[1]),k)),
       'Separate readiness and intake cards match their own titles, image sizes and alternatives.');
+    check('V3_IRW_COMPATIBILITY_SHARE_CARD', matchingSocialPreview(docs.get('projects/implementation-readiness-support-transition.html'),irwImage,'Tyler Windes - Implementation Readiness Workspace, a synthetic case study'), 'The compatibility route declares the dimensions of the actual shared PNG.');
     const missing = docs.get('404.html');
     check('V3_404_METADATA', !!one(select(missing,'meta'), n=>n.attrs.name==='robots'&&n.attrs.content==='noindex, follow') &&
       !!one(select(missing,'link'),n=>n.attrs.rel==='canonical'&&n.attrs.href===ORIGIN+'/404.html'),
@@ -315,7 +318,7 @@ export function runPortableValidation() {
       meta('og:description', 'property') === meta('description') &&
       one(select(home, 'link'), n => n.attrs.rel === 'canonical')?.attrs.href === `${ORIGIN}/` &&
       meta('og:type', 'property') === 'website' && meta('og:url', 'property') === `${ORIGIN}/` &&
-      meta('og:title', 'property') === title && matchingSocialPreview(home, HOME_IMAGE, alt) &&
+      meta('og:title', 'property') === title && meta('twitter:title') === title && matchingSocialPreview(home, HOME_IMAGE, alt) &&
       one(select(home, 'link'), n => n.attrs.rel === 'icon')?.attrs.href === 'assets/favicon.svg',
     'Homepage canonical, indexing and complete matching OG/Twitter metadata with actual 1200×630 portfolio image.');
 
@@ -367,6 +370,9 @@ export function runPortableValidation() {
     'Three illustrations and work samples retain their synthetic/local qualifications and distinct evidence sets.');
     check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'BigQuery Data Skill Badge', 'Databricks'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
+    const issuerProofLabels = {"https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860": "Generative AI Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1": "Credentialed in JSM Fundamentals with AI", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9": "Credentialed in Rovo Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af": "Credentialed in Forge Fundamentals", "https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958": "Derive Insights from BigQuery Data Skill Badge"};
+    const issuerProofs = select(home, 'a').filter(a => Object.hasOwn(issuerProofLabels,a.attrs.href));
+    check('V3_APPROVED_ISSUER_PROOF_LINKS', issuerProofs.length === Object.keys(issuerProofLabels).length && same(issuerProofs.map(a => a.attrs.href), Object.keys(issuerProofLabels)) && issuerProofs.every(a => a.text.trim() === issuerProofLabels[a.attrs.href]), 'Homepage pairs each approved exact issuer URL with its named award.');
     const contact = one(home.nodes, n => hasClass(n, 'connect-links'));
     check('V3_CONTACT_CHANNELS', contact && same(select(home, 'a').filter(a => under(a, contact)).map(a => a.attrs.href), ['resume/', LINKEDIN, PROFILE]), 'Homepage contact block has the internal résumé and the two approved professional links.');
 
@@ -397,9 +403,9 @@ export function runPortableValidation() {
     }), 'Clearly labeled page outlines use existing fragments in the intended order.');
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
-    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === 'work/document-search/' &&
-      /Try the document search/.test(opening[0].text) && opening[1].attrs.href === '#work' && /View case studies/.test(opening[1].text),
-    'Opening actions link to the document-search exhibit and case studies.');
+    check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === 'work/storefront-rules/' &&
+      /See the storefront rule/.test(opening[0].text) && opening[1].attrs.href === 'work/delivering-search/' && /How I delivered the search tool/.test(opening[1].text),
+    'Opening actions link to the real storefront rule and the delivered search tool.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
       return links.filter(a => routeOf(a, 'index.html') === routePaths[i]).length === 2 &&
@@ -460,6 +466,11 @@ export function runPortableValidation() {
 
     const prohibited = [], linkErrors = [];
     const allowed = new Set([...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
+      'https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860',
+      'https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1',
+      'https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9',
+      'https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af',
+      'https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958',
       ...expectedArtifacts.map(([, url]) => url),
       ...['YTM0YTYwNjRhOWNmNDE5OGExZTcxNjk5ZTJkOGVkZjg','OWM2MmVlMTk3MTdkNDBlMjlhMjYxMjFlY2Y0Y2Y4ZmI','YWUwNmMyZTM3ZDEwNDI1ZWI3OWVjZWEwNzNjMGY2Nzg']
         .map(id => 'https://tyler-windes.atlassian.net/wiki/external/' + id),

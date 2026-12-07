@@ -1,6 +1,6 @@
 # Tyler Windes Portfolio
 
-[Open the portfolio](https://tyler-windes.com/). Try a document search in a fictional receiving file, or inspect three case studies about intake validation, implementation readiness and integration troubleshooting.
+[Open the portfolio](https://tyler-windes.com/). Read how a founder implemented a destination rule at checkout and how a consultant built an index users could search. A fictional receiving file and three technical case studies provide independent work samples.
 
 ## Preview and validate
 

@@ -23,7 +23,7 @@ for(const [i,page] of pages.entries()){
  test(`local outline has actual fragment targets: ${page}`,()=>{const h=read(page),links=anchors(nav(h,'On this page'));assert.ok(links.length>=5);for(const a of links){assert.ok(a.href.startsWith('#'));assert.ok(h.includes(`id="${a.href.slice(1)}"`));}});
 }
 test('homepage outline matches section order including independent work',()=>assert.deepEqual(anchors(nav(read('index.html'),'On this page')).map(a=>a.href),['#background','#independent-work','#work','#approach','#learning','#connect']));
-test('homepage opening action opens delivered work; secondary explicitly jumps',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'work/document-search/');assert.match(a[0].text,/Try the document search/);assert.equal(a[1]?.href,'#work');assert.match(a[1]?.text,/View case studies/);});
+test('homepage opens the founder decision and the delivered search account',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'work/storefront-rules/');assert.match(a[0].text,/See the storefront rule/);assert.equal(a[1]?.href,'work/delivering-search/');assert.match(a[1]?.text,/How I delivered the search tool/);});
 test('three homepage cards expose two direct case links and one source action each',()=>{const h=read('index.html'),cards=[...h.matchAll(/<article\b[^>]*aria-labelledby="(?:featured|data|integration)-title"[^>]*>([\s\S]*?)<\/article>/g)];assert.equal(cards.length,3);for(let i=0;i<3;i++){const a=anchors(cards[i][1]);assert.equal(a.filter(a=>target(a.href,'index.html')===destinations[i]).length,2);const actions=cards[i][1].indexOf('class="case-actions');assert.ok(actions>=0);if(i>0)assert.ok(actions<cards[i][1].indexOf('<figure'));assert.ok(a.some(a=>/View .+ evidence on GitHub/.test(a.text)));}});
 for(const [page,repo,revision,paths] of artifactSets)test(`two exact evidence files linked: ${page}`,()=>{const a=anchors(read(page));for(const p of paths){const matches=a.filter(x=>x.href===`https://github.com/Tyler-Windes/${repo}/blob/${revision}/${p}`);assert.equal(matches.length,1);assert.match(matches[0].text,/\((CSV|JSON|JSONL)\)/);}});
 test('foundation files are explicitly separated from ten-case IRW evidence',()=>{const h=read('irw/index.html'),block=/<div class="artifact-links" id="foundation-artifacts">([\s\S]*?)<\/div>/.exec(h)?.[1]??'';assert.match(block,/eight-case/i);assert.match(block,/separate ten-case/i);assert.match(block,/platform-neutral/);});
@@ -32,7 +32,7 @@ test('new cross-case links do not pass through old redirect',()=>{for(const p of
 test('approved simpler labels and planned status retained',()=>{assert.match(read('projects/workflow-intake-analysis.html'),/>Scope and limitations<\/h2>/);assert.match(read(pages[3]),/>Local implementation<\/dt>/);assert.match(read('irw/index.html'),/Jira reporting and the Forge readiness view remain planned/);});
 test('homepage surfaces the search and the evidence-based role',()=>{
   const h=clean(read('index.html'));
-  assert.ok(h.includes('Technical Implementation Consultant | Business Systems Analyst'));
+  assert.ok(h.includes('Business Systems Analyst | Technical Implementation Consultant'));
   assert.ok(h.includes('I kept Validation separate from Done and recorded passing retests alongside the original failures.'));
   assert.ok(anchors(read('index.html')).some(a=>a.href==='work/document-search/'&&/receiving file/.test(a.text)));
   assert.ok(anchors(read('index.html')).some(a=>a.href==='resume/'&&a.text==='View résumé'));
@@ -95,4 +95,17 @@ for (const [name, mutate, expected] of [
   const report=JSON.parse(fileRead(join(r,'validation/portable-v3/public-validation.json'),'utf8'));const failed=report.checks.filter(c=>c.result==='FAIL').map(c=>c.id);
   assert.notEqual(result.status,0,'Invalid companion must fail closed');assert.ok(failed.includes(expected),'Missing rejection '+expected+': '+failed);
   fileWrite(join(process.env.PORTFOLIO_TEST_EVIDENCE,'irw-'+name.replaceAll(' ','-')+'.json'),JSON.stringify({name,exit_code:result.status,failed_check_ids:failed,run_id:report.run_id,report,stdout:result.stdout,stderr:result.stderr},null,2)+'\n');
+});
+
+test('new case pages distinguish operating work, illustrative examples and public exercises', () => {
+  const storefront = readFileSync(join(root, 'src/work/storefront-rules/index.html'), 'utf8');
+  assert.match(storefront, /Founder and store operator/);
+  assert.match(storefront, /fictional products and regions/);
+  assert.equal((storefront.match(/<th scope="row">/g) ?? []).length, 3);
+  assert.match(storefront, /Prevent sale/);
+  assert.match(storefront, /Allow sale/);
+  const search = readFileSync(join(root, 'src/work/delivering-search/index.html'), 'utf8');
+  assert.match(search, /The tool remains in use/);
+  assert.match(search, /seven fictional receiving records/);
+  assert.match(search, /href="\.\.\/document-search\/"/);
 });

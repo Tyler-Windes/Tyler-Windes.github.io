@@ -68,7 +68,7 @@ const scenarios = [
   ['private-resume-contact', 'source', r => edit(r, 'src/resume/index.html', '</main>', '<p>private@example.test</p></main>'), 'V3_PUBLIC_RESUME'],
   ['missing-blocker-coverage-limit', 'source', r => edit(r, 'src/irw/index.html', 'The record contains no test of a Blocked transition with a field missing.', 'The test rejected a Blocked transition with a field missing.'), 'V3_EVIDENCE_READER_CONTEXT'],
   ['wrong-runbook-exhibit-anchor', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', '#incident-2--service-unavailable-exhaustion-followed-by-replay', '#incident-3'), 'V3_LINKS_AND_ASSETS'],
-  ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes designs and builds'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes designs and builds','Tyler Windes designs and builds Amkha')); }, 'V3_HOME_METADATA'],
+  ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes is a business systems analyst'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes is a business systems analyst','Tyler Windes is a business systems analyst at Amkha')); }, 'V3_HOME_METADATA'],
   ['extra-source-file', 'source', r => writeFileSync(join(r, 'src/unapproved.txt'), 'unexpected'), 'V3_STATIC_SOURCE_SET'],
   ['missing-source-stylesheet', 'source', r => rmSync(join(r, 'src/homepage.css')), 'V3_STATIC_SOURCE_SET'],
   ['extra-built-file', 'built', r => writeFileSync(join(r, 'dist/unapproved.txt'), 'unexpected'), 'V3_BUILD_FILE_SET'],
@@ -77,14 +77,14 @@ const scenarios = [
   ['manifest-duplicate', 'built', r => jsonEdit(r, m => m.entries.push(m.entries[0])), 'V3_MANIFEST_TOPOLOGY'],
   ['source-changed-after-build', 'built', r => writeFileSync(join(r, 'src/homepage.css'), readFileSync(join(r, 'src/homepage.css'), 'utf8') + '\n/* changed after build */'), 'V3_BUILD_PARITY_HOMEPAGE_CSS'],
   ['built-changed-after-build', 'built', r => writeFileSync(join(r, 'dist/homepage.css'), readFileSync(join(r, 'dist/homepage.css'), 'utf8') + '\n/* corrupt output */'), 'V3_BUILD_PARITY_HOMEPAGE_CSS'],
-  ['broken-local-target', 'source', r => edit(r, 'src/index.html', 'href="projects/workflow-intake-analysis.html"', 'href="projects/missing.html"'), 'LINKS_INDEX_HTML'],
+  ['broken-local-target', 'source', r => edit(r, 'src/index.html', 'href="projects/workflow-intake-analysis.html"', 'href="projects/missing.html"'), 'V3_LINKS_AND_ASSETS'],
   ['broken-skip-target', 'source', r => edit(r, 'src/index.html', 'class="skip" href="#main"', 'class="skip" href="#missing"'), 'V3_HOME_ACCESSIBILITY'],
   ['customer-disclaimer-removed', 'source', r => edit(r, 'src/irw/index.html', 'No customer or production release is represented.', 'Customer work.'), 'V3_IRW_SCOPE'],
   ['fictional-disclaimer-removed', 'source', r => { const p=join(r,'src/irw/index.html'); writeFileSync(p,readFileSync(p,'utf8').replaceAll(/fictional/gi,'actual')); }, 'V3_IRW_SCOPE'],
   ['injected-script', 'source', r => edit(r, 'src/index.html', '</body>', '<script>alert(1)</script></body>'), 'NO_ACTIVE_CODE_SURFACE'],
   ['404-injected-script', 'source', r => edit(r, 'src/404.html', '</body>', '<script>alert(1)</script></body>'), 'V3_STATIC_ONLY'],
   ['injected-event-handler', 'source', r => edit(r, 'src/index.html', '<body>', '<body onload="alert(1)">'), 'V3_STATIC_ONLY'],
-  ['unapproved-contact', 'source', r => edit(r, 'src/index.html', 'https://www.linkedin.com/in/tylerwindes', 'mailto:unapproved@example.test'), 'LINKS_INDEX_HTML'],
+  ['unapproved-contact', 'source', r => edit(r, 'src/index.html', 'https://www.linkedin.com/in/tylerwindes', 'mailto:unapproved@example.test'), 'V3_LINKS_AND_ASSETS'],
   ['unapproved-contact-single-quote', 'source', r => edit(r, 'src/index.html', '</body>', "<a href='mailto:unapproved@example.test'>Email</a></body>"), 'V3_LINKS_AND_ASSETS'],
   ['additional-legacy-failure', 'source', r => edit(r, 'content/projects/saas-integration-reliability-support-troubleshooting.json', 'Synthetic', 'Customer'), 'CONTENT_IDENTITY_PORT-0003'],
   ['unicode-corruption', 'source', r => edit(r, 'src/index.html', 'Tyler Windes', 'Tyler \ufffd Windes'), 'V3_UTF8_TEXT_INTEGRITY'],
@@ -330,9 +330,9 @@ test('F-03 HTTP-backed missing-page assets and recovery', {
     check('F03_VIEWPORT', details.scroll <= details.client + 1, { client: details.client, scroll: details.scroll });
     const navigations = [];
     for (const [selector, path, heading, name] of [
-      ['.button-primary', '/index.html', 'I build tools that help people', 'PRIMARY'],
+      ['.button-primary', '/index.html', 'I turn operating rules into', 'PRIMARY'],
       ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Workflow Intake Analysis Demo', 'SECONDARY'],
-      ['.brand', '/index.html', 'I build tools that help people', 'BRAND'],
+      ['.brand', '/index.html', 'I turn operating rules into', 'BRAND'],
     ]) {
       await navigate(url);
       const target = details.links.find(x => x.selector === selector).url;
