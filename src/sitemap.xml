@@ -19,6 +19,15 @@
     <loc>{{SITE_BASE_URL}}/work/document-search/</loc>
   </url>
   <url>
+    <loc>{{SITE_BASE_URL}}/work/receiving-evidence/</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/work/receiving-evidence/sources.html</loc>
+  </url>
+  <url>
+    <loc>{{SITE_BASE_URL}}/work/media-curation/</loc>
+  </url>
+  <url>
     <loc>{{SITE_BASE_URL}}/resume/</loc>
   </url>
   <url>

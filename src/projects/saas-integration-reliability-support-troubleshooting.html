@@ -47,12 +47,20 @@
         <a class="breadcrumb" href="../index.html#work">← Back to selected work</a>
         <p class="eyebrow">Synthetic local integration-reliability work sample</p>
         <h1 id="project-title">SaaS Integration Reliability &amp; Support Troubleshooting</h1>
-        <p class="hero-lead">In a synthetic local run, EVENT-0007 recovered from rate limiting. The comparison still caught a deliberately injected difference in the target’s support_priority field.</p>
+        <p class="hero-lead">In a local FastAPI and SQLite exercise, the source qualified an account for High support priority, but the target showed Normal. I traced the mismatch and verified the correction. In a separate test, I checked whether replaying an older failed update could overwrite a newer one.</p>
         <section class="featured-exhibit" aria-labelledby="retry-result">
-          <h2 id="retry-result">The request succeeded. The target field still needed checking.</h2>
+          <h2 id="retry-result">Recover the failed update and verify what the target stored</h2>
+<p><a href="#replay-decision">Recover a failed update</a> · <a href="#reconciliation">Verify the stored priority</a></p>
+<table><caption>Separate decisions from the local FastAPI and SQLite exercises</caption><thead><tr><th scope="col">Situation</th><th scope="col">Observed decision</th></tr></thead><tbody>
+<tr><th scope="row">429 on EVENT-0007</th><td>The second attempt returned 200. <a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl#L24-L30">Open the original retry trace</a>.</td></tr>
+<tr><th scope="row">503 on EVENT-0008</th><td>Three attempts exhausted; replay after the target recovered. TRACE-0012 links to TRACE-0009.</td></tr>
+<tr><th scope="row">Older replay after a newer event</th><td>The v1 replay wrote nothing. The stored v2 priority stayed Urgent.</td></tr>
+<tr><th scope="row">Wrong stored priority</th><td>The source expected High. The target held Normal. Repair and readback confirmed High.</td></tr>
+</tbody></table>
           <p>The first attempt for EVENT-0007 returned HTTP 429. The second returned 200. A separate test then injected a support_priority mismatch. The final comparison caught the difference, and a controlled repair restored the expected value from the latest valid source.</p>
           <p><a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl#L24-L30">Read the retry trace</a> · <a href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/3e982233b4df0029614068d9ebe21409580ae608/evidence/structured-execution-trace.jsonl#L42-L44">Read the mismatch and repair trace</a></p>
-        </section>
+        </section><section class="shell reader-document" id="replay-decision" aria-labelledby="replay-decision-title"><h2 id="replay-decision-title">When a newer event overtakes a failed replay</h2><p>The caller-supplied account event wrote the expected mapped fields. The duplicate and the request missing its region wrote nothing. In another run, three 503 responses exhausted the older event. A later version reached the target before replay. The replay stopped without writing and left the newer target intact.</p><p>The reconciliation case was separate. The expected priority was High, the stored value was Normal, and a controlled repair was verified as High. Both exercises used synthetic records and the local service.</p><p><a href="../assets/project-evidence/integration-decisions.json">Compare the exact local decisions</a> · <a href="../assets/project-evidence/caller-event.example.json">Open the example account event</a></p></section>
+
         <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
           <h2 id="featured-exhibit-title">From retry exhaustion to verified recovery</h2>
           <p>In this synthetic local run, the target returned HTTP 503 on all three attempts for EVENT-0008. The workflow kept the failed delivery. After the simulated fault cleared, replay TRACE-0012 linked back to the failure and applied the update.</p>
@@ -99,6 +107,7 @@
     <section class="section limits-section case-section" id="scope" aria-labelledby="scope-title"><div class="shell bridge-grid"><div><p class="eyebrow eyebrow-light">Scope</p><h2 id="scope-title">Executable local proof with a clear technology boundary</h2></div><div class="bridge-copy"><p>All records, APIs, failures and traces in this case are synthetic and local. Results describe the documented test scenarios and do not represent customer deployments or live operational performance.</p><p>The Python reference orchestrator is the executable authority. n8n execution was deferred; the included workflow is a structural draft only and does not establish n8n proficiency.</p></div></div></section>
 
     <nav class="project-switcher shell" aria-label="Explore other projects"><a href="workflow-intake-analysis.html"><span>Published foundation</span><strong>Workflow Intake Analysis</strong></a><a href="../irw/"><span>Previous case study</span><strong>Implementation Readiness</strong></a></nav>
+
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><p>Tyler Windes · SaaS Integration Reliability &amp; Support Troubleshooting</p><p><a href="../index.html">Return to portfolio</a></p></div>  <p class="shell case-contact"><a href="../resume/">View Tyler’s résumé</a> · <a href="https://www.linkedin.com/in/tylerwindes">Contact Tyler on LinkedIn</a></p>
 </footer>

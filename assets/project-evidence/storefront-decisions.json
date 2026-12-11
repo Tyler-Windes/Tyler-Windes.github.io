@@ -1,0 +1,36 @@
+{
+  "dated_rule_illustration": {
+    "as_reviewed": "2026-12-07",
+    "identity": "Bassia scoparia (synonym Kochia scoparia)",
+    "sample_destination": "Washington",
+    "sample_outcome": "Restriction holds for the matched illustration.",
+    "source_rule": "https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610",
+    "synonym": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2",
+    "limits": "Dated illustration. It supplies neither proof of a historical Amkha sale nor U.S.-wide eligibility."
+  },
+  "illustrative_decisions": [
+    {
+      "identity": "known, covered by dated example",
+      "buyer_message": "This illustrative item is restricted at this destination.",
+      "on_hand": 8,
+      "committed": 6,
+      "available": 2,
+      "order": "Hold on eligibility even though two units are available"
+    },
+    {
+      "identity": "permitted destination assumed for this illustrative row",
+      "on_hand": 8,
+      "committed": 6,
+      "available": 2,
+      "order": "Two available to promise; if replenishment slips, confirm a partner shipment, offer a substitute or agree to wait."
+    },
+    {
+      "identity": "ambiguous catalog match",
+      "on_hand": 8,
+      "committed": 8,
+      "available": 0,
+      "order": "Review the name before changing the checkout rule. Report zero available separately."
+    }
+  ],
+  "limits": "Quantities and shopper wording are illustrative. Real-time refers to availability only."
+}

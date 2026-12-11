@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Workflow Intake Analysis Demo | Tyler Windes</title>
+  <title>Intake validation and SQL reporting | Tyler Windes</title>
   <meta name="description" content="A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.">
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#173f36">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tyler Windes Portfolio">
-  <meta property="og:title" content="Workflow Intake Analysis Demo">
+  <meta property="og:title" content="Intake validation and SQL reporting">
   <meta property="og:description" content="A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/projects/workflow-intake-analysis.html">
   <meta property="og:image" content="{{SITE_BASE_URL}}/assets/social-preview-1200x630.png">
@@ -47,12 +47,28 @@
       <div class="shell project-hero-inner">
         <a class="breadcrumb" href="../index.html">← Portfolio home</a>
         <p class="eyebrow">Python · SQL · Systems analysis · Synthetic data</p>
-        <h1 id="project-title">Workflow Intake Analysis Demo</h1>
-        <p class="hero-lead">A duplicate reference pointed to a row that appeared later in the file. Checking identities across the whole batch takes more memory, but the answer no longer depends on row order.</p>
+        <h1 id="project-title">Intake validation and SQL reporting</h1><section class="decision-proof" id="wf-005" aria-labelledby="wf-005-title">
+<h2 id="wf-005-title">What cleared WF-005</h2>
+<p>Assigning an owner cleared one error. The request still didn't belong in the report. I built a Python and SQLite workflow that records each failed rule separately so analysts can see what keeps a request in review.</p>
+<table><caption>WF-005 (raw CSV row 6), across three runs of the same 30 example requests</caption><thead><tr><th scope="col">Change</th><th scope="col">WF-005 rule still open</th><th scope="col">Reportable</th><th scope="col">Review</th></tr></thead><tbody>
+<tr><th scope="row">Original: team empty, missing information true</th><td>OWNERSHIP-REQUIRED and BOOL-MISSING-INFO</td><td>21</td><td>9</td></tr>
+<tr><th scope="row">Assign Operations</th><td>BOOL-MISSING-INFO</td><td>21</td><td>9</td></tr>
+<tr><th scope="row">Resolve the information gap</th><td>None</td><td>22</td><td>8</td></tr>
+</tbody></table>
+<p>WF-007 is separate. It remains in review in all three SQL runs because the closed request has no resolution notes (raw row 8, CLOSURE-NOTES-REQUIRED).</p>
+<details><summary>See the SQL review query</summary><div class="evidence-scroll" role="region" aria-label="SQL review query" tabindex="0"><pre><code>SELECT 'review_required' AS metric_scope, source_locator, item_id,
+       validation_issue_count, human_review_status
+FROM workflow_intake_staging
+WHERE disposition = 'ReviewRequired'
+ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query suite. In the third run, WF-005 leaves this queue and WF-007 remains.</p></details>
+<p><a href="../assets/project-evidence/intake-comparison.json">Compare the three runs and exact rule findings (JSON)</a> · <a href="#order-example">Check an independent forward-reference decision</a></p>
+</section>
+
+        <p class="hero-lead">I reran the intake model on example data and followed one request from the original CSV through validation, SQL and the review queue. One fix changed the row&#x27;s findings. The second changed its disposition.</p>
         <aside class="featured-exhibit" aria-labelledby="order-example">
           <h2 id="order-example">Why the same rows gave different answers</h2>
-          <p>In a synthetic fixture, WF-806 refers to WF-807 before that target appears. A batch-wide identity check sees both rows. A separate test checks that the same two records pass validation in either order.</p>
-          <p><a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/fixtures/workflow_edge_cases.csv#L7">See the forward reference</a> · <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/test_core_validation.py#L136-L154">See the same two records pass in both orders</a></p>
+          <p>In a synthetic fixture, WF-806 refers to WF-807 before that target appears. A batch-wide identity check sees both rows. A separate test checks that WF-911 and WF-910 pass validation in either order.</p>
+          <p><a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/fixtures/workflow_edge_cases.csv#L7">See the displayed WF-806 to WF-807 reference</a> · <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/test_core_validation.py#L136-L154">See the order check on a second pair (WF-911 and WF-910)</a></p>
           <p>Separately, WF-005 was open with no team assigned. That could leave an open request without a next owner. <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/data/raw/workflow_intake_sample.csv#L6">Inspect WF-005 in the source CSV</a> and <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/data/examples/validation_findings.csv#L5-L6">see the two recorded findings</a>.</p>
         </aside>
         <div class="project-link-card" aria-labelledby="project-links-title">
@@ -262,11 +278,12 @@
       <a href="../irw/"><span>Next case study</span><strong>Implementation Readiness</strong></a>
       <a href="saas-integration-reliability-support-troubleshooting.html"><span>Integration proof</span><strong>Integration Reliability</strong></a>
     </nav>
+
   </main>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>Tyler Windes · Workflow Intake Analysis Demo</p>
+      <p>Tyler Windes · Intake validation and SQL reporting</p>
       <p><a href="../index.html">Return to portfolio</a></p>
     </div>
     <p class="shell case-contact"><a href="../resume/">View Tyler’s résumé</a> · <a href="https://www.linkedin.com/in/tylerwindes">Contact Tyler on LinkedIn</a></p>

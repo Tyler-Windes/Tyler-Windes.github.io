@@ -1,0 +1,9 @@
+[hidden] { display: none !important; }
+.comparison-inputs { display: flex; flex-wrap: wrap; gap: .75rem; }
+.comparison-inputs label { display: block; }
+.comparison-inputs input, .comparison-inputs select, button { font: inherit; padding: .35rem .55rem; max-width: 100%; }
+.reader-document td, .reader-document th { padding: .4rem; text-align: left; }
+.reader-document table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+#result { font-weight: 700; }
+
+#example-order, #scenario { font: inherit; max-width: 100%; }

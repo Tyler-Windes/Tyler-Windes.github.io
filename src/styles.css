@@ -1490,3 +1490,31 @@ dd {
 @media screen and (max-width: 360px) {
   .reader-document h1 { font-size: 2rem; }
 }
+
+/* Compact case decisions use the same type and color tokens as the case page. */
+.decision-proof { margin-block: 1.5rem 2.5rem; min-width: 0; }
+.operating-case .decision-proof[id] { scroll-margin-block-start: .75rem; }
+@media screen and (min-width: 58rem) {
+  /* The sticky site header is 5rem plus its 1px border. */
+  .operating-case .decision-proof[id],
+  .case-study-document #failure-and-retest { scroll-margin-block-start: calc(5rem + 1px + .75rem); }
+}
+.decision-proof table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+.decision-proof th, .decision-proof td { vertical-align: top; }
+.decision-proof [data-exercise]:not([hidden]) { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: end; padding: .8rem; border: 1px solid currentColor; border-radius: .35rem; }
+[data-exercise] label { display: inline-grid; gap: .25rem; }
+[data-exercise] label:has(input[type="checkbox"]) { display: inline-flex; align-items: center; }
+[data-exercise] input[type="number"] { width: 7ch; }
+[data-exercise] button, [data-exercise] select, [data-exercise] input { font: inherit; }
+[data-exercise] p[role="status"] { flex: 1 0 100%; margin: 0; }
+.proof-images { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; }
+.proof-images figure { margin: 0; }
+.proof-images img { display: block; width: 100%; height: auto; }
+
+.resume-document li { list-style-type: none; padding-inline-start: .85em; text-indent: -.85em; }
+
+/* Keep wide evidence inside its own keyboard-accessible region. */
+.evidence-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+.evidence-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.evidence-scroll > pre { min-width: max-content; margin: 0; }
+.decision-proof .evidence-scroll > table { min-width: 25rem; }

@@ -1,0 +1,68 @@
+{
+  "order": "PO-0427",
+  "asOf": "2026-04-21",
+  "expected": 120,
+  "received": 120,
+  "open": 0,
+  "surplus": 0,
+  "damaged": 0,
+  "verifiedOnDate": 12,
+  "postableOnDate": 12,
+  "decision": "close",
+  "duplicateReceipts": [],
+  "conflictingReceipts": [],
+  "sources": [
+    {
+      "id": "ledger",
+      "date": "2026-04-10",
+      "kind": "expected",
+      "quantity": 120,
+      "locator": "sources.html#ledger-b2",
+      "sha256": "41e48c48fb4475990457036bb74675237c9dc1b34b9cc1bce8d018f9a3f5c503"
+    },
+    {
+      "id": "promise",
+      "date": "2026-04-18",
+      "kind": "promise",
+      "quantity": 12,
+      "locator": "sources.html#promise",
+      "sha256": "6f6b6ac1551a99c6014fbf238c3a26f4cff58b1a7b31923bb2583d0b3ab48f10"
+    },
+    {
+      "id": "final",
+      "date": "2026-04-21",
+      "kind": "receipt",
+      "quantity": 12,
+      "locator": "../document-search/records/GR-0421.pdf#page=1",
+      "sha256": "33fc3605de671852410cf4bb8466d275f372d4447280925517d5c1f2b17c84b3",
+      "receiptDisposition": "accepted"
+    },
+    {
+      "id": "initial",
+      "date": "2026-04-17",
+      "kind": "receipt",
+      "quantity": 108,
+      "locator": "../document-search/records/GR-0417.pdf#page=2",
+      "sha256": "b056dda1b8e11ec0ddf8bbba06c61a512be560edfebac27bc98f5bb24aeee4fa",
+      "receiptDisposition": "accepted"
+    }
+  ],
+  "unavailable": [],
+  "downstreamRecord": {
+    "schema": "fictional_inventory_entry_v2",
+    "order": "PO-0427",
+    "asOf": "2026-04-21",
+    "action": "close_shortage",
+    "receivedOnDate": 12,
+    "postableOnDate": 12,
+    "totalVerifiedReceived": 120,
+    "remaining": 0,
+    "surplus": 0,
+    "damaged": 0,
+    "receiptSources": [
+      "../document-search/records/GR-0421.pdf#page=1",
+      "../document-search/records/GR-0417.pdf#page=2"
+    ],
+    "disputedSources": []
+  }
+}

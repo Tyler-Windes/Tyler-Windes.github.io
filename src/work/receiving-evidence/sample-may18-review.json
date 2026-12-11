@@ -1,0 +1,87 @@
+{
+  "order": "PO-0512",
+  "asOf": "2026-05-18",
+  "expected": 60,
+  "received": 60,
+  "open": 0,
+  "surplus": 0,
+  "damaged": 2,
+  "verifiedOnDate": 0,
+  "postableOnDate": 0,
+  "decision": "review_conflicting_receipt",
+  "duplicateReceipts": [],
+  "conflictingReceipts": [
+    "GR-0513"
+  ],
+  "sources": [
+    {
+      "id": "may-order",
+      "date": "2026-05-12",
+      "kind": "expected",
+      "quantity": 60,
+      "locator": "records/PO-0512.pdf#page=1",
+      "sha256": "5339f787c5ef2f35f29916af413dbdbc2f885eaa13b37e84e5475fcfad6e82b6"
+    },
+    {
+      "id": "may-promise",
+      "date": "2026-05-14",
+      "kind": "promise",
+      "quantity": 12,
+      "locator": "records/promise-0512.eml",
+      "sha256": "71559086c183177cfcb1dbd630e2828606b14fdf56fd30a5d3f8216949b4ef8f"
+    },
+    {
+      "id": "may-revision",
+      "date": "2026-05-18",
+      "kind": "receipt",
+      "quantity": 49,
+      "locator": "records/GR-0513-R1.pdf#page=1",
+      "sha256": "dd7393545d1ce269b922145b4b704a6fffcfffb89d58269d83d7e10a3e22c9de",
+      "damaged": 2,
+      "receipt": "GR-0513",
+      "receiptDate": "2026-05-13",
+      "receiptDisposition": "disputed"
+    },
+    {
+      "id": "may-first",
+      "date": "2026-05-13",
+      "kind": "receipt",
+      "quantity": 48,
+      "locator": "records/GR-0513.pdf#page=1",
+      "sha256": "a9dd2718e7792429f42e658e31f0c899cd66bcfaade207041f1c4b8572289708",
+      "damaged": 2,
+      "receipt": "GR-0513",
+      "receiptDisposition": "accepted"
+    },
+    {
+      "id": "may-final",
+      "date": "2026-05-17",
+      "kind": "receipt",
+      "quantity": 12,
+      "locator": "records/GR-0517.pdf#page=1",
+      "sha256": "8a588a32caf212cf68dbf62e55d70681a6841e6fba0421d34b9c26492391de67",
+      "receipt": "GR-0517",
+      "receiptDisposition": "accepted"
+    }
+  ],
+  "unavailable": [],
+  "downstreamRecord": {
+    "schema": "fictional_inventory_entry_v2",
+    "order": "PO-0512",
+    "asOf": "2026-05-18",
+    "action": "review_conflicting_receipt",
+    "receivedOnDate": 0,
+    "postableOnDate": 0,
+    "totalVerifiedReceived": 60,
+    "remaining": 0,
+    "surplus": 0,
+    "damaged": 2,
+    "receiptSources": [
+      "records/GR-0513.pdf#page=1",
+      "records/GR-0517.pdf#page=1"
+    ],
+    "disputedSources": [
+      "records/GR-0513-R1.pdf#page=1"
+    ]
+  }
+}

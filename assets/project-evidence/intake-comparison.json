@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "Baseline",
+    "total": 30,
+    "valid": 21,
+    "review": 9,
+    "findings": {
+      "WF-005": [
+        {
+          "rule_id": "BOOL-MISSING-INFO",
+          "field": "missing_info_flag",
+          "message": "Record is explicitly marked as missing information",
+          "source_locator": "csv:row:6"
+        },
+        {
+          "rule_id": "OWNERSHIP-REQUIRED",
+          "field": "assigned_team",
+          "message": "Open or in-progress work requires an assigned team",
+          "source_locator": "csv:row:6"
+        }
+      ],
+      "WF-007": [
+        {
+          "rule_id": "CLOSURE-NOTES-REQUIRED",
+          "field": "resolution_notes",
+          "message": "Closed work requires resolution notes",
+          "source_locator": "csv:row:8"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "Owner_Only",
+    "total": 30,
+    "valid": 21,
+    "review": 9,
+    "findings": {
+      "WF-005": [
+        {
+          "rule_id": "BOOL-MISSING-INFO",
+          "field": "missing_info_flag",
+          "message": "Record is explicitly marked as missing information",
+          "source_locator": "csv:row:6"
+        }
+      ],
+      "WF-007": [
+        {
+          "rule_id": "CLOSURE-NOTES-REQUIRED",
+          "field": "resolution_notes",
+          "message": "Closed work requires resolution notes",
+          "source_locator": "csv:row:8"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "Owner_And_Information",
+    "total": 30,
+    "valid": 22,
+    "review": 8,
+    "findings": {
+      "WF-005": [],
+      "WF-007": [
+        {
+          "rule_id": "CLOSURE-NOTES-REQUIRED",
+          "field": "resolution_notes",
+          "message": "Closed work requires resolution notes",
+          "source_locator": "csv:row:8"
+        }
+      ]
+    }
+  }
+]

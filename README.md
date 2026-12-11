@@ -1,32 +1,22 @@
 # Tyler Windes Portfolio
 
-[Open the portfolio](https://tyler-windes.com/). Read how a founder implemented a destination rule at checkout and how a consultant built an index users could search. A fictional receiving file and three technical case studies provide independent work samples.
+Seven cases cover Shopify checkout and availability, delivered records search, Jira readiness, API integration recovery, intake reporting, receiving by date and desktop media curation. They cover operated and delivered work, distinct local exercises and source-linked decisions.
 
-## Preview and validate
+## Build and verify
 
-Use Node.js 24 from the repository root. No Node packages are required.
+Use Node 24. The static build has no dependency installation step.
 
-```powershell
-npm run build
-npm run validate
-npm run validate:publication
-npm run dev
-```
+    npm run build
+    npm run validate
+    npm run validate:publication
+    npm run preview
 
-Open http://127.0.0.1:4173/ and check a missing nested route, such as http://127.0.0.1:4173/missing/nested/. The recovery page links back to the homepage and intake case.
+For the regression suite, supply isolated writable PORTFOLIO_TEST_ROOT, PORTFOLIO_FIXTURE_ROOT and PORTFOLIO_TEST_EVIDENCE directories. Set PORTFOLIO_BROWSER_EXECUTABLE to the supported local browser for rendered regressions.
 
-For regression tests, choose writable, separate folders for local test fixtures and evidence:
+    npm test
 
-```powershell
-$verificationRoot = Join-Path (Split-Path -Parent (Get-Location).Path) 'portfolio-validation'
-$env:PORTFOLIO_FIXTURE_ROOT = Join-Path $verificationRoot 'fixtures'
-$env:PORTFOLIO_TEST_EVIDENCE = Join-Path $verificationRoot 'evidence'
-$env:PORTFOLIO_TEST_ROOT = Join-Path $verificationRoot 'entrypoint'
-New-Item -ItemType Directory -Path $env:PORTFOLIO_TEST_ROOT -Force
-Get-ChildItem -Force | Where-Object Name -NotIn '.git','dist','validation','node_modules' | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $env:PORTFOLIO_TEST_ROOT -Recurse
-}
-npm test
-```
+Read the canonical static files in src and their approved assets. Build output is dist. Browsers can use the cited static source records without scripting. Local interaction is provided on the search, receiving, storefront, delivered-search exercise and media case. The receiving and media exercises verify local source bytes before a decision or download. They alter no original files and write no inventory.
 
-The search uses local scripts and seven fictional records. A transcript and source links are also available without scripts. The site preserves the original evidence downloads alongside the case explanations.
+## Public résumé and evidence
+
+The HTML public résumé is separate from private application materials. Print its semantic content as a one-page tagged Letter PDF. Normalize internal proof destinations to the canonical Portfolio URL before accepting the PDF and verify text and link parity. Keep original historical test fixtures and pinned exhibits retrievable. Add evidence for a new decision as a separate, accurately labeled worked example; keep original customer records, private media and account controls outside this tree.

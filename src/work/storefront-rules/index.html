@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>When stock and destination disagree | Tyler Windes</title>
+  <title>State-by-state seed eligibility at checkout | Tyler Windes</title>
   <meta name="description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tyler Windes Portfolio">
-  <meta property="og:title" content="When stock and destination disagree | Tyler Windes">
+  <meta property="og:title" content="State-by-state seed eligibility at checkout | Tyler Windes">
   <meta property="og:description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/work/storefront-rules/">
   <meta property="og:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="When stock and destination disagree | Tyler Windes">
+  <meta name="twitter:title" content="State-by-state seed eligibility at checkout | Tyler Windes">
   <meta name="twitter:description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
   <meta name="twitter:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
   <meta name="twitter:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
@@ -30,19 +30,40 @@
   <main class="shell reader-document operating-case" id="main" tabindex="-1">
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Amkha Seed LLC · Founder and store operator</p>
-    <h1>When stock and destination disagree</h1>
-    <p class="reader-lead">Having a crop in stock did not mean I could sell it to every buyer. At Amkha Seed, I designed the storefront to prevent a restricted product from being sold to an affected destination.</p>
+    <h1>State-by-state seed eligibility at checkout</h1>
+    <p class="reader-lead">I built separate checks for shipping eligibility and available inventory. Shopify used the signed-in shopper's shipping ZIP to explain a restriction. The stock check excluded seed already promised to other customers. When supply was delayed, I checked whether a partner could fulfill the order before I made a promise.</p><section class="decision-proof" id="checkout-and-stock" aria-labelledby="checkout-and-stock-title">
+<h2 id="checkout-and-stock-title">In stock - can it ship?</h2>
+<p><strong>In the checkout:</strong> the catalog name and agency synonyms resolved to one variety. The product page showed restricted states. For a signed-in shopper, the cart checked the shipping ZIP and explained why a restricted item could not be added.</p>
+<h3>Dated rule illustration</h3>
+<p>Washington's list uses <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The destination in this example is Washington. The sample message is “This variety is restricted at your shipping destination.” <a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Read the Washington rule</a> and <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">compare the Kew synonym</a> (reviewed December 7, 2026). That example illustrates name matching. It does not identify an Amkha sale or establish eligibility in another state.</p>
+<h3>Stock and supplier example</h3>
+<table><caption>Illustrative inventory and checkout decisions</caption><thead><tr><th scope="col">Conditions</th><th scope="col">What the buyer can expect</th><th scope="col">Operator action</th></tr></thead><tbody>
+<tr><th scope="row">Eight on hand, six committed, restricted ZIP</th><td>Cart explains the restriction.</td><td>Two remain available to eligible buyers.</td></tr>
+<tr><th scope="row">Eligible ZIP, two requested</th><td>Two are available.</td><td>Recheck open orders before increasing available stock.</td></tr>
+<tr><th scope="row">Eligible ZIP, three requested</th><td>Only two are available now.</td><td>Confirm a partner shipment, offer an alternative or agree to wait before promising the remainder.</td></tr>
+<tr><th scope="row">Ambiguous plant identity or missing ZIP</th><td>Eligibility is unresolved.</td><td>Review identity or request the ZIP before making an eligibility decision in this example.</td></tr>
+</tbody></table>
+<form data-exercise="stock" hidden><label>Destination <select name="destination"><option value="blocked">Restricted ZIP</option><option value="eligible">Eligible ZIP</option><option value="unknown">Missing or unclear</option></select></label><label>Quantity already committed <input name="committed" type="number" min="0" max="8" value="6" required></label><label>Requested <input name="requested" type="number" min="1" value="3" required></label><label><input type="checkbox" name="delayed"> Supplier delayed</label><button type="submit">Check the example</button><p role="status"></p></form>
+<p><a href="../../assets/project-evidence/storefront-decisions.json">Open the source-linked decision data (JSON)</a>.</p>
+<script type="module" src="../decision-exercises.js"></script>
+</section>
+
     <h2>The decision at checkout</h2>
-    <p>I sourced specialty crops internationally, grew much of the assortment and sold it online. State requirements could change. An item could remain available in the catalog while its eligibility changed for a particular destination. The storefront needed to take both the product and the destination into account.</p>
-    <h2>How I would test that rule</h2>
-    <p>The three cases below use fictional products and regions to illustrate the behavior. The final case checks that a restriction on one product still lets an eligible product through.</p>
-    <table class="reader-table"><caption>Illustrative checkout cases</caption><thead><tr><th scope="col">Product</th><th scope="col">Region</th><th scope="col">Expected outcome</th></tr></thead>
-      <tbody><tr><th scope="row">A</th><td>North</td><td>Allow sale. The product is eligible here.</td></tr>
-      <tr><th scope="row">A</th><td>South</td><td>Prevent sale. The product is restricted here.</td></tr>
-      <tr><th scope="row">B</th><td>South</td><td>Allow sale. The restriction applies to A.</td></tr></tbody></table>
+    <p>I tracked changes to rules and guidance from agriculture agencies in all 50 states. When a rule used a common name, scientific synonym or older classification, I matched it to the right catalog variety. I updated the product page to show restricted states and the cart to enforce the restriction by shipping ZIP. Shoppers could still see an item when its sale to their destination was blocked.</p>
+    <h2>A current example of a name mismatch</h2>
+    <p>Washington’s published quarantine lists <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The same rule separately excepts accepted sterile cultivars of <i>Buddleia davidii</i>, an example of an exception below the species level. Sources reviewed December 7, 2026. They illustrate the decision and do not describe a past Amkha sale.</p>
+    <p><a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Washington’s published rule</a> · <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">Kew synonym record</a> · <a href="https://www.ams.usda.gov/rules-regulations/fsa">USDA interstate labeling overview</a> · <a href="https://www.ams.usda.gov/sites/default/files/media/StateNoxiousWeedsSeedList.pdf">USDA state requirements and name cross-references</a></p>
+    <h2>Fictional checkout tests</h2><p>These tests use fictional products and regions.</p>
+    <table><caption>Fictional product and destination decisions</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
+<tr><th scope="row">Same product, two names</th><td>Prevent sale. Both names resolve to the restricted fixture at the same destination.</td></tr>
+<tr><th scope="row">Same product, different destination</th><td>Allow sale in the separate fictional destination with no matching restriction.</td></tr>
+<tr><th scope="row">Rule changes</th><td>Update only the covered product and destination. Leave the unrelated product and destination decisions intact.</td></tr>
+</tbody></table>
+<p>If a catalog name could refer to two plants, send it for review before changing any checkout rule.</p>
     <h2>Other decisions behind the store</h2>
-    <p>I used market research and sales records to decide where to place products and which to promote. When ordering inventory, I compared stock on hand with open customer commitments. Those decisions required different information from the eligibility check, even when they concerned the same product.</p>
+    <p>I built a separate inventory system that matched open orders to stock on hand and updated Shopify availability in real time to prevent overselling. I used it to prioritize reorders and arranged for partner vendors to ship directly to customers during delays.</p><p>I managed 1,276 distinct Shopify product listings across categories and collections. I sourced rare varieties internationally and maintained germination instructions and region-specific growing guidance. I used market research and seasonal sales to select varieties, time promotions and plan product placement. I also managed SEO and affiliate partnerships.</p>
     <p class="case-next"><a href="../delivering-search/">See how user examples shaped a delivered search tool</a></p>
+
   </main>
 </body>
 </html>

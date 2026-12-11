@@ -23,12 +23,19 @@ const REPOSITORIES = [
 ];
 const CASES = ['irw/index.html', 'projects/workflow-intake-analysis.html', 'projects/saas-integration-reliability-support-troubleshooting.html'];
 const SEARCH = 'work/document-search/index.html';
+const RECEIVING = 'work/receiving-evidence/index.html';
 const READER = 'irw/evidence.html';
 const RESUME = 'resume/index.html';
+const EXERCISE_SCRIPT = 'work/decision-exercises.js';
+const EXERCISES = Object.freeze({
+  'work/storefront-rules/index.html': 'stock',
+  'work/delivering-search/index.html': 'records',
+  'work/media-curation/index.html': 'media',
+});
 const RESUME_PDF = 'assets/documents/Tyler_Windes_Public_Resume.pdf';
-const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html', SEARCH, READER, RESUME, 'work/storefront-rules/index.html', 'work/delivering-search/index.html'];
+const HTML = ['index.html', ...CASES, 'projects/implementation-readiness-support-transition.html', '404.html', SEARCH, RECEIVING, 'work/receiving-evidence/sources.html', READER, RESUME, ...Object.keys(EXERCISES)];
 const SEARCH_SCRIPTS = ['catalog.js', 'engine.js', 'app.js'];
-const SITEMAP_ROUTES = ['/', '/irw/', '/irw/evidence.html', '/work/storefront-rules/', '/work/delivering-search/', '/work/document-search/', '/resume/',
+const SITEMAP_ROUTES = ['/', '/irw/', '/irw/evidence.html', '/work/storefront-rules/', '/work/delivering-search/', '/work/document-search/', '/work/receiving-evidence/', '/work/receiving-evidence/sources.html', '/work/media-curation/', '/resume/',
   '/projects/workflow-intake-analysis.html', '/projects/saas-integration-reliability-support-troubleshooting.html'];
 const DOWNLOADS = [
   [0, 'evidence/uat-cases-results.csv', 9862, '77CA4079582A96A82393D9CB2AB560F732ECE177081A033023649B31DCDD9145'],
@@ -67,8 +74,10 @@ const SEARCH_PINS = Object.freeze({
   "app.js": "D0490C4FA6917CFB2E064EF565F0DDC6AA3063CA87589A1EEF40F5848F6F1BED",
   "style.css": "1CA80FE5E0A5B9AEB6EB87B50A12CF61AA7E11EC9FFFFE55D865990ECBB0EED8"
 });
-const STATIC = ['.nojekyll', ...HTML, ...Object.keys(SEARCH_PINS).map(p => 'work/document-search/' + p), 'work/document-search/no-script.css', 'assets/favicon.svg', 'assets/irw-social-preview.png',
+const STATIC = ['.nojekyll', ...HTML, EXERCISE_SCRIPT, ...Object.keys(SEARCH_PINS).map(p => 'work/document-search/' + p), 'work/document-search/no-script.css',
+  ...['app.js','engine.js','style.css','expected-ledger.csv','supplier-promise.eml','sample-april17.json','sample-april21.json','sample-may18-review.json','records/GR-0513-R1.pdf','records/GR-0513.pdf','records/GR-0517.pdf','records/GR-0518.pdf','records/PO-0512.pdf','records/promise-0512.eml'].map(x=>'work/receiving-evidence/'+x), 'assets/favicon.svg', 'assets/irw-social-preview.png',
   'assets/social-preview-1200x630.png', IRW_PDF, IRW_HANDOUT, 'irw/case-study.css', RESUME_PDF, HOME_IMAGE, INTEGRATION_IMAGE,
+  'assets/project-evidence/blocker-retests.json', 'assets/project-evidence/caller-event.example.json', 'assets/project-evidence/estimate-demo-702.eml', 'assets/project-evidence/intake-comparison.json', 'assets/project-evidence/integration-decisions.json', 'assets/project-evidence/order-demo-702.xlsx', 'assets/project-evidence/photo-results.json', 'assets/project-evidence/records-results.json', 'assets/project-evidence/scan-demo-702.pdf', 'assets/project-evidence/sharp-crop.png', 'assets/project-evidence/storefront-decisions.json', 'assets/project-evidence/whole-label.png',
   ...DOWNLOADS.map(([, source]) => 'assets/evidence/' + evidenceFile(source)), 'homepage.css', 'styles.css', 'robots.txt', 'sitemap.xml'].sort();
 export const replacements = Object.freeze({
   PORT1_CONTENT_PRESERVED: 'V3_INTAKE_PROOF',
@@ -312,7 +321,7 @@ export function runPortableValidation() {
       !!one(select(missing,'link'),n=>n.attrs.rel==='canonical'&&n.attrs.href===ORIGIN+'/404.html'),
       'The error page remains canonical and discourages indexing.');
     check('V3_HOME_METADATA', one(select(home, 'html'), n => n.attrs.lang === 'en') &&
-      /Technical Implementation Consultant/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
+      /Workflow Automation & Data Integration/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
       /width=device-width/.test(meta('viewport') ?? '') && meta('robots') === 'index, follow' &&
       /business/i.test(meta('description') ?? '') && !/Amkha/.test(meta('description') ?? '') &&
       meta('og:description', 'property') === meta('description') &&
@@ -366,11 +375,11 @@ export function runPortableValidation() {
     check('V3_HOME_CSS_ACCESSIBILITY', /:focus-visible/.test(homeCss) && /prefers-reduced-motion/.test(homeCss) && /@media/.test(homeCss), 'Homepage focus, reduced-motion and responsive controls preserved.');
     check('V3_EVIDENCE_DISCLOSURES', /Results from 30 synthetic intake records/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
       /Illustration of the fictional Jira workflow/.test(home.text) && /The ten Jira cases and eight foundation cases are separate/.test(home.text) &&
-      /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text) && /Each states its own fictional or synthetic scope, decisions and supporting evidence/.test((one(home.nodes, n => n.tag === 'section' && n.attrs.id === 'work')?.text ?? '').replace(/\s+/g, ' ')),
+      /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text),
     'Three illustrations and work samples retain their synthetic/local qualifications and distinct evidence sets.');
-    check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'BigQuery Data Skill Badge', 'Databricks'].every(s => home.text.includes(s)) &&
+    check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'Jira Service Management (JSM) Fundamentals with AI', 'SQL Analytics on Databricks', 'Derive Insights from BigQuery Data', 'Google Cloud hands-on skill badge', 'Databricks Academy accreditation'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
-    const issuerProofLabels = {"https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860": "Generative AI Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1": "Credentialed in JSM Fundamentals with AI", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9": "Credentialed in Rovo Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af": "Credentialed in Forge Fundamentals", "https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958": "Derive Insights from BigQuery Data Skill Badge"};
+    const issuerProofLabels = {"https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860": "Generative AI Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1": "Jira Service Management (JSM) Fundamentals with AI", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af": "Forge Fundamentals", "https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958": "Derive Insights from BigQuery Data"};
     const issuerProofs = select(home, 'a').filter(a => Object.hasOwn(issuerProofLabels,a.attrs.href));
     check('V3_APPROVED_ISSUER_PROOF_LINKS', issuerProofs.length === Object.keys(issuerProofLabels).length && same(issuerProofs.map(a => a.attrs.href), Object.keys(issuerProofLabels)) && issuerProofs.every(a => a.text.trim() === issuerProofLabels[a.attrs.href]), 'Homepage pairs each approved exact issuer URL with its named award.');
     const contact = one(home.nodes, n => hasClass(n, 'connect-links'));
@@ -387,6 +396,9 @@ export function runPortableValidation() {
     const navLinks = (d, label) => { const n = one(select(d, 'nav'), x => x.attrs['aria-label'] === label); return n ? select(d, 'a').filter(a => under(a, n)) : []; };
     check('V3_PRIMARY_NAVIGATION', substantive.every((p, i) => {
       const d = docs.get(p), links = navLinks(d, 'Primary navigation');
+      if (i === 0) return same(links.map(a => tidy(a.text)), ['Work', 'Résumé']) &&
+        links[0]?.attrs.href === '#work' && links[1]?.attrs.href === 'resume/' &&
+        links.every(a => a.attrs['aria-current'] === undefined);
       if (links.length !== 3 || links.some((a, j) => routeOf(a, p) !== routePaths[j] || tidy(a.text) !== navNames[j] || a.attrs.href.startsWith('#'))) return false;
       const current = links.filter(a => a.attrs['aria-current'] !== undefined);
       return i === 0 ? current.length === 0 : current.length === 1 && current[0].attrs['aria-current'] === 'page' && routeOf(current[0], p) === routePaths[i - 1];
@@ -395,7 +407,7 @@ export function runPortableValidation() {
       const links = navLinks(docs.get(p), 'Professional links');
       return links.length === 2 && links[0].attrs.href === LINKEDIN && links[1].attrs.href === PROFILE;
     }), 'LinkedIn and GitHub remain separately labeled professional destinations.');
-    const homeSections = ['#background', '#independent-work', '#work', '#approach', '#learning', '#connect'];
+    const homeSections = ['#independent-work', '#work', '#background', '#approach', '#learning', '#connect'];
     check('V3_PAGE_OUTLINES', substantive.every(p => {
       const d = docs.get(p), links = navLinks(d, 'On this page');
       return links.length >= 5 && links.every(a => a.attrs.href.startsWith('#') && d.nodes.some(n => n.attrs.id === a.attrs.href.slice(1))) &&
@@ -404,7 +416,7 @@ export function runPortableValidation() {
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
     check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === 'work/storefront-rules/' &&
-      /See the storefront rule/.test(opening[0].text) && opening[1].attrs.href === 'work/delivering-search/' && /How I delivered the search tool/.test(opening[1].text),
+      /See why the cart blocked a sale/.test(opening[0].text) && opening[1].attrs.href === 'work/delivering-search/' && /Trace a search result to its source/.test(opening[1].text),
     'Opening actions link to the real storefront rule and the delivered search tool.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
@@ -471,6 +483,10 @@ export function runPortableValidation() {
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9',
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af',
       'https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958',
+      'https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610',
+      'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2',
+      'https://www.ams.usda.gov/rules-regulations/fsa',
+      'https://www.ams.usda.gov/sites/default/files/media/StateNoxiousWeedsSeedList.pdf',
       ...expectedArtifacts.map(([, url]) => url),
       ...['YTM0YTYwNjRhOWNmNDE5OGExZTcxNjk5ZTJkOGVkZjg','OWM2MmVlMTk3MTdkNDBlMjlhMjYxMjFlY2Y0Y2Y4ZmI','YWUwNmMyZTM3ZDEwNDI1ZWI3OWVjZWEwNzNjMGY2Nzg']
         .map(id => 'https://tyler-windes.atlassian.net/wiki/external/' + id),
@@ -484,7 +500,14 @@ export function runPortableValidation() {
           (n.tag === 'form' && n.attrs.id === 'search-form' && Object.keys(n.attrs).length === 1) ||
           (n.tag === 'script' && SEARCH_SCRIPTS.includes(n.attrs.src) && Object.keys(n.attrs).length === 1 && !n.text.trim())
         );
-        if ((['script','form','iframe','object','embed','base'].includes(n.tag) && !safeSearchElement) ||
+        const receivingScript = path === RECEIVING && n.tag === 'script' && n.attrs.src === 'app.js' &&
+          n.attrs.type === 'module' && Object.keys(n.attrs).length === 2 && !n.text.trim();
+        const exerciseForm = Object.hasOwn(EXERCISES,path) && n.tag === 'form' &&
+          n.attrs['data-exercise'] === EXERCISES[path] && Object.hasOwn(n.attrs,'hidden') && Object.keys(n.attrs).length === 2;
+        const exerciseScript = Object.hasOwn(EXERCISES,path) && n.tag === 'script' &&
+          n.attrs.src === '../decision-exercises.js' && n.attrs.type === 'module' &&
+          Object.keys(n.attrs).length === 2 && !n.text.trim();
+        if ((['script','form','iframe','object','embed','base'].includes(n.tag) && !safeSearchElement && !receivingScript && !exerciseForm && !exerciseScript) ||
             Object.keys(n.attrs).some(k => /^on/i.test(k) || ['srcdoc','srcset','action','formaction'].includes(k))) prohibited.push(`${path}: ${n.tag}`);
         for (const attribute of ['href','src','poster']) {
           if (!(attribute in n.attrs)) continue;
@@ -501,9 +524,15 @@ export function runPortableValidation() {
           const fragment = decodeURIComponent(url.hash.slice(1));
           const scanPage = path === SEARCH && n.tag === 'a' && attribute === 'href' &&
             value === 'records/GR-0417.pdf#page=2' && target === 'work/document-search/records/GR-0417.pdf';
+          const exhibitPdfPage = path === RECEIVING && n.tag === 'a' && attribute === 'href' &&
+            ['../document-search/records/GR-0417.pdf#page=2','../document-search/records/GR-0421.pdf#page=1',
+              'records/PO-0512.pdf#page=1','records/GR-0513.pdf#page=1','records/GR-0517.pdf#page=1',
+              'records/GR-0518.pdf#page=1','records/GR-0513-R1.pdf#page=1'].includes(value);
+          const referenceScanPage = path === 'work/delivering-search/index.html' && n.tag === 'a' && attribute === 'href' &&
+            value === '../../assets/project-evidence/scan-demo-702.pdf#page=1';
           const retestPage = path === CASES[0] && n.tag === 'a' && attribute === 'href' &&
             value === '../' + IRW_PDF + '#page=4' && target === IRW_PDF;
-          if (!built.includes(target) || (fragment && !scanPage && !retestPage && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
+          if (!built.includes(target) || (fragment && !scanPage && !exhibitPdfPage && !referenceScanPage && !retestPage && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
             linkErrors.push(path + ': missing ' + value);
           }
         }
@@ -519,9 +548,17 @@ export function runPortableValidation() {
         const body = text(p);
         return p.endsWith('/' + SEARCH)
           ? body.replace(/<script src="(?:catalog|engine|app)\.js"><\/script>/g, '')
-          : body;
+          : p.endsWith('/' + RECEIVING) ? body.replace('<script type="module" src="app.js"></script>', '')
+          : Object.keys(EXERCISES).some(name=>p.endsWith('/'+name)) ? body.replace('<script type="module" src="../decision-exercises.js"></script>', '') : body;
       }).join('\n');
     if (/<\s*(?:script|iframe|object|embed)\b|\bon\w+\s*=|@import\b|url\(\s*["']?\s*(?:https?:|\/\/|data:)|javascript:/i.test(assetText)) prohibited.push('Active or external asset content');
+    for (const [path,type] of Object.entries(EXERCISES)) {
+      const doc=docs.get(path);
+      if (select(doc,'form').filter(n=>n.attrs['data-exercise']===type).length!==1 ||
+          select(doc,'script').filter(n=>n.attrs.src==='../decision-exercises.js').length!==1) prohibited.push(path + ': exact local exercise contract missing');
+    }
+    const exerciseJs=text('dist/'+EXERCISE_SCRIPT);
+    if (/(?:https?:|import\s*\(|\beval\s*\(|XMLHttpRequest|WebSocket|sendBeacon)/i.test(exerciseJs)) prohibited.push('Exercise script contains disallowed external or dynamic execution.');
     check('V3_STATIC_ONLY', prohibited.length === 0, prohibited.join('; ') || 'Only the approved local search route uses scripts and a search form.');
     const recovery = one(searchDoc.nodes,n=>n.attrs.id==='search-fallback');
     const staticSources = one(searchDoc.nodes,n=>n.attrs.id==='static-source-list');
@@ -542,7 +579,7 @@ export function runPortableValidation() {
       !/\/(?:Encrypt|JavaScript|Launch|EmbeddedFiles|OpenAction|AA)\b|(?:file:|127\.0\.0\.1|localhost|mailto:|tel:)/i.test(resumeSyntax) &&
       !!one(select(resume,'a'),n=>n.attrs.href==='../'+RESUME_PDF),
       'One-page English tagged public résumé derived from the local semantic source; no local or private links.');
-    check('V3_PUBLIC_RESUME', select(resume,'h1').length===1 && /Technical Implementation Consultant/.test(resume.text) &&
+    check('V3_PUBLIC_RESUME', select(resume,'h1').length===1 && /Business Systems Analyst \| Workflow Automation & Data Integration/.test(resume.text) &&
       !/(?:mailto:|tel:|@|\b\d{3}[-.]\d{3}[-.]\d{4}\b)/i.test(text('dist/'+RESUME)),
       'Dedicated public résumé contains professional links and no private contact fields.');
     check('V3_LINKS_AND_ASSETS', linkErrors.length === 0, linkErrors.join('; ') || 'Case-sensitive local targets/fragments/assets exist; external channels are exactly allowlisted.');

@@ -1,0 +1,11 @@
+To: receiving@example.test
+From: supplier@example.test
+Date: Thu, 14 May 2026 10:00:00 +0000
+Subject: PO-0512 line 1 - supplier estimate
+Message-ID: <fictional-0512-confirmation@example.test>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+We expect to deliver 12 cartons on May 17. This is an estimate and not a sign=
+ed receiving record.

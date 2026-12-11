@@ -68,7 +68,7 @@ const scenarios = [
   ['private-resume-contact', 'source', r => edit(r, 'src/resume/index.html', '</main>', '<p>private@example.test</p></main>'), 'V3_PUBLIC_RESUME'],
   ['missing-blocker-coverage-limit', 'source', r => edit(r, 'src/irw/index.html', 'The record contains no test of a Blocked transition with a field missing.', 'The test rejected a Blocked transition with a field missing.'), 'V3_EVIDENCE_READER_CONTEXT'],
   ['wrong-runbook-exhibit-anchor', 'source', r => edit(r, 'src/projects/saas-integration-reliability-support-troubleshooting.html', '#incident-2--service-unavailable-exhaustion-followed-by-replay', '#incident-3'), 'V3_LINKS_AND_ASSETS'],
-  ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes is a business systems analyst'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes is a business systems analyst','Tyler Windes is a business systems analyst at Amkha')); }, 'V3_HOME_METADATA'],
+  ['description-scope', 'source', r => { const p=join(r,'src/index.html'); const before=readFileSync(p,'utf8'); assert.ok(before.includes('Tyler Windes builds business systems'),'Description mutation anchor must exist'); writeFileSync(p,before.replaceAll('Tyler Windes builds business systems','Tyler Windes builds business systems for Amkha')); }, 'V3_HOME_METADATA'],
   ['extra-source-file', 'source', r => writeFileSync(join(r, 'src/unapproved.txt'), 'unexpected'), 'V3_STATIC_SOURCE_SET'],
   ['missing-source-stylesheet', 'source', r => rmSync(join(r, 'src/homepage.css')), 'V3_STATIC_SOURCE_SET'],
   ['extra-built-file', 'built', r => writeFileSync(join(r, 'dist/unapproved.txt'), 'unexpected'), 'V3_BUILD_FILE_SET'],
@@ -93,7 +93,7 @@ const scenarios = [
   ['stale-forge-claim', 'source', r => edit(r, 'src/irw/index.html', 'Jira reporting and the Forge readiness view remain planned', 'Jira reporting and the Forge readiness view were deployed'), 'V3_IRW_SCOPE'],
   ['wrong-package-binding', 'built', r => edit(r, 'package.json', 'npm run build && node scripts/validate-public-v3.mjs', 'node scripts/validate-public.mjs'), 'PACKAGE_WORKFLOW'],
   ['invalid-manifest-json', 'built', r => writeFileSync(join(r, 'validation/build-manifest.json'), '{broken'), 'V3_EXECUTION'],
-  ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="irw/">Implementation readiness', 'href="#work">Implementation readiness'), 'V3_PRIMARY_NAVIGATION'],
+  ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="#work">Work', 'href="#approach">Work'), 'V3_PRIMARY_NAVIGATION'],
   ['navigation-wrong-current', 'source', r => edit(r, 'src/irw/index.html', 'aria-current="page"', 'aria-current="step"'), 'V3_PRIMARY_NAVIGATION'],
   ['artifact-context-confusion', 'source', r => edit(r, 'src/irw/index.html', 'eight-case platform-neutral model', 'ten-case Atlassian test run'), 'V3_ARTIFACT_CONTEXT'],
   ['artifact-file-removed', 'source', r => edit(r, 'src/projects/workflow-intake-analysis.html', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/summary_metrics.csv', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/missing.csv'), 'V3_DIRECT_ARTIFACTS'],
@@ -122,7 +122,7 @@ test('portable gate accepts current content and rejects real defects with fresh 
   for (const name of ['positive-current', 'positive-legal-unicode']) {
     await t.test(name, () => {
       const root = copy(name);
-      if (name.endsWith('unicode')) edit(root, 'src/index.html', 'fictional receiving file', 'fictional receiving file - café example');
+      if (name.endsWith('unicode')) edit(root, 'src/index.html', 'signed receipt with the packing slip', 'fictional receiving file - café example');
       assert.equal(command(root, 'build').status, 0);
       const start = Date.now(), outcome = command(root, 'direct');
       const { report, failed } = record(name, root, outcome, start);
@@ -331,7 +331,7 @@ test('F-03 HTTP-backed missing-page assets and recovery', {
     const navigations = [];
     for (const [selector, path, heading, name] of [
       ['.button-primary', '/index.html', 'I turn operating rules into', 'PRIMARY'],
-      ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Workflow Intake Analysis Demo', 'SECONDARY'],
+      ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Intake validation and SQL reporting', 'SECONDARY'],
       ['.brand', '/index.html', 'I turn operating rules into', 'BRAND'],
     ]) {
       await navigate(url);

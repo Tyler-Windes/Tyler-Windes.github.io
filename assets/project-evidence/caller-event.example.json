@@ -1,0 +1,12 @@
+{
+  "event_id": "EVENT-4101",
+  "event_version": 1,
+  "event_type": "account.created",
+  "account_id": "ACCOUNT-4101",
+  "account_status": "Active",
+  "support_tier": "Priority",
+  "region": "Europe",
+  "product_family": "Analytics",
+  "contract_state": "Current",
+  "occurred_at": "T+0001"
+}

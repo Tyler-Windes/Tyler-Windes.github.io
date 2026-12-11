@@ -134,6 +134,15 @@
       <p><a href="https://tyler-windes.atlassian.net/wiki/external/YWUwNmMyZTM3ZDEwNDI1ZWI3OWVjZWEwNzNjMGY2Nzg">Open the completion and validation summary</a></p>
     </section>
 
+    <aside class="decision-proof" aria-labelledby="handoff-card">
+<h3 id="handoff-card">What support needs to take over</h3>
+<dl><dt>Owner</dt><dd>Readiness owner assigns the blocker. Support records the next owner in the handoff.</dd>
+<dt>Reason and action</dt><dd>Confirm IRW-76 blocks IRW-75 before retesting UAT-004. Verify source test IDs separately against UAT-006.</dd>
+<dt>Next update</dt><dd>Record the time and responsible owner in the handoff before routing to Blocked.</dd>
+<dt>Go or hold</dt><dd>Review the original failure and passing retest before proceeding. Hold on a missing owner, unclear dependency or missing source test ID.</dd>
+<dt>Escalation and rollback</dt><dd>Escalate to the readiness owner if the evidence conflicts. If a change reverses a verified result, restore the prior accepted configuration and repeat the relevant test. This is a handoff example, not an incident report.</dd></dl>
+<p><a href="index.html#foundation-blocker-check">Check what a blocker needs in the separate local exercise</a>.</p>
+</aside>
     <section class="case-study-section" aria-labelledby="scope-and-follow-on">
       <h2 id="scope-and-follow-on">Project scope and follow-on work</h2>
       <p>I worked on a fictional service request and used automation assistance. I directed the work, made the design and readiness decisions, checked the evidence and prepared the handoff. The reported results describe the exercise.</p>

@@ -1,0 +1,116 @@
+{
+  "scope": "Local synthetic account event and support entitlement. No live SaaS.",
+  "caller": {
+    "input": {
+      "event_id": "EVENT-4101",
+      "event_version": 1,
+      "event_type": "account.created",
+      "account_id": "ACCOUNT-4101",
+      "account_status": "Active",
+      "support_tier": "Priority",
+      "region": "Europe",
+      "product_family": "Analytics",
+      "contract_state": "Current",
+      "occurred_at": "T+0001"
+    },
+    "accepted": {
+      "disposition": "APPLIED",
+      "attempt_count": 1,
+      "target_state": {
+        "account_id": "ACCOUNT-4101",
+        "entitlement_status": "ENABLED",
+        "support_priority": "High",
+        "coverage_region": "Europe",
+        "product_scope": "ANALYTICS",
+        "source_version": 1,
+        "correlation_id": "TRACE-LOCAL-0001",
+        "last_event_id": "EVENT-4101",
+        "updated_at": "T+0001"
+      }
+    },
+    "verified_all_fields": {
+      "account_id": "ACCOUNT-4101",
+      "entitlement_status": "ENABLED",
+      "support_priority": "High",
+      "coverage_region": "Europe",
+      "product_scope": "ANALYTICS",
+      "source_version": 1,
+      "correlation_id": "TRACE-LOCAL-0001",
+      "last_event_id": "EVENT-4101",
+      "updated_at": "T+0001"
+    },
+    "duplicate": {
+      "disposition": "DUPLICATE_IGNORED",
+      "attempt_count": 0,
+      "target_state": {
+        "account_id": "ACCOUNT-4101",
+        "entitlement_status": "ENABLED",
+        "support_priority": "High",
+        "coverage_region": "Europe",
+        "product_scope": "ANALYTICS",
+        "source_version": 1,
+        "correlation_id": "TRACE-LOCAL-0001",
+        "last_event_id": "EVENT-4101",
+        "updated_at": "T+0001"
+      }
+    },
+    "invalid": {
+      "disposition": "REJECTED_MISSING_REQUIRED_FIELD",
+      "attempt_count": 0,
+      "target_state": {
+        "account_id": "ACCOUNT-4101",
+        "entitlement_status": "ENABLED",
+        "support_priority": "High",
+        "coverage_region": "Europe",
+        "product_scope": "ANALYTICS",
+        "source_version": 1,
+        "correlation_id": "TRACE-LOCAL-0001",
+        "last_event_id": "EVENT-4101",
+        "updated_at": "T+0001"
+      }
+    },
+    "invalid_missing_field": "region",
+    "duplicate_and_invalid_additional_target_writes": 0
+  },
+  "replay": {
+    "older_event": {
+      "disposition": "DEAD_LETTERED_RETRY_EXHAUSTED",
+      "attempt_count": 3,
+      "target_state": null
+    },
+    "newer_target": {
+      "account_id": "ACCOUNT-1003",
+      "entitlement_status": "ENABLED",
+      "support_priority": "Urgent",
+      "coverage_region": "AsiaPacific",
+      "product_scope": "SERVICE_HUB",
+      "source_version": 2,
+      "correlation_id": "TRACE-LOCAL-0020",
+      "last_event_id": "EVENT-5100",
+      "updated_at": "T+0020"
+    },
+    "disposition": {
+      "disposition": "REPLAY_SUPERSEDED",
+      "attempt_count": 0,
+      "target_state": {
+        "account_id": "ACCOUNT-1003",
+        "entitlement_status": "ENABLED",
+        "support_priority": "Urgent",
+        "coverage_region": "AsiaPacific",
+        "product_scope": "SERVICE_HUB",
+        "source_version": 2,
+        "correlation_id": "TRACE-LOCAL-0020",
+        "last_event_id": "EVENT-5100",
+        "updated_at": "T+0020"
+      },
+      "failed_source_version": 1,
+      "preserved_target_version": 2
+    },
+    "writes": 0
+  },
+  "separate_mismatch": {
+    "expected": "High",
+    "observed": "Normal",
+    "verified": "High"
+  }
+}

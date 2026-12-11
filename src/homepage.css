@@ -351,3 +351,17 @@ em{font-family:var(--display);font-weight:400}
  .hero-intro{line-height:1.5}
  .hero-availability{margin-bottom:10px}
 }
+
+.project-proof { padding-block: 32px; border-bottom: 1px solid var(--line); }
+.project-proof > p { max-width: 74ch; }
+.project-proof article + article { margin-top: 1em; }
+.proof-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1.25rem; max-width: 780px; }
+.proof-images figure { margin: 0; }
+.proof-images img { display: block; max-width: 100%; height: auto; }
+.proof-images figcaption { margin-top: .4rem; }
+
+/* Bring shipped cases and the recovery/capture paths into the initial scan. */
+@media (max-width: 42rem) {
+  .home-toc { display: none; }
+  .hero { padding-bottom: 1.4rem; }
+}

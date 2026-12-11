@@ -2,3 +2,10 @@
 *.png binary
 
 *.pdf binary
+
+*.eml -text
+assets/project-evidence/*.json -text
+src/styles.css -text
+src/work/document-search/index.html -text
+src/work/receiving-evidence/expected-ledger.csv -text
+src/work/receiving-evidence/style.css -text

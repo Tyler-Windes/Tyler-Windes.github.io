@@ -1,0 +1,50 @@
+{
+  "order": "PO-0427",
+  "asOf": "2026-04-17",
+  "expected": 120,
+  "received": 108,
+  "open": 12,
+  "surplus": 0,
+  "damaged": 0,
+  "verifiedOnDate": 108,
+  "postableOnDate": 108,
+  "decision": "post_verified_count_leave_balance_open",
+  "duplicateReceipts": [],
+  "conflictingReceipts": [],
+  "sources": [
+    {
+      "id": "ledger",
+      "date": "2026-04-10",
+      "kind": "expected",
+      "quantity": 120,
+      "locator": "sources.html#ledger-b2",
+      "sha256": "41e48c48fb4475990457036bb74675237c9dc1b34b9cc1bce8d018f9a3f5c503"
+    },
+    {
+      "id": "initial",
+      "date": "2026-04-17",
+      "kind": "receipt",
+      "quantity": 108,
+      "locator": "../document-search/records/GR-0417.pdf#page=2",
+      "sha256": "b056dda1b8e11ec0ddf8bbba06c61a512be560edfebac27bc98f5bb24aeee4fa",
+      "receiptDisposition": "accepted"
+    }
+  ],
+  "unavailable": [],
+  "downstreamRecord": {
+    "schema": "fictional_inventory_entry_v2",
+    "order": "PO-0427",
+    "asOf": "2026-04-17",
+    "action": "review_open_shortage",
+    "receivedOnDate": 108,
+    "postableOnDate": 108,
+    "totalVerifiedReceived": 108,
+    "remaining": 12,
+    "surplus": 0,
+    "damaged": 0,
+    "receiptSources": [
+      "../document-search/records/GR-0417.pdf#page=2"
+    ],
+    "disputedSources": []
+  }
+}

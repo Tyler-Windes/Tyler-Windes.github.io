@@ -18,12 +18,12 @@ const artifactSets=[
  ['projects/saas-integration-reliability-support-troubleshooting.html','saas-integration-reliability-support-troubleshooting','3e982233b4df0029614068d9ebe21409580ae608',['evidence/execution-and-reconciliation.json','evidence/structured-execution-trace.jsonl']]
 ];
 for(const [i,page] of pages.entries()){
- test(`direct consistent primary navigation: ${page}`,()=>{const html=read(page),links=anchors(nav(html,'Primary navigation'));assert.equal(links.length,3);assert.deepEqual(links.map(a=>a.text),labels);assert.deepEqual(links.map(a=>target(a.href,page)),destinations);assert.ok(links.every(a=>!a.href.startsWith('#')));assert.deepEqual(links.filter(a=>a.current==='page').map(a=>target(a.href,page)),i?[destinations[i-1]]:[]);});
+ test(`direct consistent primary navigation: ${page}`,()=>{const html=read(page),links=anchors(nav(html,'Primary navigation'));if(i===0){assert.deepEqual(links.map(a=>[a.href,a.text]),[['#work','Work'],['resume/','Résumé']]);return;}assert.equal(links.length,3);assert.deepEqual(links.map(a=>a.text),labels);assert.deepEqual(links.map(a=>target(a.href,page)),destinations);assert.ok(links.every(a=>!a.href.startsWith('#')));assert.deepEqual(links.filter(a=>a.current==='page').map(a=>target(a.href,page)),i?[destinations[i-1]]:[]);});
  test(`professional destinations stay separate: ${page}`,()=>{assert.deepEqual(anchors(nav(read(page),'Professional links')).map(a=>a.href),['https://www.linkedin.com/in/tylerwindes','https://github.com/Tyler-Windes']);});
  test(`local outline has actual fragment targets: ${page}`,()=>{const h=read(page),links=anchors(nav(h,'On this page'));assert.ok(links.length>=5);for(const a of links){assert.ok(a.href.startsWith('#'));assert.ok(h.includes(`id="${a.href.slice(1)}"`));}});
 }
-test('homepage outline matches section order including independent work',()=>assert.deepEqual(anchors(nav(read('index.html'),'On this page')).map(a=>a.href),['#background','#independent-work','#work','#approach','#learning','#connect']));
-test('homepage opens the founder decision and the delivered search account',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'work/storefront-rules/');assert.match(a[0].text,/See the storefront rule/);assert.equal(a[1]?.href,'work/delivering-search/');assert.match(a[1]?.text,/How I delivered the search tool/);});
+test('homepage outline matches section order including independent work',()=>assert.deepEqual(anchors(nav(read('index.html'),'On this page')).map(a=>a.href),['#independent-work','#work','#background','#approach','#learning','#connect']));
+test('homepage opens the founder decision and the delivered search account',()=>{const h=read('index.html'),part=/<div class="hero-actions">([\s\S]*?)<\/div>/.exec(h)?.[1]??'',a=anchors(part);assert.equal(a[0]?.href,'work/storefront-rules/');assert.match(a[0].text,/See why the cart blocked a sale/);assert.equal(a[1]?.href,'work/delivering-search/');assert.match(a[1]?.text,/Trace a search result to its source/);});
 test('three homepage cards expose two direct case links and one source action each',()=>{const h=read('index.html'),cards=[...h.matchAll(/<article\b[^>]*aria-labelledby="(?:featured|data|integration)-title"[^>]*>([\s\S]*?)<\/article>/g)];assert.equal(cards.length,3);for(let i=0;i<3;i++){const a=anchors(cards[i][1]);assert.equal(a.filter(a=>target(a.href,'index.html')===destinations[i]).length,2);const actions=cards[i][1].indexOf('class="case-actions');assert.ok(actions>=0);if(i>0)assert.ok(actions<cards[i][1].indexOf('<figure'));assert.ok(a.some(a=>/View .+ evidence on GitHub/.test(a.text)));}});
 for(const [page,repo,revision,paths] of artifactSets)test(`two exact evidence files linked: ${page}`,()=>{const a=anchors(read(page));for(const p of paths){const matches=a.filter(x=>x.href===`https://github.com/Tyler-Windes/${repo}/blob/${revision}/${p}`);assert.equal(matches.length,1);assert.match(matches[0].text,/\((CSV|JSON|JSONL)\)/);}});
 test('foundation files are explicitly separated from ten-case IRW evidence',()=>{const h=read('irw/index.html'),block=/<div class="artifact-links" id="foundation-artifacts">([\s\S]*?)<\/div>/.exec(h)?.[1]??'';assert.match(block,/eight-case/i);assert.match(block,/separate ten-case/i);assert.match(block,/platform-neutral/);});
@@ -32,9 +32,9 @@ test('new cross-case links do not pass through old redirect',()=>{for(const p of
 test('approved simpler labels and planned status retained',()=>{assert.match(read('projects/workflow-intake-analysis.html'),/>Scope and limitations<\/h2>/);assert.match(read(pages[3]),/>Local implementation<\/dt>/);assert.match(read('irw/index.html'),/Jira reporting and the Forge readiness view remain planned/);});
 test('homepage surfaces the search and the evidence-based role',()=>{
   const h=clean(read('index.html'));
-  assert.ok(h.includes('Business Systems Analyst | Technical Implementation Consultant'));
+  assert.ok(h.includes('Business Systems Analyst | Workflow Automation & Data Integration'));
   assert.ok(h.includes('I kept Validation separate from Done and recorded passing retests alongside the original failures.'));
-  assert.ok(anchors(read('index.html')).some(a=>a.href==='work/document-search/'&&/receiving file/.test(a.text)));
+  assert.ok(anchors(read('index.html')).some(a=>a.href==='work/document-search/'&&a.text === 'Compare the signed receipt with the packing slip'));
   assert.ok(anchors(read('index.html')).some(a=>a.href==='resume/'&&a.text==='View résumé'));
 });
 test('readiness opens the stable failure-and-retest anchor',()=>{
@@ -101,7 +101,9 @@ test('new case pages distinguish operating work, illustrative examples and publi
   const storefront = readFileSync(join(root, 'src/work/storefront-rules/index.html'), 'utf8');
   assert.match(storefront, /Founder and store operator/);
   assert.match(storefront, /fictional products and regions/);
-  assert.equal((storefront.match(/<th scope="row">/g) ?? []).length, 3);
+  assert.equal((storefront.match(/<th scope="row">/g) ?? []).length, 7);
+  assert.match(storefront, /Dated rule illustration/);
+  assert.match(storefront, /Stock and supplier example/);
   assert.match(storefront, /Prevent sale/);
   assert.match(storefront, /Allow sale/);
   const search = readFileSync(join(root, 'src/work/delivering-search/index.html'), 'utf8');

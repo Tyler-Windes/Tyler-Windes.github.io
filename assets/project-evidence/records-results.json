@@ -1,0 +1,51 @@
+{
+  "scope": "New reference exercise, not a run of the delivered records tool",
+  "indexed_order": "DEMO-702",
+  "routing_and_result": [
+    {
+      "file": "order-demo-702.xlsx",
+      "locator": "Sheet3!B2",
+      "route": "bounded XLSX cell read",
+      "field": "order",
+      "units": 60,
+      "sha256": "a28d5a472cfadaaeb5f2f78ace7e4a342c70daa8bb87446fdfe0af54657a5cb0"
+    },
+    {
+      "file": "estimate-demo-702.eml",
+      "locator": "MIME body part 1",
+      "route": "governed MIME parser",
+      "field": "promise",
+      "units": 60,
+      "sha256": "eb8f7ddd2a0ad225d911bf5711e3f33e299a993c43b0b661ef7f2365ab694aa0"
+    },
+    {
+      "file": "scan-demo-702.pdf",
+      "locator": "page 1",
+      "route": "CPU OCR",
+      "field": "receipt",
+      "units": 48,
+      "sha256": "170ceed7720a79829a38f1e068a83ed6f7131e823900d52342084c6ade20cc65"
+    }
+  ],
+  "receipt_decision": {
+    "verified_usable": 48,
+    "source": {
+      "file": "scan-demo-702.pdf",
+      "locator": "page 1",
+      "route": "CPU OCR",
+      "field": "receipt",
+      "units": 48,
+      "sha256": "170ceed7720a79829a38f1e068a83ed6f7131e823900d52342084c6ade20cc65"
+    },
+    "rejected_alternatives": "60 is the supplier estimate and the purchase order quantity."
+  },
+  "unresolved": "The tested records do not identify a received lot or serial.",
+  "coverage": [
+    "one one-page raster scan",
+    "one explicit EML",
+    "one XLSX cell",
+    "local FTS5 and separate source map"
+  ],
+  "unexercised_original_system": "Multimodal application launch, customer-origin inputs and original downstream workflow.",
+  "readback": "Three cross-format search hits; original fixture hashes pinned."
+}

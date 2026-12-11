@@ -1,0 +1,106 @@
+{
+  "scope": "New executable local check of a documented foundation rule. Separate from prior Jira evidence, automation and restore work.",
+  "contract": "Platform-neutral foundation: application of the Blocked-transition completeness rule from docs/scenario-and-configuration.md and role-based-quick-reference.md.",
+  "cases": [
+    {
+      "case": "missing_owner",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "reason": "Field-definition ambiguity",
+        "next_action": "Confirm the exception-filter definition",
+        "next_update": "T+1"
+      },
+      "observed": {
+        "disposition": "REJECT_MISSING_BLOCKER_FIELDS",
+        "state": "InProgress",
+        "missing": [
+          "owner"
+        ]
+      }
+    },
+    {
+      "case": "missing_reason",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "owner": "Fulfiller",
+        "next_action": "Confirm the exception-filter definition",
+        "next_update": "T+1"
+      },
+      "observed": {
+        "disposition": "REJECT_MISSING_BLOCKER_FIELDS",
+        "state": "InProgress",
+        "missing": [
+          "reason"
+        ]
+      }
+    },
+    {
+      "case": "missing_next_action",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "owner": "Fulfiller",
+        "reason": "Field-definition ambiguity",
+        "next_update": "T+1"
+      },
+      "observed": {
+        "disposition": "REJECT_MISSING_BLOCKER_FIELDS",
+        "state": "InProgress",
+        "missing": [
+          "next_action"
+        ]
+      }
+    },
+    {
+      "case": "missing_next_update",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "owner": "Fulfiller",
+        "reason": "Field-definition ambiguity",
+        "next_action": "Confirm the exception-filter definition"
+      },
+      "observed": {
+        "disposition": "REJECT_MISSING_BLOCKER_FIELDS",
+        "state": "InProgress",
+        "missing": [
+          "next_update"
+        ]
+      }
+    },
+    {
+      "case": "complete_record",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "owner": "Fulfiller",
+        "reason": "Field-definition ambiguity",
+        "next_action": "Confirm the exception-filter definition",
+        "next_update": "T+1"
+      },
+      "observed": {
+        "disposition": "ACCEPT_BLOCKED",
+        "state": "Blocked",
+        "missing": []
+      }
+    },
+    {
+      "case": "corrected_next_update",
+      "record": {
+        "current_state": "InProgress",
+        "requested_state": "Blocked",
+        "owner": "Fulfiller",
+        "reason": "Field-definition ambiguity",
+        "next_action": "Confirm the exception-filter definition",
+        "next_update": "T+1"
+      },
+      "observed": {
+        "disposition": "ACCEPT_BLOCKED",
+        "state": "Blocked",
+        "missing": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "New reference exercise, not a recording of the delivered photo app",
+  "algorithm": "Local Pillow edge-variance score inside the label crop",
+  "scores": {
+    "sharp-crop.png": 8491.778,
+    "whole-label.png": 247.327
+  },
+  "suggestion": "sharp-crop.png",
+  "review_choice": {
+    "file": "whole-label.png",
+    "reason": "This example preserves the visible lot number MAY-06."
+  },
+  "index_change": {
+    "columns": [
+      "group",
+      "selected",
+      "tag"
+    ],
+    "before": [
+      "BOX K-214",
+      "sharp-crop.png",
+      "label-review"
+    ],
+    "after": [
+      "BOX K-214",
+      "whole-label.png",
+      "lot-visible"
+    ],
+    "after_undo": [
+      "BOX K-214",
+      "sharp-crop.png",
+      "label-review"
+    ]
+  },
+  "file_sha256_unchanged": {
+    "sharp-crop.png": "7b4eb9d188034d90c5672a1b551f5a85880c838a576aa1bcc27b260c064fc121",
+    "whole-label.png": "5950a31c811cd8574ebea9c4feea45b60d0ef98a5f05def1709a410737409928"
+  }
+}
