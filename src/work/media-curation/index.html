@@ -30,28 +30,29 @@
 <main class="shell reader-document operating-case" id="main" tabindex="-1">
 <p><a href="../../#work">Portfolio work</a> · <a href="../../resume/">Résumé</a> · <a href="../delivering-search/#reference-exercise">Delivered records search</a></p>
 <h1>Desktop Media Curation</h1>
-<p class="reader-lead">I led development of a desktop app that organizes photos, videos and documents by content. It recommends photographs for a portfolio using criteria such as lighting. Reviewers can compare versions, override a suggestion, reverse index changes and verify exported copies against the originals. The local exercise names the indexed item before downloading and after Undo.</p>
+    <p class="lede-fact">I led development of a desktop app that organizes media by content. Sorting a list could change which files the same rows referred to. I specified that the app had to ask for a fresh selection before applying a bulk edit. I reviewed the test that changed the sort order and tried the edit.</p>
+<p class="reader-lead">I led development of a desktop app that organizes photos, videos and documents by content. It recommends photographs for a portfolio using criteria such as lighting. Reviewers can compare versions, override a suggestion, reverse index changes and verify exported copies against the originals. The browser comparison names the indexed item before downloading and after Undo.</p>
 <section class="decision-proof" id="review-exercise" aria-labelledby="review-exercise-title">
 <h2 id="review-exercise-title">Choose what to keep and verify the original</h2>
-<p>The first generated sample is sharper. I would select the second because the task requires the visible lot MAY-06. These are two independent generated images. The scores and controls below illustrate a decision and undo, separate from the desktop app's original scoring and interface.</p>
+<p>The first image is sharper. I would select the second because the task requires the visible lot MAY-06. These are two independent generated images. The scores and controls below illustrate a decision and undo, separate from the desktop app's original scoring and interface.</p>
 <div class="proof-images">
-<figure><a href="../../assets/project-evidence/sharp-crop.png"><img src="../../assets/project-evidence/sharp-crop.png" width="370" height="245" alt="Generated image of a sharp box label, with no visible lot number"></a><figcaption>Sample A - suggested by the reference score</figcaption></figure>
-<figure><a href="../../assets/project-evidence/whole-label.png"><img src="../../assets/project-evidence/whole-label.png" width="370" height="245" alt="Separate generated label with the visible lot MAY-06"></a><figcaption>Sample B - retains the evidence needed for review</figcaption></figure>
+<figure><a href="../../assets/project-evidence/sharp-crop.png"><img src="../../assets/project-evidence/sharp-crop.png" width="370" height="245" alt="Generated image of a sharp box label, with no visible lot number"></a><figcaption>Image A - suggested by the reference score</figcaption></figure>
+<figure><a href="../../assets/project-evidence/whole-label.png"><img src="../../assets/project-evidence/whole-label.png" width="370" height="245" alt="Separate generated label with the visible lot MAY-06"></a><figcaption>Image B - retains the evidence needed for review</figcaption></figure>
 </div>
 <form data-exercise="media" hidden>
-<label>Working selection <select name="selection"><option value="sample-a">Sample A</option><option value="sample-b">Sample B</option></select></label>
+<label>Working selection <select name="selection"><option value="sample-a">Image A</option><option value="sample-b">Image B</option></select></label>
 <button type="button" data-action="reorder">Change sort</button>
 <button type="button" data-action="refresh">Confirm current selection</button>
 <button type="submit">Apply to the example index</button>
 <button type="button" data-action="undo">Undo index edit</button>
-<p data-indexed>Indexed item: Sample A</p>
-<button type="button" data-action="export">Verify and download indexed original (Sample A)</button>
+<p data-indexed>Indexed item: Image A</p>
+<button type="button" data-action="export">Verify and download indexed original (Image A)</button>
 <p role="status"></p>
 </form>
 <table><caption>Readable walkthrough when scripting is unavailable</caption><thead><tr><th scope="col">Step</th><th scope="col">Decision</th></tr></thead><tbody>
-<tr><th scope="row">Review</th><td>The local comparison suggests Sample A. Select Sample B for the visible lot.</td></tr>
+<tr><th scope="row">Review</th><td>The browser comparison suggests Image A. Select Image B for the visible lot.</td></tr>
 <tr><th scope="row">Protect</th><td>If the sort changes after selecting, confirm the intended selection in the new view before applying.</td></tr>
-<tr><th scope="row">Apply and undo</th><td>The example index changes to Sample B. Undo restores Sample A. The two image files stay unchanged.</td></tr>
+<tr><th scope="row">Apply and undo</th><td>The example index changes to Image B. Undo restores Image A. The two image files stay unchanged.</td></tr>
 <tr><th scope="row">Export</th><td>Download the indexed original only when the bytes match its recorded SHA-256. The export is a copy.</td></tr>
 </tbody></table>
 <p><a href="../../assets/project-evidence/photo-results.json">Inspect reference scores, index changes and source digests (JSON)</a></p>

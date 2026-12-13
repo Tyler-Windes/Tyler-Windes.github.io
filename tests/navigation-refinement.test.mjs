@@ -18,7 +18,7 @@ const artifactSets=[
  ['projects/saas-integration-reliability-support-troubleshooting.html','saas-integration-reliability-support-troubleshooting','3e982233b4df0029614068d9ebe21409580ae608',['evidence/execution-and-reconciliation.json','evidence/structured-execution-trace.jsonl']]
 ];
 for(const [i,page] of pages.entries()){
- test(`direct consistent primary navigation: ${page}`,()=>{const html=read(page),links=anchors(nav(html,'Primary navigation'));if(i===0){assert.deepEqual(links.map(a=>[a.href,a.text]),[['#work','Work'],['resume/','Résumé']]);return;}assert.equal(links.length,3);assert.deepEqual(links.map(a=>a.text),labels);assert.deepEqual(links.map(a=>target(a.href,page)),destinations);assert.ok(links.every(a=>!a.href.startsWith('#')));assert.deepEqual(links.filter(a=>a.current==='page').map(a=>target(a.href,page)),i?[destinations[i-1]]:[]);});
+ test(`direct consistent primary navigation: ${page}`,()=>{const html=read(page),links=anchors(nav(html,'Primary navigation'));if(i===0){assert.deepEqual(links.map(a=>[a.href,a.text]),[['#independent-work','Work'],['resume/','Résumé']]);return;}assert.equal(links.length,3);assert.deepEqual(links.map(a=>a.text),labels);assert.deepEqual(links.map(a=>target(a.href,page)),destinations);assert.ok(links.every(a=>!a.href.startsWith('#')));assert.deepEqual(links.filter(a=>a.current==='page').map(a=>target(a.href,page)),i?[destinations[i-1]]:[]);});
  test(`professional destinations stay separate: ${page}`,()=>{assert.deepEqual(anchors(nav(read(page),'Professional links')).map(a=>a.href),['https://www.linkedin.com/in/tylerwindes','https://github.com/Tyler-Windes']);});
  test(`local outline has actual fragment targets: ${page}`,()=>{const h=read(page),links=anchors(nav(h,'On this page'));assert.ok(links.length>=5);for(const a of links){assert.ok(a.href.startsWith('#'));assert.ok(h.includes(`id="${a.href.slice(1)}"`));}});
 }
@@ -100,7 +100,7 @@ for (const [name, mutate, expected] of [
 test('new case pages distinguish operating work, illustrative examples and public exercises', () => {
   const storefront = readFileSync(join(root, 'src/work/storefront-rules/index.html'), 'utf8');
   assert.match(storefront, /Founder and store operator/);
-  assert.match(storefront, /fictional products and regions/);
+  assert.match(storefront, /These inputs demonstrate the rule/);
   assert.equal((storefront.match(/<th scope="row">/g) ?? []).length, 7);
   assert.match(storefront, /Dated rule illustration/);
   assert.match(storefront, /Stock and supplier example/);
@@ -108,6 +108,6 @@ test('new case pages distinguish operating work, illustrative examples and publi
   assert.match(storefront, /Allow sale/);
   const search = readFileSync(join(root, 'src/work/delivering-search/index.html'), 'utf8');
   assert.match(search, /The tool remains in use/);
-  assert.match(search, /seven fictional receiving records/);
+  assert.match(search, /seven receiving records created for this walkthrough/);
   assert.match(search, /href="\.\.\/document-search\/"/);
 });

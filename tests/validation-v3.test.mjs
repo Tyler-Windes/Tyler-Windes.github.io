@@ -79,8 +79,8 @@ const scenarios = [
   ['built-changed-after-build', 'built', r => writeFileSync(join(r, 'dist/homepage.css'), readFileSync(join(r, 'dist/homepage.css'), 'utf8') + '\n/* corrupt output */'), 'V3_BUILD_PARITY_HOMEPAGE_CSS'],
   ['broken-local-target', 'source', r => edit(r, 'src/index.html', 'href="projects/workflow-intake-analysis.html"', 'href="projects/missing.html"'), 'V3_LINKS_AND_ASSETS'],
   ['broken-skip-target', 'source', r => edit(r, 'src/index.html', 'class="skip" href="#main"', 'class="skip" href="#missing"'), 'V3_HOME_ACCESSIBILITY'],
-  ['customer-disclaimer-removed', 'source', r => edit(r, 'src/irw/index.html', 'No customer or production release is represented.', 'Customer work.'), 'V3_IRW_SCOPE'],
-  ['fictional-disclaimer-removed', 'source', r => { const p=join(r,'src/irw/index.html'); writeFileSync(p,readFileSync(p,'utf8').replaceAll(/fictional/gi,'actual')); }, 'V3_IRW_SCOPE'],
+  ['customer-disclaimer-removed', 'source', r => edit(r, 'src/irw/index.html', 'The results cover the ten Jira acceptance tests.', 'Customer work.'), 'V3_IRW_SCOPE'],
+  ['fictional-disclaimer-removed', 'source', r => { const p=join(r,'src/irw/index.html'); writeFileSync(p,readFileSync(p,'utf8').replaceAll('Jira test and handoff','customer deployment')); }, 'V3_IRW_SCOPE'],
   ['injected-script', 'source', r => edit(r, 'src/index.html', '</body>', '<script>alert(1)</script></body>'), 'NO_ACTIVE_CODE_SURFACE'],
   ['404-injected-script', 'source', r => edit(r, 'src/404.html', '</body>', '<script>alert(1)</script></body>'), 'V3_STATIC_ONLY'],
   ['injected-event-handler', 'source', r => edit(r, 'src/index.html', '<body>', '<body onload="alert(1)">'), 'V3_STATIC_ONLY'],
@@ -93,7 +93,7 @@ const scenarios = [
   ['stale-forge-claim', 'source', r => edit(r, 'src/irw/index.html', 'Jira reporting and the Forge readiness view remain planned', 'Jira reporting and the Forge readiness view were deployed'), 'V3_IRW_SCOPE'],
   ['wrong-package-binding', 'built', r => edit(r, 'package.json', 'npm run build && node scripts/validate-public-v3.mjs', 'node scripts/validate-public.mjs'), 'PACKAGE_WORKFLOW'],
   ['invalid-manifest-json', 'built', r => writeFileSync(join(r, 'validation/build-manifest.json'), '{broken'), 'V3_EXECUTION'],
-  ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="#work">Work', 'href="#approach">Work'), 'V3_PRIMARY_NAVIGATION'],
+  ['navigation-section-jump', 'source', r => edit(r, 'src/index.html', 'href="#independent-work">Work', 'href="#approach">Work'), 'V3_PRIMARY_NAVIGATION'],
   ['navigation-wrong-current', 'source', r => edit(r, 'src/irw/index.html', 'aria-current="page"', 'aria-current="step"'), 'V3_PRIMARY_NAVIGATION'],
   ['artifact-context-confusion', 'source', r => edit(r, 'src/irw/index.html', 'eight-case platform-neutral model', 'ten-case Atlassian test run'), 'V3_ARTIFACT_CONTEXT'],
   ['artifact-file-removed', 'source', r => edit(r, 'src/projects/workflow-intake-analysis.html', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/summary_metrics.csv', '/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/missing.csv'), 'V3_DIRECT_ARTIFACTS'],
@@ -331,7 +331,7 @@ test('F-03 HTTP-backed missing-page assets and recovery', {
     const navigations = [];
     for (const [selector, path, heading, name] of [
       ['.button-primary', '/index.html', 'I turn operating rules into', 'PRIMARY'],
-      ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Intake validation and SQL reporting', 'SECONDARY'],
+      ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Intake rules and SQL reporting', 'SECONDARY'],
       ['.brand', '/index.html', 'I turn operating rules into', 'BRAND'],
     ]) {
       await navigate(url);

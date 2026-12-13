@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Intake validation and SQL reporting | Tyler Windes</title>
-  <meta name="description" content="A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.">
+  <meta name="description" content="A practical Python and SQL workflow for turning inconsistent intake requests into validated, traceable results.">
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#173f36">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tyler Windes Portfolio">
   <meta property="og:title" content="Intake validation and SQL reporting">
-  <meta property="og:description" content="A practical Python and SQL workflow for turning inconsistent synthetic intake into validated, traceable results.">
+  <meta property="og:description" content="A practical Python and SQL workflow for turning inconsistent intake requests into validated, traceable results.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/projects/workflow-intake-analysis.html">
   <meta property="og:image" content="{{SITE_BASE_URL}}/assets/social-preview-1200x630.png">
   <meta property="og:image:width" content="1200">
@@ -46,9 +46,9 @@
     <section class="project-hero" aria-labelledby="project-title">
       <div class="shell project-hero-inner">
         <a class="breadcrumb" href="../index.html">← Portfolio home</a>
-        <p class="eyebrow">Python · SQL · Systems analysis · Synthetic data</p>
-        <h1 id="project-title">Intake validation and SQL reporting</h1><section class="decision-proof" id="wf-005" aria-labelledby="wf-005-title">
-<h2 id="wf-005-title">What cleared WF-005</h2>
+        <p class="eyebrow">Python · SQL · Systems analysis</p>
+        <h1 id="project-title">Intake rules and SQL reporting</h1><p class="case-evidence-jump"><a href="#wf-005">See the intake decision for WF-005</a></p><section class="decision-proof" id="wf-005" aria-labelledby="wf-005-title">
+<h2 id="wf-005-title">Results for 30 requests</h2>
 <p>Assigning an owner cleared one error. The request still didn't belong in the report. I built a Python and SQLite workflow that records each failed rule separately so analysts can see what keeps a request in review.</p>
 <table><caption>WF-005 (raw CSV row 6), across three runs of the same 30 example requests</caption><thead><tr><th scope="col">Change</th><th scope="col">WF-005 rule still open</th><th scope="col">Reportable</th><th scope="col">Review</th></tr></thead><tbody>
 <tr><th scope="row">Original: team empty, missing information true</th><td>OWNERSHIP-REQUIRED and BOOL-MISSING-INFO</td><td>21</td><td>9</td></tr>
@@ -64,10 +64,10 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
 <p><a href="../assets/project-evidence/intake-comparison.json">Compare the three runs and exact rule findings (JSON)</a> · <a href="#order-example">Check an independent forward-reference decision</a></p>
 </section>
 
-        <p class="hero-lead">I reran the intake model on example data and followed one request from the original CSV through validation, SQL and the review queue. One fix changed the row&#x27;s findings. The second changed its disposition.</p>
+        <p class="hero-lead">I built a Python and SQL validator that checks each intake request against the rules for reporting. Assigning a team cleared one issue on WF-005. The request stayed in the review queue until the missing information was supplied.</p>
         <aside class="featured-exhibit" aria-labelledby="order-example">
           <h2 id="order-example">Why the same rows gave different answers</h2>
-          <p>In a synthetic fixture, WF-806 refers to WF-807 before that target appears. A batch-wide identity check sees both rows. A separate test checks that WF-911 and WF-910 pass validation in either order.</p>
+          <p>In the order-validation fixture, WF-806 refers to WF-807 before that target appears. A batch-wide identity check sees both rows. A separate test checks that WF-911 and WF-910 pass validation in either order.</p>
           <p><a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/fixtures/workflow_edge_cases.csv#L7">See the displayed WF-806 to WF-807 reference</a> · <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/tests/test_core_validation.py#L136-L154">See the order check on a second pair (WF-911 and WF-910)</a></p>
           <p>Separately, WF-005 was open with no team assigned. That could leave an open request without a next owner. <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/data/raw/workflow_intake_sample.csv#L6">Inspect WF-005 in the source CSV</a> and <a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/data/examples/validation_findings.csv#L5-L6">see the two recorded findings</a>.</p>
         </aside>
@@ -82,7 +82,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
           </div>
         </div>
         <dl class="project-facts" aria-label="Project facts">
-          <div><dt>Input</dt><dd>30 synthetic records</dd></div>
+          <div><dt>Input</dt><dd>30 test requests</dd></div>
           <div><dt>Disposition</dt><dd>21 validated · 9 review</dd></div>
           <div><dt>Analysis</dt><dd>SQLite and 15 SQL exports</dd></div>
           <div><dt>Traceability</dt><dd>420 field-level rows</dd></div>
@@ -170,7 +170,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
         <figure class="evidence-visual" aria-labelledby="workflow-caption">
           <figcaption id="workflow-caption"><strong>Intake-to-evidence flow</strong><span>Original values remain connected throughout</span></figcaption>
           <ol class="workflow-flow">
-            <li><span class="flow-number">01</span><strong>Synthetic intake</strong><small>Preserved source rows</small></li>
+            <li><span class="flow-number">01</span><strong>Intake requests</strong><small>Preserved source rows</small></li>
             <li><span class="flow-number">02</span><strong>Normalize</strong><small>Known mappings only</small></li>
             <li><span class="flow-number">03</span><strong>Validate</strong><small>Schemas and business rules</small></li>
             <li><span class="flow-number">04</span><strong>Route</strong><small>Validated or review required</small></li>
@@ -179,7 +179,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
           </ol>
           <details class="text-alternative">
             <summary>Text alternative</summary>
-            <p>Thirty synthetic source records pass through shared normalization and validation rules. Known values are normalized while unknown values remain visible. Records that meet the final contract are separated from those requiring review. SQLite and named SQL make both groups queryable, while reports, tests, and field-level traceability reconcile the reported result to the source.</p>
+            <p>The 30 input records pass through shared normalization and validation rules. Known values are normalized while unknown values remain visible. Records that meet the final contract are separated from those requiring review. SQLite and named SQL make both groups queryable, while reports, tests, and field-level traceability reconcile the reported result to the source.</p>
           </details>
         </figure>
         <div class="implementation-grid">
@@ -196,10 +196,10 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
         <div class="section-heading">
           <p class="eyebrow">Validated evidence</p>
           <h2 id="evidence-title">The result is useful because it can be checked</h2>
-          <p>The figures describe the controlled synthetic sample and its reconciled outputs; they are not business-impact claims.</p>
+          <p>The figures describe the 30-record validation run and its reconciled outputs; they are not business-impact claims.</p>
         </div>
         <div class="metric-grid" aria-label="Project evidence results">
-          <article><strong>30</strong><span>Synthetic intake records</span></article>
+          <article><strong>30</strong><span>Intake requests tested</span></article>
           <article><strong>21</strong><span>Validated records</span></article>
           <article><strong>9</strong><span>Review-required records</span></article>
           <article><strong>420</strong><span>Field-level traceability rows</span></article>
@@ -213,7 +213,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
       
         <div class="artifact-links" id="validation-artifacts">
           <h3>Inspect the validation outputs</h3>
-          <p>Of 30 synthetic records, 21 passed validation and 9 needed review. The summary counts 17 distinct findings and 20 observations recorded across validation stages.</p>
+          <p>Of 30 test requests, 21 passed validation and 9 needed review. The summary counts 17 distinct findings and 20 observations recorded across validation stages.</p>
           <p>For example, WF-005 (source CSV row 6) went to review with two findings: its missing-information flag was set and it had no assigned team while open.</p>
           <ul>
             <li><a href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo/blob/8beb564837c14ddb263dfb3eb17c143189740be2/reports/examples/sql/summary_metrics.csv">View validation summary on GitHub (CSV)</a> <a href="../assets/evidence/summary_metrics.csv" download="summary_metrics.csv">Download validation summary (CSV)</a></li>
@@ -259,7 +259,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
           <h2 id="scope-title">Scope and limitations</h2>
         </div>
         <div class="bridge-copy">
-          <p>This project uses synthetic data and runs locally. It demonstrates analysis, validation, traceability, and documentation practices; it is not a live production deployment and does not claim production integrations, enterprise scale, or measured business outcomes.</p>
+          <p>This project runs locally against records prepared for the validation tests. It demonstrates analysis, validation, traceability, and documentation practices; it is not a live production deployment and does not claim production integrations, enterprise scale, or measured business outcomes.</p>
           <p>Records that need context remain in review because the available data alone cannot resolve every decision.</p>
         </div>
       </div>
@@ -269,7 +269,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
       <div class="shell lesson-grid">
         <div>
           <h2 id="lessons-title">What I’d change next</h2>
-          <p>I would add configurable rule profiles, reviewer dispositions, and tests over larger synthetic batches.</p>
+          <p>I would add configurable rule profiles, reviewer dispositions, and tests over larger test batches.</p>
         </div>
       </div>
     </section>

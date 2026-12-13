@@ -12,15 +12,15 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tyler Windes Portfolio">
   <meta property="og:title" content="Implementation Readiness Workspace">
-  <meta property="og:description" content="Requirements, Jira workflow design, UAT, Bug correction, readiness, rollback, and support handoff in one fictional implementation case study.">
+  <meta property="og:description" content="Requirements, Jira workflow design, UAT, Bug correction, readiness, rollback, and support handoff in a Jira acceptance test and support handoff.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/irw/">
   <meta property="og:image" content="{{SITE_BASE_URL}}/assets/irw-social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jira dependency failure, correction and passing retest in a fictional implementation">
+  <meta property="og:image:alt" content="Jira dependency failure, correction and passing retest in Jira">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{SITE_BASE_URL}}/assets/irw-social-preview.png">
-  <meta name="twitter:image:alt" content="Jira dependency failure, correction and passing retest in a fictional implementation">
+  <meta name="twitter:image:alt" content="Jira dependency failure, correction and passing retest in Jira">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -48,8 +48,8 @@
         <a class="breadcrumb" href="../index.html#work">Back to selected work</a>
         <p class="eyebrow">Requirements - Jira - Confluence - UAT - Support</p>
         <h1 id="project-title">Implementation Readiness Workspace</h1>
-        <p class="hero-lead">In an independent Jira and Confluence exercise, I checked which issue actually blocked the handoff. The failed test pointed to the wrong dependency. I corrected the test and kept both results so a support owner could see what changed.</p>
-        <p>Fictional service-request work sample.</p>
+        <p class="hero-lead">I configured a service request workflow in Jira and documented the acceptance criteria in Confluence. When a test failed, I checked both ends of the issue link. The test had the dependency backward. I corrected the test and kept both results.</p><p class="case-evidence-jump"><a href="evidence.html#failure-and-retest">See the Jira failures and retests</a></p><p>10 passing Jira tests after retesting. The separate foundation has 8 cases.</p>
+        
         <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
           <h2 id="featured-exhibit-title">What kept the handoff from being ready</h2>
           <p>Atlassian UAT-004 (IRW-82) failed because the test record misread the dependency. I checked both issues, updated the test references and descriptions to show that IRW-76 blocks IRW-75, and reran the test. I kept the original failure alongside the passing retest.</p>
@@ -142,7 +142,7 @@
         <div class="section-heading">
           <p class="eyebrow">My role</p>
           <h2 id="role-title">I owned the analysis, decisions, validation, and closeout</h2>
-          <p>The project was completed as an individual fictional implementation. I used automation for repetitive setup and consistency checking, while retaining responsibility for the decisions and results.</p>
+          <p>The project was completed independently in a Jira test workspace. I used automation for repetitive setup and consistency checking, while retaining responsibility for the decisions and results.</p>
         </div>
         <div class="skills-grid">
           <article><h3>Define</h3><p>Set the scope, assumptions, requirements, priorities, ownership, and acceptance criteria.</p></article>
@@ -158,7 +158,7 @@
         <div class="section-heading">
           <p class="eyebrow">Solution</p>
           <h2 id="solution-title">A traceable path from intake to handoff</h2>
-          <p>Ten requirements define what the workspace must support, and one fictional request shows how the pieces work together.</p>
+          <p>Ten requirements define what the workspace must support, and the request used in testing shows how the pieces work together.</p>
         </div>
         <figure class="evidence-visual" aria-labelledby="workflow-caption">
           <figcaption id="workflow-caption"><strong>IRW lifecycle</strong><span>Implementation and acceptance remain distinct</span></figcaption>
@@ -243,7 +243,7 @@
           <h2 id="scope-title">Project scope</h2>
         </div>
         <div class="bridge-copy">
-          <p>This fictional implementation covers requirements, validation and support handoff in Jira and Confluence. The results describe the exercise. No customer or production release is represented.</p>
+          <p>This Jira test and handoff cover requirements, validation and support handoff in Jira and Confluence. The results cover the ten Jira acceptance tests. They support the handoff decision in the Jira test workspace.</p>
           <p id="roadmap">Jira reporting and the Forge readiness view remain planned. I earned the Atlassian Credentialed in Forge Fundamentals certificate in September 2026.</p>
         </div>
       </div>
@@ -253,7 +253,7 @@
       <a href="../projects/workflow-intake-analysis.html"><span>Workflow and data</span><strong>Workflow Intake Analysis</strong></a>
       <a href="../projects/saas-integration-reliability-support-troubleshooting.html"><span>Integration reliability</span><strong>SaaS Integration Reliability</strong></a>
     </nav>
-<section class="shell reader-document" id="foundation-blocker-check" aria-labelledby="foundation-blocker-check-title"><h2 id="foundation-blocker-check-title">What a Blocked record needs</h2><p>In a new executable check of the documented platform-neutral rule, each missing field - owner, reason, next action or next update - kept the sample in progress. A complete record and a corrected record both moved to Blocked. These six results are separate from the original Jira UAT and retests.</p><p><a href="../assets/project-evidence/blocker-retests.json">Check the six local rule results (JSON)</a> · <a href="evidence.html#failure-and-retest">Read the original Jira failures and retests</a></p><p><a href="evidence.html#handoff-card">Open the support handoff example</a>.</p></section>
+<section class="shell reader-document" id="foundation-blocker-check" aria-labelledby="foundation-blocker-check-title"><h2 id="foundation-blocker-check-title">What a Blocked record needs</h2><p>In a new executable check of the documented platform-neutral rule, each missing field - owner, reason, next action or next update - kept the request in progress. A complete record and a corrected record both moved to Blocked. These six results are separate from the original Jira UAT and retests.</p><p><a href="../assets/project-evidence/blocker-retests.json">Check the six local rule results (JSON)</a> · <a href="evidence.html#failure-and-retest">Read the original Jira failures and retests</a></p><p><a href="evidence.html#handoff-card">Open the support handoff example</a>.</p></section>
   </main>
 
   <footer class="site-footer">

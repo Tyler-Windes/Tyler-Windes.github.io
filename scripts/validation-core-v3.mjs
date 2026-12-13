@@ -311,11 +311,11 @@ export function runPortableValidation() {
     const altFor = (doc, property) => one(select(doc,'meta'), n => n.attrs.property === property)?.attrs.content;
     check('V3_CASE_SHARE_CARDS', pngSized(intakeImage) &&
       pngSized(irwImage) && sha(bytes(intakeImage)) !== sha(bytes(irwImage)) &&
-      matchingSocialPreview(docs.get(CASES[0]),irwImage,'Jira dependency failure, correction and passing retest in a fictional implementation') &&
+      matchingSocialPreview(docs.get(CASES[0]),irwImage,'Jira dependency failure, correction and passing retest in Jira') &&
       matchingSocialPreview(docs.get(CASES[1]),intakeImage,'Intake analysis: a reference to a later row, a batch-wide check and a reverse-order test') &&
       ['og:title','og:description','og:image:alt'].every(k => altFor(docs.get(CASES[0]),k) !== altFor(docs.get(CASES[1]),k)),
       'Separate readiness and intake cards match their own titles, image sizes and alternatives.');
-    check('V3_IRW_COMPATIBILITY_SHARE_CARD', matchingSocialPreview(docs.get('projects/implementation-readiness-support-transition.html'),irwImage,'Tyler Windes - Implementation Readiness Workspace, a synthetic case study'), 'The compatibility route declares the dimensions of the actual shared PNG.');
+    check('V3_IRW_COMPATIBILITY_SHARE_CARD', matchingSocialPreview(docs.get('projects/implementation-readiness-support-transition.html'),irwImage,'Tyler Windes - Implementation Readiness Workspace, Jira acceptance testing'), 'The compatibility route declares the dimensions of the actual shared PNG.');
     const missing = docs.get('404.html');
     check('V3_404_METADATA', !!one(select(missing,'meta'), n=>n.attrs.name==='robots'&&n.attrs.content==='noindex, follow') &&
       !!one(select(missing,'link'),n=>n.attrs.rel==='canonical'&&n.attrs.href===ORIGIN+'/404.html'),
@@ -337,7 +337,7 @@ export function runPortableValidation() {
     check('V3_INTEGRATION_METADATA',
       !!one(select(integration, 'html'), n => n.attrs.lang === 'en') &&
       /width=device-width/.test(integrationMeta('viewport') ?? '') && integrationMeta('robots') === 'index, follow' &&
-      /synthetic local integration/i.test(integrationMeta('description') ?? '') &&
+      /FastAPI and SQLite integration case/i.test(integrationMeta('description') ?? '') &&
       integrationMeta('og:description', 'property') === integrationMeta('description') &&
       integrationMeta('og:type', 'property') === 'article' && integrationMeta('og:url', 'property') === integrationUrl &&
       integrationMeta('og:title', 'property') === 'SaaS Integration Reliability & Support Troubleshooting' &&
@@ -355,13 +355,13 @@ export function runPortableValidation() {
     const work = one(select(home, 'section'), n => n.attrs.id === 'work');
     const articles = select(home, 'article').filter(n => under(n, work));
     check('V3_THREE_PROJECTS', articles.length === 3 && hasClass(articles[0], 'featured') &&
-      /Fictional implementation exercise/.test(articles[0].text) &&
+      /Jira acceptance testing/.test(articles[0].text) &&
       articles.every((n, i) => (i === 0 || hasClass(n, 'case')) &&
         select(home, 'a').some(a => under(a, n) && a.attrs.href === (i === 0 ? 'irw/' : CASES[i])) &&
         select(home, 'a').some(a => under(a, n) && a.attrs.href === REPOSITORIES[i])),
     'Exactly three distinct case articles, IRW first, each linked to its own local case and authentic repository.');
     const irw = docs.get('irw/index.html').text;
-    check('V3_IRW_SCOPE', /fictional implementation/i.test(irw) && /No customer or production release is represented/i.test(irw) &&
+    check('V3_IRW_SCOPE', /Jira test and handoff/i.test(irw) && /The results cover the ten Jira acceptance tests/i.test(irw) &&
       /earned the Atlassian Credentialed in Forge Fundamentals certificate/i.test(irw) &&
       /Jira reporting and the Forge readiness view remain planned/i.test(irw) &&
       /original eight validation cases/i.test(irw) && /ten IRW cases/i.test(irw) &&
@@ -373,10 +373,10 @@ export function runPortableValidation() {
     }), 'Homepage stylesheet exists, is built with parity and loads only on the homepage.');
     const homeCss = text('dist/homepage.css');
     check('V3_HOME_CSS_ACCESSIBILITY', /:focus-visible/.test(homeCss) && /prefers-reduced-motion/.test(homeCss) && /@media/.test(homeCss), 'Homepage focus, reduced-motion and responsive controls preserved.');
-    check('V3_EVIDENCE_DISCLOSURES', /Results from 30 synthetic intake records/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
-      /Illustration of the fictional Jira workflow/.test(home.text) && /The ten Jira cases and eight foundation cases are separate/.test(home.text) &&
+    check('V3_EVIDENCE_DISCLOSURES', /Results for 30 requests/.test(home.text) && /Rules satisfied\s*21/.test(home.text) && /More context needed\s*9/.test(home.text) &&
+      /Illustration of the Jira test workflow/.test(home.text) && /The ten Jira cases and eight foundation cases are separate/.test(home.text) &&
       /12\/12 expected outcomes; no live SaaS or n8n execution/.test(home.text),
-    'Three illustrations and work samples retain their synthetic/local qualifications and distinct evidence sets.');
+    'The three illustrations identify their actual test settings and distinguish the evidence sets.');
     check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'Jira Service Management (JSM) Fundamentals with AI', 'SQL Analytics on Databricks', 'Derive Insights from BigQuery Data', 'Google Cloud hands-on skill badge', 'Databricks Academy accreditation'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
     const issuerProofLabels = {"https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860": "Generative AI Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1": "Jira Service Management (JSM) Fundamentals with AI", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af": "Forge Fundamentals", "https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958": "Derive Insights from BigQuery Data"};
@@ -397,7 +397,7 @@ export function runPortableValidation() {
     check('V3_PRIMARY_NAVIGATION', substantive.every((p, i) => {
       const d = docs.get(p), links = navLinks(d, 'Primary navigation');
       if (i === 0) return same(links.map(a => tidy(a.text)), ['Work', 'Résumé']) &&
-        links[0]?.attrs.href === '#work' && links[1]?.attrs.href === 'resume/' &&
+        links[0]?.attrs.href === '#independent-work' && links[1]?.attrs.href === 'resume/' &&
         links.every(a => a.attrs['aria-current'] === undefined);
       if (links.length !== 3 || links.some((a, j) => routeOf(a, p) !== routePaths[j] || tidy(a.text) !== navNames[j] || a.attrs.href.startsWith('#'))) return false;
       const current = links.filter(a => a.attrs['aria-current'] !== undefined);

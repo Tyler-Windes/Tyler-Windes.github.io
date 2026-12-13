@@ -31,7 +31,7 @@
   <header class="top navigation-header">
     <div class="wrap top-inner navigation-inner">
       <a class="identity" href="index.html" aria-label="Tyler Windes portfolio home"><span class="initials" aria-hidden="true">TW</span><span>Tyler Windes</span></a>
-      <nav class="primary-links" aria-label="Primary navigation"><a href="#work">Work</a><a href="resume/">Résumé</a></nav>
+      <nav class="primary-links" aria-label="Primary navigation"><a href="#independent-work">Work</a><a href="resume/">Résumé</a></nav>
       <nav class="professional-links" aria-label="Professional links">
         <a href="https://www.linkedin.com/in/tylerwindes">LinkedIn</a>
         <a href="https://github.com/Tyler-Windes">GitHub</a>
@@ -100,10 +100,10 @@
 
       <article class="featured" aria-labelledby="featured-title">
         <div class="feature-copy">
-          <div class="feature-topline"><span>01 / FEATURED CASE</span><span>Fictional implementation exercise</span></div>
+          <div class="feature-topline"><span>01 / FEATURED CASE</span><span>Jira acceptance testing</span></div>
           <p class="case-name"><a href="irw/">Implementation Readiness Workspace</a></p>
           <h3 id="featured-title">What kept the handoff from being ready</h3>
-          <p class="feature-lead">A handoff can look ready while a blocker has no owner or next update. In a fictional service workflow, I tracked which issues held the release and what changed after correction.</p>
+          <p class="feature-lead">I configured a service request workflow in Jira and documented the acceptance criteria in Confluence. When a test failed, I checked both ends of the issue link. The test had the dependency backward. I corrected the test and kept both results.</p>
           <p>I kept <strong>Validation separate from Done</strong> and recorded passing retests alongside the original failures.</p>
           <div class="small-tags"><span>Requirements</span><span>Jira &amp; Confluence</span><span>UAT / retest</span><span>Support handoff</span></div>
           
@@ -119,23 +119,23 @@
           <div class="visual-step"><b class="step-id">02</b><div><strong>Test the behavior</strong><small>Record the observation and expected result.</small></div><span class="step-dot amber"></span></div>
           <div class="visual-step"><b class="step-id">03</b><div><strong>Correct and retest</strong><small>Keep earlier failures in the evidence history.</small></div><span class="step-dot"></span></div>
           <div class="visual-step"><b class="step-id">04</b><div><strong>Decide readiness</strong><small>Ownership, rollback and support transition.</small></div><span class="step-dot final"></span></div>
-          <div class="visual-stats"><div><strong>10</strong><span>final passing fictional IRW UAT cases</span></div><div><strong>8</strong><span>separate synthetic foundation cases</span></div></div>
-          <figcaption>Illustration of the fictional Jira workflow. The ten Jira cases and eight foundation cases are separate evidence sets.</figcaption>
+          <div class="visual-stats"><div><strong>10</strong><span>passing Jira tests after retesting</span></div><div><strong>8</strong><span>separate foundation tests</span></div></div>
+          <figcaption>Illustration of the Jira test workflow. The ten Jira cases and eight foundation cases are separate evidence sets.</figcaption>
         </figure>
       </article>
 
       <div class="project-pair">
         <article class="case data-case" aria-labelledby="data-title">
-          <div class="case-head"><span>02 / DATA QUALITY</span><span>Synthetic local work sample</span></div>
+          <div class="case-head"><span>02 / DATA QUALITY</span><span>Python and SQL validation</span></div>
           <p class="case-name"><a href="projects/workflow-intake-analysis.html">Workflow Intake Analysis</a></p>
           <h3 id="data-title">Why one correction kept a request in review</h3>
-          <p>Two defects kept WF-005 in review. Assigning an owner left the missing-information flag open. Resolving both moved that row into the usable set.</p>
+          <p>I built a Python and SQL validator that checks each intake request against the rules for reporting. Assigning a team cleared one issue on WF-005. The request stayed in the review queue until the missing information was supplied.</p>
           <div class="case-actions">
             <a class="case-primary" href="projects/workflow-intake-analysis.html#wf-005">Trace WF-005 through SQL and reporting <span aria-hidden="true">→</span></a>
             <a class="case-source" href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo">View validation evidence on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <figure class="data-visual">
-            <p class="visual-kicker">Results from 30 synthetic intake records</p>
+            <p class="visual-kicker">Results for 30 requests</p>
             <div class="data-rows">
               <div class="data-row"><span class="row-icon valid" aria-hidden="true">✓</span><span>Rules satisfied</span><strong>21</strong></div>
               <div class="data-row"><span class="row-icon review" aria-hidden="true">?</span><span>More context needed</span><strong>9</strong></div>
@@ -146,10 +146,10 @@
         </article>
 
         <article class="case integration-case" aria-labelledby="integration-title">
-          <div class="case-head"><span>03 / INTEGRATION RELIABILITY</span><span>Synthetic local execution</span></div>
+          <div class="case-head"><span>03 / INTEGRATION RELIABILITY</span><span>Local API test run</span></div>
           <p class="case-name"><a href="projects/saas-integration-reliability-support-troubleshooting.html">Integration Reliability</a></p>
           <h3 id="integration-title">A successful API call <em>isn't the finish line.</em></h3>
-          <p>I tested a duplicate delivery, an invalid request and a failed update overtaken by a newer version. A separate reconciliation caught the wrong support priority.</p>
+          <p>I built and use a FastAPI and SQLite integration. To test whether a successful response was enough, I introduced a mismatch in the stored priority. The source called for High and the target showed Normal. I traced the difference and verified the correction against the source.</p>
           <div class="case-actions">
             <a class="case-primary" href="projects/saas-integration-reliability-support-troubleshooting.html#replay-decision">Inspect replay and field repair <span aria-hidden="true">→</span></a>
             <a class="case-source" href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting">View integration evidence on GitHub <span aria-hidden="true">↗</span></a>
@@ -160,7 +160,7 @@
               <span>503 error</span><span class="arrow" aria-hidden="true">→</span><span>3 attempts</span><span class="arrow" aria-hidden="true">→</span><span>Dead letter</span>
             </div>
             <div class="incident-end"><span>Linked replay after fault clearance</span><strong>3 matching final target records</strong></div>
-            <figcaption>Illustration based on locally executed synthetic scenarios. The suite reported 12/12 expected outcomes; no live SaaS or n8n execution is implied.</figcaption>
+            <figcaption>Illustration based on scenarios run against the local service. The suite reported 12/12 expected outcomes; no live SaaS or n8n execution is implied.</figcaption>
           </figure>
           
         </article>

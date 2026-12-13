@@ -31,11 +31,12 @@
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Amkha Seed LLC · Founder and store operator</p>
     <h1>State-by-state seed eligibility at checkout</h1>
+    <p class="lede-fact">At Amkha Seed, I checked whether a variety could ship to the customer’s ZIP code. I also deducted stock committed to open orders. A product could be on the shelf and still be unavailable for a new order.</p>
     <p class="reader-lead">I built separate checks for shipping eligibility and available inventory. Shopify used the signed-in shopper's shipping ZIP to explain a restriction. The stock check excluded seed already promised to other customers. When supply was delayed, I checked whether a partner could fulfill the order before I made a promise.</p><section class="decision-proof" id="checkout-and-stock" aria-labelledby="checkout-and-stock-title">
-<h2 id="checkout-and-stock-title">In stock - can it ship?</h2>
+<h2 id="checkout-and-stock-title">Check a product and destination</h2>
 <p><strong>In the checkout:</strong> the catalog name and agency synonyms resolved to one variety. The product page showed restricted states. For a signed-in shopper, the cart checked the shipping ZIP and explained why a restricted item could not be added.</p>
 <h3>Dated rule illustration</h3>
-<p>Washington's list uses <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The destination in this example is Washington. The sample message is “This variety is restricted at your shipping destination.” <a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Read the Washington rule</a> and <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">compare the Kew synonym</a> (reviewed December 7, 2026). That example illustrates name matching. It does not identify an Amkha sale or establish eligibility in another state.</p>
+<p>Washington's list uses <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The destination in this example is Washington. The checkout message is “This variety is restricted at your shipping destination.” <a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Read the Washington rule</a> and <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">compare the Kew synonym</a> (reviewed December 7, 2026). That example illustrates name matching. It does not identify an Amkha sale or establish eligibility in another state.</p>
 <h3>Stock and supplier example</h3>
 <table><caption>Illustrative inventory and checkout decisions</caption><thead><tr><th scope="col">Conditions</th><th scope="col">What the buyer can expect</th><th scope="col">Operator action</th></tr></thead><tbody>
 <tr><th scope="row">Eight on hand, six committed, restricted ZIP</th><td>Cart explains the restriction.</td><td>Two remain available to eligible buyers.</td></tr>
@@ -53,10 +54,10 @@
     <h2>A current example of a name mismatch</h2>
     <p>Washington’s published quarantine lists <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The same rule separately excepts accepted sterile cultivars of <i>Buddleia davidii</i>, an example of an exception below the species level. Sources reviewed December 7, 2026. They illustrate the decision and do not describe a past Amkha sale.</p>
     <p><a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Washington’s published rule</a> · <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">Kew synonym record</a> · <a href="https://www.ams.usda.gov/rules-regulations/fsa">USDA interstate labeling overview</a> · <a href="https://www.ams.usda.gov/sites/default/files/media/StateNoxiousWeedsSeedList.pdf">USDA state requirements and name cross-references</a></p>
-    <h2>Fictional checkout tests</h2><p>These tests use fictional products and regions.</p>
-    <table><caption>Fictional product and destination decisions</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
+    <h2>Checkout tests</h2><p>These inputs demonstrate the rule. Use current shipping guidance for a real order.</p>
+    <table><caption>Checkout test decisions by product and destination</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
 <tr><th scope="row">Same product, two names</th><td>Prevent sale. Both names resolve to the restricted fixture at the same destination.</td></tr>
-<tr><th scope="row">Same product, different destination</th><td>Allow sale in the separate fictional destination with no matching restriction.</td></tr>
+<tr><th scope="row">Same product, different destination</th><td>Allow sale in the second test destination with no matching restriction.</td></tr>
 <tr><th scope="row">Rule changes</th><td>Update only the covered product and destination. Leave the unrelated product and destination decisions intact.</td></tr>
 </tbody></table>
 <p>If a catalog name could refer to two plants, send it for review before changing any checkout rule.</p>

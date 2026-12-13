@@ -1518,3 +1518,21 @@ dd {
 .evidence-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .evidence-scroll > pre { min-width: max-content; margin: 0; }
 .decision-proof .evidence-scroll > table { min-width: 25rem; }
+
+.site-footer .case-contact a,
+.site-footer .case-contact a:visited {
+  color: #effff5;
+  text-decoration: underline;
+}
+.site-footer .case-contact a:hover {
+  color: #fff;
+  text-decoration-thickness: 0.14em;
+}
+.site-footer .case-contact a:focus-visible {
+  color: #fff;
+  outline: 2px solid #effff5;
+  outline-offset: 3px;
+}
+.decision-proof, .decision-proof > div { min-width: 0; }
+.decision-proof div:has(> table) { max-width: 100%; overflow-x: auto; }
+.case-evidence-jump > a { text-underline-offset: 0.17em; }

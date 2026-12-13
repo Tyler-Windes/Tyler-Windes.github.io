@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Receiving evidence by date | Tyler Windes</title>
-<meta name="description" content="Fictional purchase-order decision with a signed scan, supplier email, spreadsheet ledger and exact evidence links.">
+<meta name="description" content="Purchase-order walkthrough with a signed scan, supplier email, spreadsheet ledger and exact evidence links.">
 <link rel="canonical" href="{{SITE_BASE_URL}}/work/receiving-evidence/">
 <link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="style.css">
@@ -15,11 +15,12 @@
 <p><a href="../../">Portfolio home</a> · <a href="../delivering-search/">Delivered search case</a></p>
 <p class="case-attribution">Purchase-order decision · example records</p>
 <h1>How many cartons can we post?</h1>
+    <p class="lede-fact">I compared the purchase order and packing slip with the signed dock count. The receiving record shows which units were verified on each date and which still needed follow-up.</p>
 <p class="reader-lead">Compare what the signed receipts verify with what the supplier promised. Check whether a duplicate, a disputed revision or an extra receipt holds the example open.</p>
 <h2 id="run-heading">Compare two orders by receipt date</h2>
-<p>For PO-0427, 108 of 120 cartons were signed on April 17. The next day's supplier promise adds zero. The separate April 21 receipt confirms the remaining 12. <a href="../document-search/#source-transcript">Return to the original order and signed scan</a> · <a href="sources.html">Open source locators</a>.</p>
+<p>For PO-0427, 108 of 120 cartons were signed on April 17. The next day's supplier promise adds zero. The separate April 21 receipt confirms the remaining 12. <a href="../document-search/#source-transcript">Return to the original order and signed scan</a> · <a href="sources.html">Open the receiving records</a>.</p>
 <section aria-labelledby="run-heading" id="interface" hidden>
-  <p><label for="example-order">Sample order</label> <select id="example-order"><option>PO-0427</option><option>PO-0512</option></select></p>
+  <p><label for="example-order">Order under review</label> <select id="example-order"><option>PO-0427</option><option>PO-0512</option></select></p>
   <div class="comparison-inputs">
     <div><label for="order">Order ID</label><input id="order" type="search" value="PO-0427"></div>
     <div><label for="date">As of</label><select id="date"><option value="2026-04-17">April 17, 2026</option><option value="2026-04-18">April 18, 2026</option><option value="2026-04-21">April 21, 2026</option><option value="2026-05-13">May 13, 2026</option><option value="2026-05-14">May 14, 2026</option><option value="2026-05-17">May 17, 2026</option><option value="2026-05-18">May 18, 2026</option></select></div>
@@ -34,15 +35,15 @@
   <button id="download" type="button" hidden>Download source-linked exception data</button>
 </section>
 <section id="fallback" aria-labelledby="examples-heading">
-  <h2 id="examples-heading">Read the fictional order examples</h2>
+  <h2 id="examples-heading">Check receipt decisions by date</h2>
   <p><strong>April 17.</strong> The <a href="sources.html#ledger-b2">ledger’s expected quantity (B2)</a> is 120. The <a href="../document-search/records/GR-0417.pdf#page=2">signed scan, page 2</a>, supports 108 received and 12 open.</p>
   <p><strong>April 21.</strong> The <a href="sources.html#promise">April 18 supplier email</a> promises 12 cartons. It adds no signed receipts. The <a href="../document-search/records/GR-0421.pdf#page=1">separate signed receipt, page 1</a>, confirms 12 more that day. Post the additional 12 and close the balance. Without that receipt, the order still has 12 open.</p>
   <h3>PO-0512: a separate order</h3>
   <p>The <a href="records/PO-0512.pdf#page=1">approved order</a> is for 60 cartons. The <a href="records/GR-0513.pdf#page=1">May 13 signed receipt</a> verifies 48 usable and two damaged, leaving 12 open. The <a href="records/promise-0512.eml">May 14 promise</a> adds zero. The <a href="records/GR-0517.pdf#page=1">May 17 signed receipt</a> verifies the remaining 12.</p>
   <p>Count an exact reimport once. Review the <a href="records/GR-0518.pdf#page=1">five additional signed cartons</a> as surplus. If that extra receipt is unreadable, keep closure on hold and give it no posting credit. Compare the original with the <a href="records/GR-0513-R1.pdf#page=1">conflicting unapproved revision</a> before posting or closing.</p>
-  <p><a href="sample-april17.json" download>Sample April 17 exception data (JSON)</a> · <a href="sample-april21.json" download>Sample April 21 closure data (JSON)</a> · <a href="sample-may18-review.json" download>Sample May 18 revision hold (JSON)</a></p>
+  <p><a href="sample-april17.json" download>April 17 exception (JSON)</a> · <a href="sample-april21.json" download>April 21 closure (JSON)</a> · <a href="sample-may18-review.json" download>May 18 revision hold (JSON)</a></p>
 </section>
-<p>All records are fictional. The search uses reviewed values from the sample files. It checks that those exact files can be read before counting them.</p>
+<p>The evaluator uses reviewed values from the records created for this walkthrough. It checks that those exact files can be read before counting them.</p>
 <p><a href="../document-search/">Compare the signed receipt with the packing slip</a></p>
 <script type="module" src="app.js"></script>
 </main>

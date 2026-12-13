@@ -30,8 +30,9 @@
   <main class="shell reader-document operating-case" id="main" tabindex="-1">
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Independent technical consulting · Delivered search workflow</p>
-    <h1>From missing records to a usable index</h1>
-    <p class="reader-lead">Users showed me records they knew existed but couldn't find. I used a known miss as an acceptance check and verified revised matches against the originals. The delivered search still takes users to the file that supports each result. Try the separate three-source exercise below to follow that check.</p><section class="decision-proof" id="reference-exercise" aria-labelledby="reference-exercise-title">
+    <h1>From a missing document to a repeatable check</h1>
+    <p class="lede-fact">A user showed me a document the search had missed. I changed the indexing rules, ran the same search again and opened the match to verify it against the original. People still use that workflow to find records and check where an answer came from.</p>
+    <p class="reader-lead">Users showed me records they knew existed but couldn't find. I used a known miss as an acceptance check and verified revised matches against the originals. The delivered search still takes users to the file that supports each result. Try the separate three-source walkthrough below to follow that check.</p><section class="decision-proof" id="reference-exercise" aria-labelledby="reference-exercise-title">
 <h2 id="reference-exercise-title">Follow a match back to its source</h2>
 <p><strong>DEMO-702: 48 usable cartons verified, 12 unconfirmed.</strong> The lot or serial remains unknown. A purchase order and a promise do not establish what arrived.</p>
 <div class="evidence-scroll" role="region" aria-label="Search source comparison" tabindex="0"><table><caption>Three source records answer three different questions</caption><thead><tr><th scope="col">Original</th><th scope="col">Where to look</th><th scope="col">What it supports</th></tr></thead><tbody>
@@ -40,7 +41,7 @@
 <tr><th scope="row"><a href="../../assets/project-evidence/scan-demo-702.pdf#page=1">Signed scan (PDF, page 1)</a></th><td>Signed receiving count read by OCR</td><td>48 usable, no verified lot or serial</td></tr>
 </tbody></table></div>
 <form data-exercise="records" hidden><label>Supplier estimate <input name="promise" type="number" min="0" value="60" required></label><label><input name="scan" type="checkbox" checked> Signed scan readable</label><button type="submit">Check what can be verified</button><p role="status"></p></form>
-<p>This component-level exercise uses purpose-made files and a local index. It tests the route, extracted value and original locator. <a href="../../assets/project-evidence/records-results.json">Inspect the index and source map (JSON)</a>. For another purpose-made record, <a href="../document-search/#source-transcript">look up PO-0427 and compare the packing slip and signed count</a>. That reconstruction is separate from the original known-record acceptance tests.</p>
+<p>This source check uses purpose-made files and a local index. It tests the route, extracted value and original locator. <a href="../../assets/project-evidence/records-results.json">Inspect the index and source map (JSON)</a>. For another purpose-made record, <a href="../document-search/#source-transcript">look up PO-0427 and compare the packing slip and signed count</a>. That reconstruction is separate from the original known-record acceptance tests.</p>
 <p><a href="../receiving-evidence/#run-heading">Verify balances by date</a> · <a href="../media-curation/#review-exercise">Review a media selection</a></p>
 <script type="module" src="../decision-exercises.js"></script>
 </section>
@@ -57,9 +58,9 @@
     <tr><th scope="row">Spreadsheet</th><td>Parse structured values</td><td>Relevant fields and values</td><td>Source workbook and table context</td></tr>
     <tr><th scope="row">Audio or video</th><td>Captioning or screen capture, where appropriate</td><td>Text available for review</td><td>Original media file</td></tr>
     </tbody></table></div>
-    <p>The receiving example shows how another workflow can sort verified quantities from exceptions. The exercise writes no stock records.</p>
-    <h2>Try a related work sample</h2>
-    <p>The public document-search exercise uses seven fictional receiving records. Try a query, compare a packing slip with the signed count and open the original source page. The exercise illustrates source checking with material created for public review.</p>
+    <p>The receiving example shows how another workflow can sort verified quantities from exceptions. The workflow writes no stock records.</p>
+    <h2>Trace a receiving result</h2>
+    <p>The public document-search uses seven receiving records created for this walkthrough. Try a query, compare a packing slip with the signed count and open the original source page. The walkthrough illustrates source checking with material created for public review.</p>
     <p><a href="../receiving-evidence/#run-heading">Compare two orders by receipt date</a> · <a href="../document-search/">Compare the signed receipt with the packing slip</a></p>
     <p class="case-next"><a href="../storefront-rules/">See a business rule from my own storefront</a></p>
 

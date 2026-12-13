@@ -42,7 +42,7 @@ const originals = Object.freeze({
   'sample-a': { filename:'sharp-crop.png', digest:'7b4eb9d188034d90c5672a1b551f5a85880c838a576aa1bcc27b260c064fc121' },
   'sample-b': { filename:'whole-label.png', digest:'5950a31c811cd8574ebea9c4feea45b60d0ef98a5f05def1709a410737409928' },
 });
-const label = value => value === 'sample-b' ? 'Sample B' : 'Sample A';
+const label = value => value === 'sample-b' ? 'Image B' : 'Image A';
 
 export async function verifiedOriginal(selection, fetchOriginal, digestBytes) {
   const original = originals[selection];

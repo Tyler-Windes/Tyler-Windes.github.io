@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Implementation Readiness Workspace | Tyler Windes</title>
+  <title>Handoff criteria and UAT results | Tyler Windes</title>
   <meta name="author" content="Tyler Windes">
-  <meta name="description" content="A fictional Jira and Confluence case with ten requirement-to-test mappings, two defect retests, and a dated readiness decision.">
+  <meta name="description" content="A Jira and Confluence acceptance test with ten requirement-to-test mappings, two defect retests, and a dated readiness decision.">
   <link rel="canonical" href="{{SITE_BASE_URL}}/irw/evidence.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -18,11 +18,11 @@
     <section class="case-study-section" aria-labelledby="case-title">
       <p class="case-byline">Tyler Windes · Implementation case study</p>
       <h1 id="case-title">Implementation Readiness Workspace</h1>
-      <p class="case-deck">How a service request becomes ready for handoff in a fictional Jira and Confluence workspace.</p>
+      <p class="case-deck">How a service request becomes ready for handoff in a Jira and Confluence test workspace.</p>
       <p>The request looked finished, but whoever took it next still needed to know who owned it, what the requester had accepted and where to get support. I built a workspace around those decisions so a reviewer could follow an intake record through validation and closeout.</p>
       <p>I kept Validation separate from Done. When a test failed, I retained the original result and linked it to the correction and retest. Those records gave me a basis to decide whether the core workflow was ready.</p>
       <table class="reader-table">
-        <caption>Recorded results for the fictional core</caption>
+        <caption>Recorded results for the Jira test workspace</caption>
         <thead><tr><th scope="col">Area</th><th scope="col">Result</th></tr></thead>
         <tbody>
           <tr><th scope="row">Requirements</th><td>All ten designated Jira stories were Done.</td></tr>
@@ -45,7 +45,7 @@
     <section class="case-study-section" aria-labelledby="workspace-decisions">
       <h2 id="workspace-decisions">Workspace decisions</h2>
       <h3>Record enough information to assign the work</h3>
-      <p>The fictional request, SR-001, captures the request type, summary, requester role, impact, timing, supporting details and owner. Missing information stays visible so the next person can ask for it before accepting the request.</p>
+      <p>The test request, SR-001, captures the request type, summary, requester role, impact, timing, supporting details and owner. Missing information stays visible so the next person can ask for it before accepting the request.</p>
       <h3>Keep a blocker distinct from ordinary unfinished work</h3>
       <p>I configured six available states: To Do, Ready, In Progress, Blocked, Validation and Done. The record uses Blocked when a concrete condition prevents progress. Validation gives the requester a separate chance to check the result before closure.</p>
       <h3>Keep the dependency available after completion</h3>
@@ -92,7 +92,7 @@
         <li><strong>Retest.</strong> The test, bug, correction and retest remain linked. A corrected bug still needs a recorded retest.</li>
         <li><strong>Support.</strong> The handoff identifies ownership, escalation, useful diagnostics, and documented limits.</li>
       </ul>
-      <p>Rollback and smoke checks had Medium priority in this exercise. The other nine requirements had High priority.</p>
+      <p>Rollback and smoke checks had Medium priority in this check. The other nine requirements had High priority.</p>
     </section>
 
     <section class="case-study-section" aria-labelledby="failure-and-retest">
@@ -109,13 +109,13 @@
         <dt>Correction</dt><dd>I added UAT-006, IRW-87, the requirement and story references, severity, and links to the correction and retest. I kept the original omission in the record.</dd>
         <dt>Retest</dt><dd>I repeated the same field-by-field inspection. The corrected record linked REQ-006, IRW-35, UAT-006, the failed result, IRW-87, the correction and the passing retest. IRW-87 was marked Done.</dd>
       </dl>
-      <p>These tests address record accuracy and traceability in the fictional Jira exercise.</p>
+      <p>These tests address record accuracy and traceability in the Jira acceptance test.</p>
       <p><a href="https://tyler-windes.atlassian.net/wiki/external/OWM2MmVlMTk3MTdkNDBlMjlhMjYxMjFlY2Y0Y2Y4ZmI">Open the UAT and defect record</a></p>
     </section>
 
     <section class="case-study-section" aria-labelledby="readiness-decision">
       <h2 id="readiness-decision">Readiness and the support handoff</h2>
-      <p><strong>Recorded decision:</strong> On <time datetime="2026-09-03">September 3, 2026</time>, I marked the fictional core <strong>Ready</strong>. Tyler Windes is the decision owner in the closeout record.</p>
+      <p><strong>Recorded decision:</strong> On <time datetime="2026-09-03">September 3, 2026</time>, I marked the Jira test workspace <strong>Ready</strong>. Tyler Windes is the decision owner in the closeout record.</p>
       <table class="reader-table">
         <caption>Evidence reviewed for the Ready decision</caption>
         <thead><tr><th scope="col">Condition</th><th scope="col">Recorded evidence</th></tr></thead>
@@ -141,22 +141,22 @@
 <dt>Next update</dt><dd>Record the time and responsible owner in the handoff before routing to Blocked.</dd>
 <dt>Go or hold</dt><dd>Review the original failure and passing retest before proceeding. Hold on a missing owner, unclear dependency or missing source test ID.</dd>
 <dt>Escalation and rollback</dt><dd>Escalate to the readiness owner if the evidence conflicts. If a change reverses a verified result, restore the prior accepted configuration and repeat the relevant test. This is a handoff example, not an incident report.</dd></dl>
-<p><a href="index.html#foundation-blocker-check">Check what a blocker needs in the separate local exercise</a>.</p>
+<p><a href="index.html#foundation-blocker-check">Check what a blocker needs in the separate local check</a>.</p>
 </aside>
     <section class="case-study-section" aria-labelledby="scope-and-follow-on">
       <h2 id="scope-and-follow-on">Project scope and follow-on work</h2>
-      <p>I worked on a fictional service request and used automation assistance. I directed the work, made the design and readiness decisions, checked the evidence and prepared the handoff. The reported results describe the exercise.</p>
+      <p>I worked on a service request in the test workspace and used automation assistance. I directed the work, made the design and readiness decisions, checked the evidence and prepared the handoff. The reported results describe the test run.</p>
       <table class="reader-table">
         <caption>Two evidence sets in the same project family</caption>
         <thead><tr><th scope="col">Layer</th><th scope="col">Evidence</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Platform-neutral foundation</th><td>Eight synthetic validation cases model implementation readiness and handoff without a configured platform. Its UAT-004 checks assignment and reassignment.</td></tr>
-          <tr><th scope="row">Jira and Confluence exercise</th><td>Ten requirements and ten acceptance tests record the state, dependencies, failures, retests and readiness of the fictional workspace. Its UAT-004 checks the dependency.</td></tr>
+          <tr><th scope="row">Platform-neutral foundation</th><td>Eight foundation validation cases model implementation readiness and handoff without a configured platform. Its UAT-004 checks assignment and reassignment.</td></tr>
+          <tr><th scope="row">Jira acceptance tests</th><td>Ten requirements and ten acceptance tests record the state, dependencies, failures, retests and readiness of the tested workspace. Its UAT-004 checks the dependency.</td></tr>
         </tbody>
       </table>
       <h3>Planned extensions</h3>
       <p>The Jira dashboard and read-only Forge readiness view remain planned. They are outside the completed core, and no build, installation or runtime is established for the Forge work. I earned the Atlassian Credentialed in Forge Fundamentals certificate on September 21, 2026.</p>
-      <p>No customer or production release is represented. The stated ownership and support decisions concern the fictional service request.</p>
+      <p>No customer or production release is represented. The stated ownership and support decisions concern the service request used in testing.</p>
     </section>
 
     <section class="case-study-section" aria-labelledby="sources">
@@ -164,7 +164,7 @@
       <p>The case draws on the public requirements, UAT and closeout records. Those sources preserve the original results and let you follow the Jira keys cited here.</p>
       <dl class="case-retelling">
         <dt><a href="https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM">Public Atlassian case study</a></dt>
-        <dd>The fictional operating scenario, workflow choices and original source navigation.</dd>
+        <dd>The operating scenario defined for this check, workflow choices and original source navigation.</dd>
         <dt><a href="https://tyler-windes.atlassian.net/wiki/external/YTM0YTYwNjRhOWNmNDE5OGExZTcxNjk5ZTJkOGVkZjg">Requirements and acceptance criteria</a></dt>
         <dd>The baseline requirements, designated stories and acceptance tests.</dd>
         <dt><a href="https://tyler-windes.atlassian.net/wiki/external/OWM2MmVlMTk3MTdkNDBlMjlhMjYxMjFlY2Y0Y2Y4ZmI">UAT and defect management</a></dt>
