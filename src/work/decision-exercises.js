@@ -1,5 +1,8 @@
 export function stockDecision(destination, committed, requested, delayed) {
-  const available = Math.max(0, 8 - committed);
+  if (!Number.isSafeInteger(committed) || committed<0 || committed>8 ||
+      !Number.isSafeInteger(requested) || requested<1 ||
+      !['eligible','blocked','unknown'].includes(destination)) return 'Review the destination and quantities before promising stock.';
+  const available = 8 - committed;
   if (destination === 'blocked') return 'Shipping restriction: this variety cannot be added for this ZIP. ' + available + ' available for eligible destinations.';
   if (destination === 'unknown') return 'Eligibility unresolved. Check plant identity and shipping ZIP. ' + available + ' available by inventory.';
   if (requested <= available) return requested + ' can ship from ' + available + ' available.';
@@ -7,9 +10,11 @@ export function stockDecision(destination, committed, requested, delayed) {
 }
 
 export function recordsDecision(promise, signedScan) {
-  return '60 ordered. ' + promise + ' expected. ' + (signedScan
+  if (!Number.isSafeInteger(promise) || promise<0) return 'Enter a whole number of cartons.';
+  const mismatch = promise>60 ? ' Estimate exceeds the order. Ask purchasing to confirm the quantity.' : '';
+  return '60 ordered. ' + promise + ' expected in this example. ' + (signedScan
     ? '48 signed usable, 12 unconfirmed.'
-    : 'Verified count unresolved without the signed scan.') + ' Lot or serial unknown.';
+    : 'Verified count unresolved. Retrieve the signed scan before posting.') + mismatch + ' Lot or serial unknown.';
 }
 
 export function mediaReview() {
@@ -18,7 +23,7 @@ export function mediaReview() {
   let revision = 0;
   let confirmed;
   return {
-    reorder() { revision++; },
+    reorder() { revision++; confirmed = undefined; },
     confirm(selection) {
       if (!Object.hasOwn(originals, selection)) return false;
       confirmed = { revision, selection };
@@ -27,13 +32,15 @@ export function mediaReview() {
     apply(selection) {
       if (!Object.hasOwn(originals, selection)) return false;
       if (revision > 0 && (confirmed?.revision !== revision || confirmed.selection !== selection)) return false;
+      confirmed = undefined;
       if (selection !== current) {
         history.push(current);
         current = selection;
       }
       return true;
     },
-    undo() { if (history.length) current = history.pop(); },
+    canUndo() { return history.length > 0; },
+    undo() { if (history.length) { current = history.pop(); revision++; confirmed = undefined; } },
     selected() { return current; },
   };
 }
@@ -74,11 +81,18 @@ function install(form) {
   const indexed = form.querySelector('[data-indexed]');
   const exportButton = form.querySelector('[data-action="export"]');
   const updateIndex = () => {
+    form.querySelector('[data-action="undo"]').disabled = !review.canUndo();
     const name = label(review.selected());
     indexed.textContent = 'Indexed item: ' + name;
     exportButton.textContent = 'Verify and download indexed original (' + name + ')';
   };
   let indexVersion = 0;
+  const preview=document.createElement("p");
+  preview.setAttribute("role","status");
+  const showPreview=()=>{preview.textContent="Pending index entry: "+values.selection.value+" · "+originals[values.selection.value].filename+". Both original files will be kept."};
+  form.querySelector("label").after(preview);
+  showPreview();
+  values.selection.addEventListener("change",()=>{indexVersion++;showPreview()});
   updateIndex();
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -93,7 +107,7 @@ function install(form) {
     status.textContent = 'Example index: ' + label(review.selected()) + '. Original files unchanged.';
   });
   form.querySelector('[data-action="reorder"]').addEventListener('click', () => {
-    review.reorder();
+    review.reorder();indexVersion++;
     const value = values.selection.value;
     values.selection.append(values.selection.options[0]);
     values.selection.value = value;
@@ -106,11 +120,12 @@ function install(form) {
   });
   form.querySelector('[data-action="undo"]').addEventListener('click', () => {
     const before = review.selected();
+    if(!review.canUndo()) return;
     review.undo();
     if (review.selected() !== before) indexVersion++;
-    values.selection.value = review.selected();
+    values.selection.value = review.selected();showPreview();
     updateIndex();
-    status.textContent = 'Example index restored to ' + label(review.selected()) + '.';
+    status.textContent = 'Example index restored to ' + label(review.selected()) + '. Both originals are unchanged.';
   });
   exportButton.disabled = !globalThis.crypto?.subtle;
   exportButton.addEventListener('click', async () => {
@@ -120,7 +135,7 @@ function install(form) {
     try {
       const result = await verifiedOriginal(selected, fetch, bytes => crypto.subtle.digest('SHA-256', bytes));
       if (version !== indexVersion) {
-        status.textContent = 'The indexed item changed. Run the download again for ' + label(review.selected()) + '.';
+        status.textContent = 'The selection or view changed. Run the download again for ' + label(review.selected()) + '.';
         return;
       }
       const href = URL.createObjectURL(new Blob([result.bytes], {type:'image/png'}));
@@ -138,3 +153,44 @@ function install(form) {
   });
 }
 if (typeof document !== 'undefined') document.querySelectorAll('[data-exercise]').forEach(install);
+
+import './storefront-rules/buyer.js';
+
+// A proposed order-change test. Availability excludes picked units awaiting a verified return.
+export function move(state, event){
+  const next={...state}, qty=event.qty;
+  if(event.type==="return"){
+    if(!Number.isSafeInteger(qty)||qty<1||qty>state.hold)return {...state,action:"Check the return quantity."};
+    next.hold-=qty;next.action="Return verified. The units can go back on sale.";
+  }else if(event.type==="next"){
+    if(!Number.isSafeInteger(qty)||qty<1||qty>state.onHand-state.reserved-state.hold)return {...state,action:"Insufficient available units."};
+    if(state.sold)return {...state,action:"Check the existing second order."};
+    next.sold=true;next.reserved+=qty;next.action="Reserve the next order once.";
+  }else if(event.order!==41||event.line!==1||!Number.isSafeInteger(event.revision)||!Number.isSafeInteger(qty)||qty<0||(event.revision>state.revision && qty>state.reserved)){
+    return {...state,action:"Check the order and quantity."};
+  }else if(event.revision<state.revision)return {...state,action:"Ignore the older revision."};
+  else if(event.revision===state.revision)return {...state,action:qty===state.last?"Same change. Release nothing more.":"Hold for review. The quantity conflicts with this revision."};
+  else{
+    if(state.sold||event.revision!==state.revision+1)return {...state,action:"Check the revision history."};
+    const delta=state.reserved-qty;
+    if(event.picked)next.hold+=delta;
+    next.last=qty;next.revision=event.revision;next.reserved=qty;
+    next.action=event.picked?"Wait for the warehouse to return and verify the two picked units.":"Release only the difference.";
+  }
+  return next;
+}
+export function stockMovement(name){
+  let state={onHand:8,reserved:6,last:6,hold:0,revision:1,sold:false};
+  const cut={order:41,line:1,revision:2,qty:4,picked:["picked","return"].includes(name)};
+  state=move(state,cut);
+  const further={repeat:cut,stale:{...cut,revision:1,qty:6},conflict:{...cut,qty:3},return:{type:"return",qty:2},sale:{type:"next",qty:2}};
+  if(further[name])state=move(state,further[name]);
+  return {...state,available:state.onHand-state.reserved-state.hold};
+}
+if(typeof document!=="undefined"&&document.getElementById("revision-select")){
+  const selection=document.getElementById("revision-select");
+  const render=()=>{const x=stockMovement(selection.value);
+    document.getElementById("revision-result").textContent="Before: 2 for sale. After: "+x.available+" available · "+x.reserved+" reserved · "+x.hold+" waiting for return. "+x.action;};
+  document.getElementById("stock-movement").hidden=false;
+  selection.addEventListener("change",render);render();
+}

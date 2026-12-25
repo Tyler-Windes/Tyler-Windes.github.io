@@ -63,7 +63,7 @@
     }
     let hits=[], sel=null, comparison=null, orderMode=false;
     const examples={
-      short:{query:"short shipment of amber bottles", date:"2026-04-17", trace:false},
+      short:{query:"PO-0427 short shipment of amber bottles", date:"2026-04-17", trace:false},
       order:{query:"PO-0427",date:"",trace:true},
       replacement:{query:"replacement receipt",date:"",trace:false}
     };
@@ -74,7 +74,9 @@
       const holder=$("list"); holder.replaceChildren(); $("results-title").textContent=orderMode?"Order history":"Matching pages";
       $("result-count").textContent=hits.length+" "+(hits.length===1?"page":"pages");
       if (!hits.length) {
-        const empty=el("div",null,"empty");empty.append(el("strong","No matching pages"),el("p","Try fewer words, adjust the date, or browse the records."));const reset=el("button","Clear search and filters","flat");reset.type="button";reset.addEventListener("click",browse);empty.append(reset);holder.append(empty);return;
+        const empty=el("div",null,"empty");empty.append(el("strong","No matching pages"),el("p","Try fewer words, adjust the date, or browse the records."));const reset=el("button","Clear search and filters","flat");reset.type="button";reset.addEventListener("click",browse);const guide=el('button','Run guided April 17 search for PO-0427','flat');guide.type='button';guide.addEventListener('click',()=>document.querySelector('[data-example="short"]').click());
+        const direct=el('a','Open the signed count on page 2');direct.href='records/GR-0417.pdf#page=2';
+        empty.append(guide,el('br'),direct,el('br'),reset);holder.append(empty);return;
       }
       for(const h of hits){
         const p=byId.get(h.id), b=el("button",null,"hit");b.type="button";b.dataset.page=p.id;b.setAttribute("aria-current",String(sel?.id===p.id));
@@ -86,7 +88,7 @@
     function renderComparison(){
       const picker=$("other-page"), box=$("comparison");
       if (!sel) return;
-      const cutoff=$("as-of").value;
+      const cutoff=[$("as-of").value,window.SearchIndex.parseDate($("query").value).date].filter(Boolean).sort()[0];
       const peers=pages.filter(p=>p.order===sel.order && p.id!==sel.id && (!cutoff || p.date<=cutoff)).sort(byDate);
       picker.replaceChildren(new Option("Choose a page from this order",""));
       for(const p of peers) picker.add(new Option(label(p)+" · "+shortRef(p),p.id));
@@ -113,17 +115,27 @@
       const layer=$("overlay");layer.replaceChildren();
       for(const i of e){const v=p.lines[i].box;if(!v||v.length!==4)continue;const m=el("span",null,"mark");m.style.left=v[0]*100+"%";m.style.top=v[1]*100+"%";m.style.width=(v[2]-v[0])*100+"%";m.style.height=(v[3]-v[1])*100+"%";layer.append(m);}
       $("transcript").replaceChildren(...p.lines.map(x=>el("p",x.text)));
+      const paper=$('print-page');
+      const balance=p.docId==='GR-0417' && p.page===2 ? '108 signed on April 17. Keep 12 open against 120 ordered.'
+        : p.docId==='GR-0421' ? '12 replacement cartons signed on April 21. Together with 108 signed on April 17 this covers the order of 120.'
+        : 'Use the signed receiving page for stock decisions. An order, packing slip or promise alone cannot confirm receipt.';
+      const sourceText=p.docId+' · page '+p.page+' of '+p.total+' · '+pretty(p.date);
+      paper.replaceChildren(el('h1',(p.order||'Receiving record')+' · '+label(p)),
+        el('p',sourceText),el('p',balance),el('h2','Page transcript'),...p.lines.map(line=>el('p',line.text)),
+        proofLink(p,'Original file · '+p.docId+'.pdf · page '+p.page));
       renderComparison();
       if(scroll&&window.matchMedia("(max-width:780px)").matches){$("source").setAttribute("tabindex","-1");$("source").focus({preventScroll:true});$("source").scrollIntoView({block:"start"});}
     }
     function run({trace=false,preferred=null}={}){
       orderMode=trace;comparison=null;$("compare-controls").open=false;
       const q=$("query").value.trim();
+      const parsed=window.SearchIndex.parseDate(q);
+      $('date-note').textContent=parsed.multiple?'Search one date at a time.':parsed.date?'Looking for records dated '+parsed.date+'. Dates without a year use 2026. The through date still applies.':'The through date excludes later records. A number outside a date must match the page exactly.';
       hits=index.search(q,{asOf:$("as-of").value,kind:$("kind").value,order:trace?q:""});
       if(trace) hits.sort((a,b)=>byDate(byId.get(a.id),byId.get(b.id)));
       sel=null;renderHits();
       if(hits.length) select(byId.get((hits.find(h=>h.id===preferred)||hits[0]).id),false);
-      else {$("source-content").hidden=true;$("copy").hidden=true;$("blank").hidden=false;$("copy-status").textContent="";}
+      else {$('print-page').textContent='No page selected. Choose a matching record before printing.';$("source-content").hidden=true;$("copy").hidden=true;$("blank").hidden=false;$("copy-status").textContent="";}
       $("live").textContent=hits.length+" matching pages"+(q?" for "+q:"")+".";
     }
     function browse(){$("query").value="";$("as-of").value="";$("kind").value="";run();$("query").focus();}

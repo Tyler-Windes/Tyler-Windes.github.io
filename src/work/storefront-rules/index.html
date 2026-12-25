@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>State-by-state seed eligibility at checkout | Tyler Windes</title>
-  <meta name="description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
+  <title>Available stock and shipping rules at Amkha Seed | Tyler Windes</title>
+  <meta name="description" content="Check an order change, compare supplier options and see how shipping eligibility affects checkout.">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Tyler Windes Portfolio">
-  <meta property="og:title" content="State-by-state seed eligibility at checkout | Tyler Windes">
-  <meta property="og:description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
+  <meta property="og:title" content="Available stock and shipping rules at Amkha Seed | Tyler Windes">
+  <meta property="og:description" content="Check an order change, compare supplier options and see how shipping eligibility affects checkout.">
   <meta property="og:url" content="{{SITE_BASE_URL}}/work/storefront-rules/">
   <meta property="og:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="State-by-state seed eligibility at checkout | Tyler Windes">
-  <meta name="twitter:description" content="A storefront requirement from Amkha Seed, with three examples of how checkout should handle it.">
+  <meta name="twitter:title" content="Available stock and shipping rules at Amkha Seed | Tyler Windes">
+  <meta name="twitter:description" content="Check an order change, compare supplier options and see how shipping eligibility affects checkout.">
   <meta name="twitter:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
   <meta name="twitter:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
   <link rel="canonical" href="{{SITE_BASE_URL}}/work/storefront-rules/">
@@ -30,9 +30,19 @@
   <main class="shell reader-document operating-case" id="main" tabindex="-1">
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Amkha Seed LLC · Founder and store operator</p>
-    <h1>State-by-state seed eligibility at checkout</h1>
-    <p class="lede-fact">At Amkha Seed, I checked whether a variety could ship to the customer’s ZIP code. I also deducted stock committed to open orders. A product could be on the shelf and still be unavailable for a new order.</p>
-    <p class="reader-lead">I built separate checks for shipping eligibility and available inventory. Shopify used the signed-in shopper's shipping ZIP to explain a restriction. The stock check excluded seed already promised to other customers. When supply was delayed, I checked whether a partner could fulfill the order before I made a promise.</p><section class="decision-proof" id="checkout-and-stock" aria-labelledby="checkout-and-stock-title">
+    <h1>What can the next customer buy?</h1>
+<p class="lede-fact">I built the ERP we used at Amkha Seed to manage purchasing, inventory and fulfillment. The system reserved stock for open orders before updating Shopify. When an order changed, I checked how much could go back on sale and followed the next purchase to verify the count.</p>
+<p><a href="#reservations">Check an order change</a> · <a href="#purchasing">Plan a supplier purchase</a> · <a href="#checkout-and-stock">Check a destination</a></p>
+<section id="reservations" class="proof"><h2>Two units go back on sale</h2>
+<p>Eight units are on the shelf. Six are already promised. In this example the first customer reduces an order by two before picking. Only those two units become available again.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Inventory after each event"><table class=""><caption>Inventory after each event</caption><thead><tr><th scope="col">Order event</th><th scope="col">On hand</th><th scope="col">Reserved</th><th scope="col">For sale</th></tr></thead><tbody><tr><th scope="row">Order 41 · line 1 · first version</th><td>8</td><td>6</td><td>2</td></tr><tr><th scope="row">Same line · quantity falls to four</th><td>8</td><td>4</td><td>4</td></tr><tr><th scope="row">The same revision arrives again</th><td>8</td><td>4</td><td>4</td></tr><tr><th scope="row">Order 42 · two units reserved</th><td>8</td><td>6</td><td>2</td></tr></tbody></table></div>
+<p>Match the order, line and revision before releasing anything. If the same revision carries a different quantity, stop for review. If the warehouse has already picked the seed, confirm its return before offering it again.</p><div id="stock-movement" hidden>
+<h3>What if the order changes after picking?</h3>
+<p>These are separate tests I would run on a warehouse change. Each starts with eight on hand and six reserved. The next order assumes the cut happened before picking. Switching tests does not return picked stock.</p>
+<label for="revision-select">Which order change should we test?</label> <select id="revision-select"><option value="normal">Quantity cut before picking</option><option value="repeat">Same update again</option><option value="conflict">Same revision, different quantity</option><option value="stale">Old revision after the cut</option><option value="picked">Two units already picked</option><option value="return">Both units returned and verified</option><option value="sale">Next buyer reserves two</option></select>
+<p role="status" id="revision-result"></p></div>
+<p>Inventory and shipping are separate decisions. A signed-in shopper in a restricted ZIP sees an explanation even if stock is available elsewhere.</p></section>
+<section class="decision-proof" id="checkout-and-stock" aria-labelledby="checkout-and-stock-title">
 <h2 id="checkout-and-stock-title">Check a product and destination</h2>
 <p><strong>In the checkout:</strong> the catalog name and agency synonyms resolved to one variety. The product page showed restricted states. For a signed-in shopper, the cart checked the shipping ZIP and explained why a restricted item could not be added.</p>
 <h3>Dated rule illustration</h3>
@@ -49,21 +59,39 @@
 <script type="module" src="../decision-exercises.js"></script>
 </section>
 
-    <h2>The decision at checkout</h2>
+    <section id="purchasing" class="proof"><h2>Which orders can we still fill by day 3?</h2>
+<p>I grouped backorders by seed variety and compared supplier prices, minimum quantities and arrival dates. A cheaper shipment could leave customers waiting.</p>
+<p><strong>Late shipment without a priority override</strong> · With a $75 limit, spend $49 to cover three orders and call customers 2, 3 and 6. With a $76 limit, spend $76 to cover five and call customer 6. One more dollar of authorization changes the purchase by $27. Confirm delivery before promising a date. If the regular shipment arrives on time, $59 covers the same five orders.</p>
+<p>This exercise uses six example orders, separate from the inventory above. We start with two free units of A and no B. Orders 1 through 6 arrived May 10–15, oldest first. All are due by day 3. Each must ship in full.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="One lot per variety at most, including delivery"><table class=""><caption>One lot per variety at most, including delivery</caption><thead><tr><th scope="col">Supplier option</th><th scope="col">Lot cost</th><th scope="col">Arrival</th></tr></thead><tbody><tr><th scope="row">3 A · standard</th><td>$18</td><td>Day 6</td></tr><tr><th scope="row">3 A · expedited</th><td>$27</td><td>Day 2</td></tr><tr><th scope="row">4 B · regular</th><td>$32</td><td>Day 2, or day 5 if delayed</td></tr><tr><th scope="row">4 B · backup</th><td>$49</td><td>Day 3</td></tr></tbody></table></div>
+<p>Receiving can process stock the day it arrives. Cover as many whole orders as possible, then spend less, then favor older orders. Priority for order 6 overrides that rule when the order can be covered.</p>
+<form id="buyer" hidden><div class="buyer-fields">
+<label for="limit">Spending limit in dollars</label><input id="limit" name="limit" type="number" inputmode="decimal" required min="0" step="0.01" value="75">
+<label><input type="checkbox" name="late" checked> Regular B arrives on day 5</label>
+<label><input type="checkbox" name="priority"> Protect order 6 first</label>
+<button type="reset">Reset to the delay</button></div>
+<div role="status" id="decision-output" aria-live="polite"></div>
+<table><caption>Allocation by order</caption><thead><tr><th scope="col">Order</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Action</th></tr></thead><tbody id="allocations"></tbody></table>
+<p>Each shortage is measured against the same remaining stock. Recheck before assigning it.</p>
+<button id="buyer-note" type="button">Download purchasing note</button></form>
+<details open><summary>Compare the four purchasing decisions</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Customer contacts by plan"><table class=""><caption>Customer contacts by plan</caption><thead><tr><th scope="col">Limit and timing</th><th scope="col">Spend</th><th scope="col">Cover</th><th scope="col">Call</th></tr></thead><tbody><tr><th scope="row">$75 · on time</th><td>$59</td><td>1, 2, 3, 4, 5</td><td>6</td></tr><tr><th scope="row">$75 · delayed</th><td>$49</td><td>1, 4, 5</td><td>2, 3, 6</td></tr><tr><th scope="row">$76 · delayed</th><td>$76</td><td>1, 2, 3, 4, 5</td><td>6</td></tr><tr><th scope="row">$76 · protect 6 during delay</th><td>$76</td><td>1, 3, 4, 5, 6</td><td>2</td></tr></tbody></table></div>
+<p>Orders 1 and 2 each need two A. Order 3 needs one of each. Orders 4 and 5 each need one B. Order 6 needs two A and one B. The fastest suppliers can get us to five A and four B. Demand is seven A and four B. With the $76 standard allocation, order 6 still needs two A. We have its B.</p></details>
+<p><a href="buyer.js">Inspect the allocation rules and tie breaks</a></p></section><h2>Matching a restriction to a variety</h2>
     <p>I tracked changes to rules and guidance from agriculture agencies in all 50 states. When a rule used a common name, scientific synonym or older classification, I matched it to the right catalog variety. I updated the product page to show restricted states and the cart to enforce the restriction by shipping ZIP. Shoppers could still see an item when its sale to their destination was blocked.</p>
-    <h2>A current example of a name mismatch</h2>
-    <p>Washington’s published quarantine lists <i>Bassia scoparia</i> and its synonym <i>Kochia scoparia</i>. Kew confirms the synonym. The same rule separately excepts accepted sterile cultivars of <i>Buddleia davidii</i>, an example of an exception below the species level. Sources reviewed December 7, 2026. They illustrate the decision and do not describe a past Amkha sale.</p>
-    <p><a href="https://app.leg.wa.gov/WAC/default.aspx?cite=16-752-610">Washington’s published rule</a> · <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30359846-2">Kew synonym record</a> · <a href="https://www.ams.usda.gov/rules-regulations/fsa">USDA interstate labeling overview</a> · <a href="https://www.ams.usda.gov/sites/default/files/media/StateNoxiousWeedsSeedList.pdf">USDA state requirements and name cross-references</a></p>
-    <h2>Checkout tests</h2><p>These inputs demonstrate the rule. Use current shipping guidance for a real order.</p>
-    <table><caption>Checkout test decisions by product and destination</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
+    <h2>What I check after a rule changes</h2><p>These inputs demonstrate the rule. For a new order, verify current shipping guidance and resolve any uncertain plant name first.</p>
+<table><caption>Checkout test decisions by product and destination</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
 <tr><th scope="row">Same product, two names</th><td>Prevent sale. Both names resolve to the restricted fixture at the same destination.</td></tr>
 <tr><th scope="row">Same product, different destination</th><td>Allow sale in the second test destination with no matching restriction.</td></tr>
 <tr><th scope="row">Rule changes</th><td>Update only the covered product and destination. Leave the unrelated product and destination decisions intact.</td></tr>
 </tbody></table>
 <p>If a catalog name could refer to two plants, send it for review before changing any checkout rule.</p>
     <h2>Other decisions behind the store</h2>
-    <p>I built a separate inventory system that matched open orders to stock on hand and updated Shopify availability in real time to prevent overselling. I used it to prioritize reorders and arranged for partner vendors to ship directly to customers during delays.</p><p>I managed 1,276 distinct Shopify product listings across categories and collections. I sourced rare varieties internationally and maintained germination instructions and region-specific growing guidance. I used market research and seasonal sales to select varieties, time promotions and plan product placement. I also managed SEO and affiliate partnerships.</p>
-    <p class="case-next"><a href="../delivering-search/">See how user examples shaped a delivered search tool</a></p>
+    <p>I built a separate inventory system that matched open orders to stock on hand and updated Shopify availability in real time to prevent overselling. I used it to prioritize reorders and arranged for partner vendors to ship directly to customers during delays.</p><p>I managed 1,276 distinct Shopify product listings over the life of the store. I sourced rare varieties internationally and maintained germination instructions and region-specific growing guidance. I used market research and seasonal sales to select varieties, time promotions and plan product placement. I also managed SEO and affiliate partnerships.</p>
+    <details><summary>Two other checks I use for order data</summary>
+<h3>Keep both lines when a product repeats</h3><p>A CSV export contains order 84, line 1, product A, quantity 2 and order 84, line 2, product A, quantity 3. Carry the order and line numbers through JSON into Excel. At $4 each, both lines together must show five units and $20. Matching on product alone can drop a legitimate line.</p>
+<h3>Match the payout to the bank deposit</h3><p>A customer pays $100 on Thursday, April 16. Friday’s payout deducts a $20 refund and $3 in fees. The expected settlement is $77 on Monday, April 20. If the bank posts $75 that day, keep the $2 difference open and check the payout detail before adjusting a transaction.</p></details>
+<p class="case-next"><a href="../delivering-search/">See how user examples shaped a delivered search tool</a></p>
 
   </main>
 </body>

@@ -1,0 +1,31 @@
+﻿request,source_row,disposition,follow_up,rules,next_step,stage,reportable,held,comparison
+WF-001,2,Report,Support,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-002,3,Report,Data,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-003,4,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-004,5,Report,Engineering,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-005,6,Report,Operations,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-006,7,Review,Data,BOOL-MISSING-INFO,request the missing information,Team assigned and information supplied,22,8,intake-comparison.json
+WF-007,8,Review,Support,CLOSURE-NOTES-REQUIRED,document the resolution,Team assigned and information supplied,22,8,intake-comparison.json
+WF-008,9,Report,Engineering,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-009,10,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-010,11,Report,Operations,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-011,12,Review,Intake lead,BOOL-MISSING-INFO | OWNERSHIP-REQUIRED | SYSTEM-CONTROL,request the missing information / assign a team / confirm the system,Team assigned and information supplied,22,8,intake-comparison.json
+WF-012,13,Report,Engineering,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-013,14,Report,Data,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-014,15,Report,Support,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-015,16,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-016,17,Report,Operations,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-017,18,Report,Data,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-018,19,Review,Engineering,BOOL-MISSING-INFO,request the missing information,Team assigned and information supplied,22,8,intake-comparison.json
+WF-019,20,Review,Intake lead,BOOL-MISSING-INFO | OWNERSHIP-REQUIRED,request the missing information / assign a team,Team assigned and information supplied,22,8,intake-comparison.json
+WF-020,21,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-021,22,Report,Operations,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-022,23,Report,Data,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-023,24,Review,Engineering,CLOSURE-NOTES-REQUIRED,document the resolution,Team assigned and information supplied,22,8,intake-comparison.json
+WF-024,25,Review,Intake lead,BOOL-MISSING-INFO | OWNERSHIP-REQUIRED | PRIORITY-CONTROL | SYSTEM-CONTROL,request the missing information / assign a team / verify the priority / confirm the system,Team assigned and information supplied,22,8,intake-comparison.json
+WF-025,26,Report,Support,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-026,27,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-027,28,Report,Data,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-028,29,Report,Engineering,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json
+WF-029,30,Review,Intake lead,BOOL-MISSING-INFO | OWNERSHIP-REQUIRED,request the missing information / assign a team,Team assigned and information supplied,22,8,intake-comparison.json
+WF-030,31,Report,Analytics,,Include in report,Team assigned and information supplied,22,8,intake-comparison.json

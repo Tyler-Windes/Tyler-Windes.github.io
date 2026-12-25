@@ -1,7 +1,29 @@
-import { candidates, assess, inventoryRecord } from './engine.js';
+import { candidates, assess, inventoryRecord, comparePosting } from './engine.js';
 const el = id => document.getElementById(id);
 let generation = 0;
 let current = null;
+const byReceipt = new Map();
+function activeReceipt() {
+  const day = el('date').value;
+  const receipts = candidates(el('order').value,day,el('evidence-type').value,el('scenario').value)
+    .filter(r => r.kind==='receipt' && r.date===day && !r.requiresSeparateReview && !r.revision);
+  const unique = new Map(receipts.map(r => [r.id, r]));
+  if (unique.size !== 1) return null;
+  const [r] = unique.values();
+  const identity = {order:r.order, receipt:r.receipt ?? r.asset.split('/').pop().split('.')[0],
+    line:r.line ?? null, item:r.item ?? null, lot:r.lot ?? null, unit:r.unit ?? 'cartons', recordId:r.id, digest:r.sha256};
+  return {identity,key:JSON.stringify(identity)};
+}
+function showPosting() {
+  const active = activeReceipt();
+  el('posted').value = byReceipt.get(active?.key) ?? '';
+  el('posted').disabled = el('zero').disabled = !active;
+}
+function rememberPosting() {
+  const active = activeReceipt();
+  if (active) byReceipt.set(active.key, el('posted').value);
+  invalidate('Prior posting changed. Check the order again.');
+}
 
 async function evidenceReadIssue(record) {
   try {
@@ -24,6 +46,8 @@ function invalidate(message) {
 
 async function update() {
   invalidate('Checking the available records…');
+  showPosting();
+  const active = activeReceipt();
   const step = generation;
   const order = el('order').value;
   const day = el('date').value;
@@ -31,16 +55,24 @@ async function update() {
   const subset = candidates(order, day, el('evidence-type').value, scenario);
   const omitFinal = el('missing').checked;
   const issues = await Promise.all(subset.map(record =>
-    omitFinal && ['final','may-final'].includes(record.id) ? 'omitted_by_fixture' : evidenceReadIssue(record)));
+    el('omit-first').checked && ['initial','may-first'].includes(record.id) ? 'omitted_by_fixture' : omitFinal && ['final','may-final'].includes(record.id) ? 'omitted_by_fixture' : evidenceReadIssue(record)));
   if (step !== generation) return;
   const failedReads = subset.flatMap((source, i) => issues[i] ? [{id: source.id, reason: issues[i]}] : []);
-  const answer = assess(order, day, subset, failedReads);
+  const evidence = assess(order, day, subset, failedReads);
+  const posted = comparePosting(evidence,active ? el("posted").value : '0');
+  if (!active) posted.posted = null;
+  const answer = {...evidence,supportedBeforePriorPostings:evidence.postableOnDate,priorPosting:posted,
+    postableOnDate:posted.remaining};
+  if(posted.hold && !answer.decision.startsWith("review") && answer.open!==null)answer.decision="review_prior_posting";
   const record = inventoryRecord(answer);
   const post = record?.postableOnDate ?? 0;
   const action = post > 0
-    ? 'Post ' + post + (answer.received > post ? ' additional cartons. ' : ' cartons from the verified receipt. ')
-    : 'No new verified receipt on this date. Do not post more cartons. ';
+    ? 'Check prior postings first. Newly supported · ' + post + (answer.received > post ? ' additional cartons. ' : ' cartons from the verified receipt. ')
+    : 'No additional cartons supported for posting on this date. ';
   el('result').textContent = subset.length === 0 ? 'No matching records for this order and date.'
+    : answer.decision==="review_prior_posting" ? "Check the prior posting before adding stock. Do not post or close until the amount is confirmed."
+    : answer.decision==="review_invalid_receipt" ? "Hold for review. A receipt quantity or item detail is invalid."
+    : answer.conflictingTotals ? 'The order totals disagree. Ask purchasing to verify the approved order. Hold posting and closure.'
     : record?.unverifiedRevisionSources?.length
       ? 'A known competing receipt revision could not be verified. '
         + (answer.received === null ? 'No verified signed count. ' : answer.received + ' earlier verified cartons. ')
@@ -59,7 +91,7 @@ async function update() {
     : answer.open === null ? answer.received + ' confirmed received. Expected quantity unavailable. Review the balance.'
     : answer.surplus ? 'Review ' + answer.surplus + ' surplus cartons. ' + answer.received + ' received in total. Do not post the surplus or close this order.'
     : action
-      + answer.received + ' received in total. ' + answer.open + ' open.' + (answer.open === 0 ? ' Close the order.' : '');
+      + answer.received + ' received in total. ' + answer.open + ' open.' + (answer.open === 0 ? ' Close after confirming prior postings.' : '');
   if (answer.damaged) el('result').textContent += ' ' + answer.damaged + ' damaged cartons tracked separately.';
   if (answer.duplicateReceipts.length) el('result').textContent += ' Identical reimport counted once.';
   subset.forEach((record, i) => {
@@ -78,13 +110,26 @@ async function update() {
       + (record.revision ? ' (unapproved revision of ' + record.receiptDate + ')' : ''));
     el('evidence').append(li);
   });
-  if (answer.received !== null || answer.conflictingReceipts.length || record?.extraReceiptSources?.length) {
-    current = {...answer, sources: answer.sources.map(r => ({...r, locator: new URL(r.locator, location.href).href}))};
+  if (subset.length) {
+    if(active && !posted.hold) el('result').textContent =
+      evidence.verifiedOnDate+' signed · '+posted.posted+' posted · '+posted.remaining+' to add · '+answer.open+' still due. '+
+      (answer.open===0 ? 'Close once the balance is posted.' : 'Leave the order open.')+
+      (answer.damaged ? ' '+answer.damaged+' damaged cartons tracked separately.' : '')+
+      (answer.duplicateReceipts.length ? ' Identical reimport counted once.' : '');
+    if (active && posted.hold && answer.decision==='review_prior_posting')
+      el('result').textContent=answer.verifiedOnDate+' signed · '+answer.open+' still due. '+el('result').textContent;
+    current = {...answer, basePath:'work/receiving-evidence/', sources: answer.sources.map(r => ({...r,
+      evidence: subset.find(item=>item.id===r.id)?.label,
+      locator:r.locator, route:new URL(r.locator,'https://tyler-windes.com/work/receiving-evidence/').pathname +
+        (r.locator.includes('#')?'#'+r.locator.split('#').pop():'')}))};
     const derived = inventoryRecord(current);
-    current = {...current, downstreamRecord: derived};
+    current = {...current, downstreamRecord: derived,
+      receivingNote:{receiptIdentity:active?.identity ?? null,previouslyPosted:posted.posted,unit:'cartons',owner:answer.conflictingTotals?'Purchasing':'Receiving lead',
+      signedThrough:answer.regularReceived??answer.received, newlyEligible:derived?.postableOnDate??0,
+      stillOpen:answer.open, decision:el('result').textContent,check:'Check for prior postings by order and signed receipt ID before entering inventory.'}};
     if (derived) {
       const action = derived.action.replaceAll('_', ' ');
-      el('derived').textContent = 'Sample inventory entry: ' + action + ' for ' + derived.order
+      el('derived').textContent = 'Receiving lead · Check prior postings. Suggested action · ' + action + ' for ' + derived.order
         + '. Verified on this date: ' + derived.receivedOnDate + ' cartons. Open: ' + (derived.remaining ?? 'unknown') + '.'
         + ' Eligible to post from this date: ' + derived.postableOnDate + '.';
     }
@@ -96,12 +141,17 @@ if (window.crypto?.subtle) {
   el('interface').hidden = false;
   el('fallback').hidden = true;
   el('compare').addEventListener('click', update);
+  el('posted').addEventListener('input',rememberPosting);
+  el('zero').addEventListener('click',()=>{ el('posted').value='0'; rememberPosting(); update(); });
+  window.addEventListener('pageshow', e => {if (e.persisted) update();});
+  for(const id of ['example-order','order','date','evidence-type','scenario'])el(id).addEventListener('input',showPosting);
+  el('posted').addEventListener('keydown',e=>{if(e.key==='Enter')update()});
   el('example-order').addEventListener('change', () => {
     const order = el('example-order').value;
     el('order').value = order;
     el('date').value = order === 'PO-0512' ? '2026-05-13' : '2026-04-17';
     el('scenario').value = 'standard';
-    el('missing').checked = false;
+    el('missing').checked = false;el('omit-first').checked=false;
     update();
   });
   el('order').addEventListener('input', () => {
@@ -110,10 +160,10 @@ if (window.crypto?.subtle) {
     invalidate('Order changed. Compare the evidence for the current order.');
   });
   el('order').addEventListener('keydown', e => { if (e.key === 'Enter') update(); });
-  for (const id of ['date','evidence-type','missing','scenario']) {
+  for (const id of ['date','evidence-type','missing','omit-first','scenario']) {
     el(id).addEventListener('input', () => invalidate('Inputs changed. Checking requires the current values.'));
   }
-  for (const id of ['date','evidence-type','missing','scenario']) el(id).addEventListener('change',update);
+  for (const id of ['date','evidence-type','missing','omit-first','scenario']) el(id).addEventListener('change',update);
   el('download').addEventListener('click', () => {
     if (!current) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(current,null,2)+'\n'], {type:'application/json'}));

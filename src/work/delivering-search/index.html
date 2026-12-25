@@ -30,17 +30,23 @@
   <main class="shell reader-document operating-case" id="main" tabindex="-1">
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Independent technical consulting · Delivered search workflow</p>
-    <h1>From a missing document to a repeatable check</h1>
-    <p class="lede-fact">A user showed me a document the search had missed. I changed the indexing rules, ran the same search again and opened the match to verify it against the original. People still use that workflow to find records and check where an answer came from.</p>
-    <p class="reader-lead">Users showed me records they knew existed but couldn't find. I used a known miss as an acceptance check and verified revised matches against the originals. The delivered search still takes users to the file that supports each result. Try the separate three-source walkthrough below to follow that check.</p><section class="decision-proof" id="reference-exercise" aria-labelledby="reference-exercise-title">
-<h2 id="reference-exercise-title">Follow a match back to its source</h2>
+    <h1>Which record supports the count?</h1>
+<p class="lede-fact">A client asked for a bulk export. Watching the next step showed me that staff needed to verify individual records. I built a search that opens the original file from each result. When a known record went missing, I revised the indexing rules and tested the same query against the source.</p>
+<section class="proof" id="signed-receipt"><h2>The supplier listed 120 cartons. The warehouse signed for 108.</h2>
+<p>The records below are examples. For PO-0427, the receiving team can verify 108 cartons on April 17. Leave the other 12 open. A supplier promise the next day adds nothing to the signed count.</p>
+<p><a href="../document-search/records/GR-0417.pdf#page=2">Open the signed count on page 2</a> · <a href="../document-search/#interactive-search">Search this order through April 17</a></p><div class="scroll" tabindex="0" role="region" aria-label="PO-0427 · cartons supported by signed receipts"><table class=""><caption>PO-0427 · cartons supported by signed receipts</caption><thead><tr><th scope="col">Cutoff</th><th scope="col">Signed to date</th><th scope="col">Newly supported</th><th scope="col">Still open</th></tr></thead><tbody><tr><th scope="row">April 17</th><td>108</td><td>108</td><td>12</td></tr><tr><th scope="row">April 18</th><td>108</td><td>0</td><td>12</td></tr><tr><th scope="row">April 21</th><td>120</td><td>12</td><td>0</td></tr></tbody></table></div>
+<p>Check previous inventory entries before posting. <a href="../receiving-evidence/#run-heading">Prepare a receiving note</a> or <a href="../document-search/records/GR-0421.pdf#page=1">check the second receipt</a>.</p>
+<details><summary>Why I check the original record even when the totals match</summary><p>Suppose the inputs are A, B, C, D and E. The five extracted files are A, B, B, D and E. Checking counts would miss C. I compare the source IDs, set aside the duplicate and verify the missing result against its original. A table also needs its column types and source cells checked. A blank inserted in the wrong place can move a price into a quantity column.</p></details></section>
+<section class="decision-proof" id="reference-exercise" aria-labelledby="reference-exercise-title">
+<h2 id="reference-exercise-title">A different order · compare a workbook, email and scan</h2>
 <p><strong>DEMO-702: 48 usable cartons verified, 12 unconfirmed.</strong> The lot or serial remains unknown. A purchase order and a promise do not establish what arrived.</p>
 <div class="evidence-scroll" role="region" aria-label="Search source comparison" tabindex="0"><table><caption>Three source records answer three different questions</caption><thead><tr><th scope="col">Original</th><th scope="col">Where to look</th><th scope="col">What it supports</th></tr></thead><tbody>
 <tr><th scope="row"><a href="../../assets/project-evidence/order-demo-702.xlsx">Order workbook (XLSX)</a></th><td>Sheet3!B2, ordered quantity for DEMO-702</td><td>60 ordered</td></tr>
 <tr><th scope="row"><a href="../../assets/project-evidence/estimate-demo-702.eml">Supplier email (EML)</a></th><td>MIME body part 1, supplier estimate</td><td>60 expected</td></tr>
 <tr><th scope="row"><a href="../../assets/project-evidence/scan-demo-702.pdf#page=1">Signed scan (PDF, page 1)</a></th><td>Signed receiving count read by OCR</td><td>48 usable, no verified lot or serial</td></tr>
 </tbody></table></div>
-<form data-exercise="records" hidden><label>Supplier estimate <input name="promise" type="number" min="0" value="60" required></label><label><input name="scan" type="checkbox" checked> Signed scan readable</label><button type="submit">Check what can be verified</button><p role="status"></p></form>
+<p>The original email still says 60. Change the estimate below to test how a revised promise affects the receiving decision.</p>
+<form data-exercise="records" hidden><label>Try a different estimate (cartons) <input name="promise" type="number" min="0" value="60" required></label><label><input name="scan" type="checkbox" checked> Signed scan readable</label><button type="submit">Check what can be verified</button><p role="status"></p></form>
 <p>This source check uses purpose-made files and a local index. It tests the route, extracted value and original locator. <a href="../../assets/project-evidence/records-results.json">Inspect the index and source map (JSON)</a>. For another purpose-made record, <a href="../document-search/#source-transcript">look up PO-0427 and compare the packing slip and signed count</a>. That reconstruction is separate from the original known-record acceptance tests.</p>
 <p><a href="../receiving-evidence/#run-heading">Verify balances by date</a> · <a href="../media-curation/#review-exercise">Review a media selection</a></p>
 <script type="module" src="../decision-exercises.js"></script>
@@ -56,7 +62,7 @@
     <tr><th scope="row">Scanned PDF or image</th><td>OCR when text is unavailable</td><td>Extracted text</td><td>Original file and page where applicable</td></tr>
     <tr><th scope="row">Email</th><td>Extract message content</td><td>Subject and body text</td><td>Original message and relevant passage</td></tr>
     <tr><th scope="row">Spreadsheet</th><td>Parse structured values</td><td>Relevant fields and values</td><td>Source workbook and table context</td></tr>
-    <tr><th scope="row">Audio or video</th><td>Captioning or screen capture, where appropriate</td><td>Text available for review</td><td>Original media file</td></tr>
+    <tr><th scope="row">Audio or video</th><td>Transcription, captioning or OCR on video frames</td><td>Text available for review</td><td>Original media file</td></tr>
     </tbody></table></div>
     <p>The receiving example shows how another workflow can sort verified quantities from exceptions. The workflow writes no stock records.</p>
     <h2>Trace a receiving result</h2>

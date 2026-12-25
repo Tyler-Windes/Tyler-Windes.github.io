@@ -14,7 +14,7 @@
 <main class="shell reader-document" id="main" tabindex="-1">
 <p><a href="../../">Portfolio home</a> · <a href="../delivering-search/">Delivered search case</a></p>
 <p class="case-attribution">Purchase-order decision · example records</p>
-<h1>How many cartons can we post?</h1>
+<h1>How many cartons can we post?</h1><p>The packing slip lists 120 cartons. The dock signed for 108 on April 17. Check for prior entries before posting those units. The supplier’s April 18 promise adds nothing to inventory. A second signed receipt accounts for the remaining 12 on April 21. This example shows signed quantities. It cannot see your inventory ledger.</p>
     <p class="lede-fact">I compared the purchase order and packing slip with the signed dock count. The receiving record shows which units were verified on each date and which still needed follow-up.</p>
 <p class="reader-lead">Compare what the signed receipts verify with what the supplier promised. Check whether a duplicate, a disputed revision or an extra receipt holds the example open.</p>
 <h2 id="run-heading">Compare two orders by receipt date</h2>
@@ -27,21 +27,23 @@
     <div><label for="evidence-type">Evidence filter</label><select id="evidence-type"><option value="all">All evidence</option><option value="promise">Supplier promise only</option></select></div>
   </div>
   <p><label for="scenario">Receiving scenario</label> <select id="scenario"><option value="standard">Reviewed receipts</option><option value="duplicate">Exact duplicate reimport</option><option value="surplus">Extra signed receipt (PO-0512)</option><option value="conflict">Conflicting revision (PO-0512)</option></select></p>
-  <p><label><input type="checkbox" id="missing"> Simulate a missing final signed receipt</label></p>
+  <p><label><input type="checkbox" id="omit-first"> First signed receipt unavailable</label></p><p><label><input type="checkbox" id="missing"> Final signed receipt unavailable</label></p>
+  <p><label for="posted">Already posted for this receipt</label> <input id="posted" inputmode="numeric" type="text" size="6" value="" autocomplete="off" aria-describedby="posting-rule"> <button id="zero" type="button">Use zero for this example</button></p>
+  <p id="posting-rule">Use only the matching order, receipt, item, lot and unit. Check the prior posting before adding stock. Counts stay with their matching receipt until you reload this page. For April 17, try entering 100 of the 108 signed cartons. Only eight would remain to post. Leave the field blank if the earlier posting is unknown.</p>
   <button id="compare" type="button">Check the order</button>
   <p role="status" aria-live="polite" id="result"></p>
   <ul id="evidence"></ul>
   <p id="derived"></p>
-  <button id="download" type="button" hidden>Download source-linked exception data</button>
+  <button id="download" type="button" hidden>Save the receiving note with sources (JSON)</button>
 </section>
 <section id="fallback" aria-labelledby="examples-heading">
   <h2 id="examples-heading">Check receipt decisions by date</h2>
   <p><strong>April 17.</strong> The <a href="sources.html#ledger-b2">ledger’s expected quantity (B2)</a> is 120. The <a href="../document-search/records/GR-0417.pdf#page=2">signed scan, page 2</a>, supports 108 received and 12 open.</p>
-  <p><strong>April 21.</strong> The <a href="sources.html#promise">April 18 supplier email</a> promises 12 cartons. It adds no signed receipts. The <a href="../document-search/records/GR-0421.pdf#page=1">separate signed receipt, page 1</a>, confirms 12 more that day. Post the additional 12 and close the balance. Without that receipt, the order still has 12 open.</p>
+  <p><strong>April 21.</strong> The <a href="sources.html#promise">April 18 supplier email</a> promises 12 cartons. It adds no signed receipts. The <a href="../document-search/records/GR-0421.pdf#page=1">separate signed receipt, page 1</a>, confirms 12 more that day. If those 12 have not yet been posted, add them once and close the balance. Without that receipt, the order still has 12 open.</p>
   <h3>PO-0512: a separate order</h3>
   <p>The <a href="records/PO-0512.pdf#page=1">approved order</a> is for 60 cartons. The <a href="records/GR-0513.pdf#page=1">May 13 signed receipt</a> verifies 48 usable and two damaged, leaving 12 open. The <a href="records/promise-0512.eml">May 14 promise</a> adds zero. The <a href="records/GR-0517.pdf#page=1">May 17 signed receipt</a> verifies the remaining 12.</p>
   <p>Count an exact reimport once. Review the <a href="records/GR-0518.pdf#page=1">five additional signed cartons</a> as surplus. If that extra receipt is unreadable, keep closure on hold and give it no posting credit. Compare the original with the <a href="records/GR-0513-R1.pdf#page=1">conflicting unapproved revision</a> before posting or closing.</p>
-  <p><a href="sample-april17.json" download>April 17 exception (JSON)</a> · <a href="sample-april21.json" download>April 21 closure (JSON)</a> · <a href="sample-may18-review.json" download>May 18 revision hold (JSON)</a></p>
+  <p>These saved examples assume zero previously posted. <a href="sample-april17.json" download>April 17 exception (JSON)</a> · <a href="sample-april21.json" download>April 21 closure (JSON)</a> · <a href="sample-may18-review.json" download>May 18 revision hold (JSON)</a></p>
 </section>
 <p>The evaluator uses reviewed values from the records created for this walkthrough. It checks that those exact files can be read before counting them.</p>
 <p><a href="../document-search/">Compare the signed receipt with the packing slip</a></p>

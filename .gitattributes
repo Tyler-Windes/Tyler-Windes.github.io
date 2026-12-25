@@ -1,11 +1,4 @@
-* text=auto eol=lf
-*.png binary
-
+# Preserve exact bytes on every platform. Signed example records are checked byte for byte.
+* -text
 *.pdf binary
-
-*.eml -text
-assets/project-evidence/*.json -text
-src/styles.css -text
-src/work/document-search/index.html -text
-src/work/receiving-evidence/expected-ledger.csv -text
-src/work/receiving-evidence/style.css -text
+*.png binary

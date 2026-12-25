@@ -46,5 +46,6 @@
       "../document-search/records/GR-0417.pdf#page=2"
     ],
     "disputedSources": []
-  }
+  },
+  "exampleAssumption": "No cartons were previously posted from the selected receipt. Check actual prior postings before use."
 }

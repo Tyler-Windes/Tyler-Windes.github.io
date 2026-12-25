@@ -65,7 +65,7 @@
     </section>
 
     <section class="case-study-section" aria-labelledby="requirements-and-tests">
-      <h2 id="requirements-and-tests">Requirements and final tests</h2>
+      <h2 id="requirements-and-tests">Jira requirements and final tests</h2>
       <p>Each baseline requirement maps to a designated Jira story and one final acceptance test. Tests 004 and 006 passed after correction and retest.</p>
       <div class="case-table-scroll" role="region" aria-label="Ten requirement-to-test mappings" tabindex="0">
         <table class="reader-table requirements-table">
@@ -97,13 +97,15 @@
 
     <section class="case-study-section" aria-labelledby="failure-and-retest">
       <h2 id="failure-and-retest">Failure, correction and retest</h2>
-      <h3>UAT-004 / IRW-82 · Dependency interpretation</h3>
+      <p>These are Jira cases. Foundation UAT-004 checks assignment and reassignment. Jira UAT-004 checks dependency direction. The two registers use independent numbering.</p>
+<p><strong>Triage needs a complete intake.</strong> I read a Jira dependency backward when I wrote the acceptance test. I checked both issues, corrected the test to show that intake must precede triage and reran it. I kept the original failure alongside the passing result. IRW-76 blocks IRW-75. <a href="#support-review">Review the handoff decision</a>.</p>
+      <h3>Jira UAT-004 / IRW-82 · Dependency interpretation</h3>
       <dl class="case-retelling">
         <dt>Original failure</dt><dd>A later test record used a stale interpretation of the SR-001 dependency and mixed setup and bug references. The written result disagreed with the Jira link.</dd>
         <dt>Correction</dt><dd>I corrected the descriptions and test references to show that IRW-76 blocks IRW-75. I kept the original result and checked the direction from both issue views.</dd>
         <dt>Retest</dt><dd>UAT-004 passed, and IRW-82 was marked Done. UAT-010 also passed using the corrected traceability path.</dd>
       </dl>
-      <h3>UAT-006 / IRW-87 · Deliberately incomplete record</h3>
+      <h3>Jira UAT-006 / IRW-87 · Deliberately incomplete record</h3>
       <dl class="case-retelling">
         <dt>Original failure</dt><dd>The NEG-001 test record deliberately omitted the source test identifier. The inspector could not identify the original test from that record. UAT-006 failed, and the bug was opened after the observation.</dd>
         <dt>Correction</dt><dd>I added UAT-006, IRW-87, the requirement and story references, severity, and links to the correction and retest. I kept the original omission in the record.</dd>
@@ -114,7 +116,18 @@
     </section>
 
     <section class="case-study-section" aria-labelledby="readiness-decision">
-      <h2 id="readiness-decision">Readiness and the support handoff</h2>
+      <article class="proof report" id="support-review">
+<h2>The tests passed. Can support take over?</h2>
+<p><strong>Example handoff on hold.</strong> In this example, the dependency now passes. The handoff still lacks a named support owner, a rollback trigger and an acknowledgment from the person responsible for recovery.</p>
+<ol><li><strong>Delivery lead</strong> · Attach the original UAT-004 failure, the IRW-82 correction and passing retest. Confirm intake IRW-76 precedes triage IRW-75. Keep the UAT-006 missing identifier separate.</li>
+<li><strong>Service lead</strong> · Name the responder, escalation contact and next update time. Test a blocked request with and without an assigned owner.</li>
+<li><strong>Recovery owner</strong> · Agree to stop if a request loses its owner or cannot be routed. Rehearse restoring the previous routing rules. Compare open requests and ownership before and after recovery.</li>
+<li><strong>Business owner</strong> · Review those results and record your decision before scheduling a rollout.</li></ol>
+<p>Ten Jira acceptance cases included two retests. Eight foundation tests and <a href="../assets/project-evidence/blocker-retests.json">six local checks of the Blocked rule</a> are separate evidence. Owner, reason, next action and next update are all required. Four incomplete records stayed in progress. Two complete or corrected records could proceed.</p>
+<h3>Example of a complete escalation</h3><p>The fulfiller owns a field-definition question. Keep the request in progress until the next step and update time are recorded. The next action is to confirm the exception filter with the requester. Report back at the next agreed checkpoint even if the question is still open.</p>
+<p><a class="print-link" href="../assets/documents/Support_Handoff_Review.pdf">Open the one-page recommendation</a></p><p><a href="../assets/documents/IRW_Failure_Correction_and_Retest_Handout.pdf">Review the original failure and retest</a> · <a href="#readiness-decision">Read the actual Jira workspace decision</a></p>
+</article>
+<h2 id="readiness-decision">Readiness and the support handoff</h2>
       <p><strong>Recorded decision:</strong> On <time datetime="2026-09-03">September 3, 2026</time>, I marked the Jira test workspace <strong>Ready</strong>. Tyler Windes is the decision owner in the closeout record.</p>
       <table class="reader-table">
         <caption>Evidence reviewed for the Ready decision</caption>

@@ -1536,3 +1536,48 @@ dd {
 .decision-proof, .decision-proof > div { min-width: 0; }
 .decision-proof div:has(> table) { max-width: 100%; overflow-x: auto; }
 .case-evidence-jump > a { text-underline-offset: 0.17em; }
+
+.proof,.report{margin:2rem 0;padding:clamp(1rem,2.6vw,2rem);border:1px solid var(--line);background:white;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.proof h2:first-child,.report h2:first-child{margin-top:0}
+.proof h3,.report h3{font-size:1.15rem;margin:1.25rem 0 .45rem}
+.proof p,.report p,.report li{max-width:74ch;line-height:1.55;margin-bottom:.8em}
+.scroll{max-width:100%;overflow:auto;margin:1rem 0}
+.scroll table,#buyer table{width:100%;border-collapse:collapse;min-width:0;font-size:clamp(.85rem,1.5vw,1rem)}
+.scroll th,.scroll td,.scroll caption,#buyer td,#buyer th,#buyer caption{padding:.6em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:normal}
+.scroll thead,#buyer thead{background:#edf3ef}.scroll caption,#buyer caption{font-weight:650}
+.buyer-fields{display:grid;gap:.7rem}.buyer-fields input[type=number]{padding:.6em;width:10em;border:1px solid #456}.buyer-fields input[type=checkbox]{width:1.1em;height:1.1em}#buyer{padding:1.15rem;background:#f4f7f5;border-left:3px solid #205c4f;margin-block:1.25rem}
+#buyer button{border:none;border-radius:.4rem;background:#205c4f;color:white;font:inherit;font-weight:600;padding:.55em .85em;cursor:pointer;max-width:100%}
+#decision-output p:first-child{font-weight:700;font-size:1.15em}
+:where(.proof,.report) summary{cursor:pointer;color:#164c44;font-weight:650}
+:where(.proof,.report) :focus-visible,.scroll:focus-visible{outline:3px solid #a84b0a;outline-offset:3px}
+[id]{scroll-margin-top:1rem}
+@media(max-width:530px){.proof,.report{padding:.9rem}.scroll table,.proof table{min-width:0}.scroll td,.scroll th,#buyer th,#buyer td{padding:.4rem .3rem}#buyer{padding:.75rem}#buyer table{font-size:.84rem}#buyer td{overflow-wrap:anywhere}}
+@media print{.proof,.report{color:#111;box-shadow:none;border:0;padding:0;break-inside:avoid}.scroll{overflow:visible}.report{font-size:11pt}#buyer button{display:none}}
+
+/* Public summary layout */
+.reader-document.resume-document{font-family:Arial,sans-serif;color:#191919;background:#fff;padding:clamp(1rem,3vw,2.3rem);max-width:52rem;margin:1.5rem auto;border:1px solid #ddd;line-height:1.42}
+.reader-document.resume-document :is(h1,h2,h3,p,li,ul){max-width:none;font-family:inherit;line-height:inherit;color:inherit;letter-spacing:normal}
+.resume-document .public-title{font-weight:bold;font-size:1.13em}
+.resume-document .public-links{font-size:.89em}
+.resume-document h1{font-size:2rem;margin:0}
+.resume-document h2{font-size:1.2rem;border-bottom:1px solid #888;margin:1rem 0 .4rem}
+.resume-document h3{font-size:1rem;margin:.65rem 0 0}
+.resume-document ul,.resume-document p{padding:0;margin:.4rem 0}
+.resume-document li{margin-bottom:.22rem}
+.resume-document a{color:#224568;text-decoration:underline}
+@page{size:letter;margin:.52in .6in}
+@media print{
+ html:has(.resume-document),body:has(.resume-document){background:white!important;margin:0!important;padding:0!important}
+ body:has(.resume-document) :is(header,.skip-link,.screen-only){display:none!important}
+ .reader-document.resume-document{display:block;width:100%;margin:0;padding:0;border:none;font:11pt/1.23 Arial,sans-serif}
+ .reader-document.resume-document :is(p,ul,li,h3){font-size:11pt;line-height:1.23;margin:0 0 3pt;padding:0}
+ .reader-document.resume-document li{padding-left:10pt;text-indent:-10pt}
+ .reader-document.resume-document h1{margin:0;font-size:21pt}
+ .reader-document.resume-document h2{margin:7pt 0 4pt;font-size:12pt}
+ .reader-document.resume-document h3{margin:5pt 0 1pt;font-size:11pt}
+ .reader-document.resume-document p.public-title{font-size:12pt;margin:1pt 0}
+ .reader-document.resume-document p.public-links{font-size:9.5pt;margin-bottom:7pt}
+ .reader-document.resume-document a::after{content:none!important}
+}
+
+@media screen and (max-width:380px){h1#project-title.readiness-title{font-size:clamp(1.28rem,7vw,1.65rem);line-height:1.25;overflow-wrap:anywhere}}

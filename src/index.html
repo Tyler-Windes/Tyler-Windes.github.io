@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tyler Windes | Business Systems Analyst | Workflow Automation &amp; Data Integration</title>
+  <title>Tyler Windes | Business Systems Analyst | ERP, SQL &amp; Workflow Automation</title>
 <meta name="description" content="Tyler Windes builds business systems for checkout and inventory, records search and desktop media curation. Explore the rules, decisions and evidence behind his work.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#173b32">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tyler Windes Portfolio">
-<meta property="og:title" content="Tyler Windes | Business Systems Analyst | Workflow Automation &amp; Data Integration">
+<meta property="og:title" content="Tyler Windes | Business Systems Analyst | ERP, SQL &amp; Workflow Automation">
 <meta property="og:description" content="Tyler Windes builds business systems for checkout and inventory, records search and desktop media curation. Explore the rules, decisions and evidence behind his work.">
 <meta property="og:url" content="{{SITE_BASE_URL}}/">
 <meta property="og:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tyler Windes | Business Systems Analyst | Workflow Automation &amp; Data Integration">
+<meta name="twitter:title" content="Tyler Windes | Business Systems Analyst | ERP, SQL &amp; Workflow Automation">
 <meta name="twitter:image" content="{{SITE_BASE_URL}}/assets/portfolio-social-preview.png">
 <meta name="twitter:image:alt" content="Tyler Windes portfolio: business systems analysis and technical implementation">
 <link rel="canonical" href="{{SITE_BASE_URL}}/">
@@ -42,19 +42,28 @@
   <main id="main" tabindex="-1">
     <section class="hero wrap" id="home" aria-labelledby="main-heading">
       <div class="hero-inner">
-        <p class="overline"><span class="line-mark" aria-hidden="true"></span>Business Systems Analyst | Workflow Automation &amp; Data Integration</p>
+        <p class="overline"><span class="line-mark" aria-hidden="true"></span>Business Systems Analyst | ERP, SQL &amp; Workflow Automation</p>
         <h1 id="main-heading">I turn operating rules into <em>systems people can use.</em></h1>
-        <p class="hero-intro">At Amkha Seed, I built Shopify controls that checked where a seed variety could ship and how much stock was still available. In consulting, I built a records pipeline and delivered a search workflow that lets users check each match against the original file.</p>
-        <div class="hero-availability">
+        <p class="hero-intro">I founded Amkha Seed and built the ERP we used to fulfill hundreds of Shopify orders a day at peak. Today I help teams define business rules, connect systems and check that the results match what actually happened.</p>
+<div class="hero-availability">
           <span>Colorado · Denver-area and U.S.-remote roles</span>
-          <a href="resume/">Résumé</a>
+          <a href="resume/">View résumé</a>
           <a href="https://www.linkedin.com/in/tylerwindes">Contact on LinkedIn</a>
         </div>
         <div class="hero-actions">
-          <a class="button primary" href="work/storefront-rules/">See why the cart blocked a sale <span aria-hidden="true">→</span></a>
-          <a class="text-action" href="work/delivering-search/">Trace a search result to its source <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="work/storefront-rules/">Check available stock <span aria-hidden="true">→</span></a>
+          <a class="text-action" href="work/delivering-search/">See how staff verify a receipt <span aria-hidden="true">→</span></a>
         </div>
       </div>
+      <aside class="hero-aside store-note" aria-label="A worked inventory example">
+        <p class="work-label">Amkha Seed &nbsp; / &nbsp; Order example</p>
+        <h2>How much can we sell?</h2>
+        <p class="mobile-balance">8 on hand − 4 reserved = 4 for sale</p>
+        <div class="units" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="released"></span><span class="released"></span><span class="free"></span><span class="free"></span></div>
+        <dl><div><dt>On the shelf</dt><dd>8</dd></div><div><dt>Reserved before the change</dt><dd>6</dd></div><div><dt>Released by the customer</dt><dd>2</dd></div><div><dt>Available for sale now</dt><dd>4</dd></div></dl>
+        <p>The customer reduced an order by two. A second copy of that edit should leave four available.</p>
+        <a href="work/storefront-rules/#reservations">Test the order change</a>
+      </aside>
     </section>
 
     <section class="independent-section wrap" id="independent-work" aria-labelledby="independent-heading">
@@ -63,14 +72,12 @@
         
       </div>
       <div class="delivered-cards" aria-label="Operating decisions and delivered tools">
-<article><h3>Amkha Seed</h3><p>I built Shopify checkout checks for shipping restrictions and kept stock promised to open orders out of available inventory.</p><p><a href="work/storefront-rules/#checkout-and-stock">Check destination and stock</a></p></article>
-<article><h3>Delivered records search</h3><p>A user showed me a missing document. I used it to test the revised search and delivered a workflow users still use to trace results to their originals.</p><p><a href="work/delivering-search/#reference-exercise">Trace a search result</a></p></article>
-<article><h3>Desktop Media Curation</h3><p>I led development of a desktop app that organizes photos, videos and documents by content. Reviewers can compare versions, override a suggested selection and reverse edits to the master index.</p><p><a href="#photo-curation">Review a photo selection</a></p></article>
-<article><h3>API integration and recovery</h3><p>Recover a failed update, keep newer account data intact and compare stored priority with the source.</p><p><a href="projects/saas-integration-reliability-support-troubleshooting.html#retry-result">Recover a failed account update</a></p></article>
-</div>
-    </section>
-
-    <nav class="home-toc wrap" aria-label="On this page">
+<article><h3>Which customers need a call?</h3><p>A delayed supplier puts two more orders at risk. Compare the cost of a backup shipment with the cost of protecting the original delivery dates.</p><p><a href="work/storefront-rules/#reservations">Check the reservation</a> · <a href="work/storefront-rules/#purchasing">Compare suppliers</a></p></article>
+<article><h3>Did all 120 cartons arrive?</h3><p>The packing slip says 120. The warehouse signed for 108. Check the original record and decide when the last 12 cartons count.</p><p><a href="work/delivering-search/#signed-receipt">See the receiving decision</a> · <a href="work/document-search/records/GR-0417.pdf#page=2">Signed page</a></p></article>
+<article><h3>Fix a data problem</h3><p>Identify incomplete requests before reporting. Check the saved account value before retrying an update.</p><p><a href="projects/workflow-intake-analysis.html#wf-005">SQL report and corrections</a> · <a href="projects/saas-integration-reliability-support-troubleshooting.html#replay-decision">Account recovery</a></p></article>
+<article><h3>Prepare a team to take over</h3><p>Give staff a repeatable way to check a catalog import. Make the support handoff clear when a test fails.</p><p><a href="#catalog-guide">Wholesale implementation</a> · <a href="irw/evidence.html#support-review">Handoff review</a></p></article>
+</div></section>
+<nav class="home-toc wrap" aria-label="On this page">
       <p class="toc-label">On this page</p>
       <ul>
         <li><a href="#independent-work">Operating work</a></li>
@@ -87,8 +94,8 @@
 
 
     <section class="wrap project-proof" id="photo-curation" aria-labelledby="photo-curation-title">
-      <h2 id="photo-curation-title">Desktop Media Curation</h2>
-      <p>Reviewers can override a recommendation, protect the intended selection when the view changes, reverse master-index edits and verify exported originals.</p>
+      <h2 id="photo-curation-title">Protect a selection during a change</h2>
+      <p>I led development of Desktop Media Curation, a Windows app for organizing and comparing files. When a photo proves a lot number, keeping that evidence can matter more than picking the sharpest image.</p>
       <p><a href="work/media-curation/#review-exercise">Choose between two images and check the export</a></p>
     </section>
     <section class="work-section wrap" id="work" aria-labelledby="work-heading">
@@ -174,14 +181,31 @@
 </section>
 
 
-    <section class="experience-band" id="background" aria-labelledby="background-heading">
+    <section class="wrap project-proof report" id="catalog-guide" aria-labelledby="catalog-title">
+<h2 id="catalog-title">Can staff run the next catalog update?</h2>
+<p>I built a fashion distributor’s website and trained staff to match prices, photos and listings by style number. We tested a small import and checked an item outside the batch. Staff handled the next seasonal catalog and individual changes independently.</p>
+<h3>Review the change before importing</h3>
+<p>In this example the approved list is S1, S2 and S3. The incoming file repeats S1, skips S2, leaves out the S3 photo and includes an unapproved S4. Stop the batch. Ask the catalog owner for a corrected file and confirm all prices use U.S. dollars.</p><div class="scroll" tabindex="0" role="region" aria-label="Corrected preview · apply one price change"><table class=""><caption>Corrected preview · apply one price change</caption><thead><tr><th scope="col">Style</th><th scope="col">Current</th><th scope="col">Approved</th><th scope="col">Photo check</th></tr></thead><tbody><tr><th scope="row">S1 · jacket</th><td>$34</td><td>$34</td><td>Keep navy jacket</td></tr><tr><th scope="row">S2 · shirt</th><td>$18</td><td>$19</td><td>Keep white shirt</td></tr><tr><th scope="row">S3 · skirt</th><td>$28</td><td>$28</td><td>Restore missing reference to plaid skirt</td></tr><tr><th scope="row">S9 · control</th><td>$25</td><td>No change</td><td>Outside import</td></tr></tbody></table></div>
+<h3>What if someone changes the price after the import?</h3>
+<p>The approved batch moves the shirt from $18 to $19. Another merchandiser then updates it to $21. A full restore would erase their work.</p>
+<details><summary>Check the three versions before restoring</summary>
+<p>Compare S2 in the backup, the verified import and the current catalog. Restore $18 only while S2 still shows $19 at v9. If the version has advanced to v10, preserve the later edit and ask the catalog owner to check it, even when the price is still $19. Confirm that S9 still shows $25.</p>
+<p>Before signing off, have a staff member rerun the corrected import and show that no additional records changed. Keep the batch ID, the before and after values and the name of the person who verified the storefront.</p></details>
+<h3>Staff guide</h3>
+<ol><li>Save the current listings and images. Record the style number, price and image for an item outside the batch.</li>
+<li>Match each approved style once. Compare the actual photo and currency. A filename alone cannot establish that the image is right.</li>
+<li>Test a small batch. Only S2 should change from $18 to $19. Check its image, confirm the other styles and verify that the $25 control stayed unchanged.</li>
+<li>Stop if anything differs. Check the current record against the verified import. Restore only unchanged versions from the backup. Refer later edits to the catalog owner. Have staff preview the corrected file again and verify that nothing else would change.</li></ol>
+<p><strong>Before signing off</strong> · Record who checked the storefront, the time, which styles changed and the location of the saved copy. If S9 changes, stop even if S2 looks right.</p>
+<p><a class="print-link" href="assets/documents/Catalog_Update_Guide.pdf">Open the one-page staff guide</a></p><p><a href="irw/evidence.html#failure-and-retest">See how I handled a failed acceptance test</a></p></section>
+<section class="experience-band" id="background" aria-labelledby="background-heading">
       <div class="wrap experience-grid">
         <div class="experience-label">
           <p class="overline">THE BACKGROUND</p>
           <h2 id="background-heading">Business ownership and customer decisions</h2>
         </div>
         <div class="experience-copy">
-          <p>I founded Amkha Seed and managed 1,276 Shopify product listings. I sourced rare varieties internationally and used market research and seasonal sales to decide what to carry, feature and promote. I matched open orders to stock and updated storefront availability in real time. During supplier delays, I arranged for partner vendors to ship directly to customers.</p>
+          <p>I managed 1,276 distinct Shopify product listings over the life of Amkha Seed. I sourced rare varieties internationally and used market research and seasonal sales to decide what to carry, feature and promote. I matched open orders to stock and updated storefront availability in real time. During supplier delays, I arranged for partner vendors to ship directly to customers.</p>
           <p>At Sears, I planned appliance packages with contractors and coached the appliance sales team. I ranked first in regional appliance sales for several years and earned national recognition for profit margins and repeat business.</p><p>At Cintas, I advised Lower Downtown Denver businesses on first aid, protective equipment and replenishment. I led equipment demonstrations and sold AEDs, rental plans and service agreements for readiness checks and maintenance.</p>
           <div class="experience-facts"><span><strong>Amkha Seed LLC</strong><small>Founder / Operations &amp; Compliance Manager, 2016–2022</small></span><span><strong>Technical Consultant</strong><small>Independent Contractor | October 2022–Present</small></span></div>
         </div>
@@ -204,9 +228,9 @@
       <div class="credentials">
         <div><strong>Atlassian certificates</strong><span><a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af">Forge Fundamentals</a><br><a href="https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1">Jira Service Management (JSM) Fundamentals with AI</a></span></div>
         <div><strong>Google Cloud hands-on skill badge</strong><span><a href="https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958">Derive Insights from BigQuery Data</a></span></div>
-        <div><strong>Databricks Academy knowledge badge</strong><span>SQL Analytics on Databricks</span></div><div><strong>Databricks Academy accreditation</strong><span><a href="https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860">Generative AI Fundamentals</a></span></div>
+        <div><strong>Databricks Academy knowledge badge</strong><span><a href="https://credentials.databricks.com/5f205b4a-3830-44d0-9428-5dcc2a380d53">SQL Analytics on Databricks</a><br><a href="https://credentials.databricks.com/dab0ff85-c58d-41b9-bfcb-cb36a9a463dd">AI/BI for Data Analysts</a></span></div><div><strong>Databricks Academy accreditation</strong><span><a href="https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860">Generative AI Fundamentals</a></span></div>
       </div>
-      <p class="education-note">Foundation: Associate of Arts with Business Designation, Front Range Community College; University of Denver 240-hour Cybersecurity Boot Camp.</p>
+      <p class="education-note">I earned an Associate of Arts with Business Designation at Front Range Community College and completed the University of Denver’s 240-hour Cybersecurity Boot Camp.</p>
     </section>
 
     <section class="connect-section" id="connect" aria-labelledby="connect-heading">

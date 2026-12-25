@@ -2,14 +2,15 @@
 (function (root) {
   "use strict";
 
-  const ignore = new Set(("a an and are as at be by did do does for from had has have how i in is it me " +
+  const ignore = new Set(("a an actually many and are as at be by did do does for from had has have how i in is it me " +
     "of on or our please show shows that the their this to us was were what when where which who with").split(" "));
 
   // Only explicit operational equivalents expand a query. Quantities and identifiers stay literal.
   const groups = [
+    ["signed","sign","signature","signatures","signing"], ["count","counts","counted"],
     ["short", "shortage", "shortages", "shortfall", "shortfalls", "missing", "underreceived"],
     ["shipment", "shipments", "shipped", "shipping", "delivery", "deliveries", "delivered"],
-    ["receive", "received", "receiving", "receipt", "receipts"],
+    ["arrive","arrived","arriving","receive", "received", "receiving", "receipt", "receipts"],
     ["replace", "replacement", "replacements", "replaced", "reship", "reshipped"],
     ["credit", "credited", "credits"],
     ["bottle", "bottles"], ["carton", "cartons"], ["case", "cases"], ["unit", "units"]
@@ -37,6 +38,16 @@
   }
   function orderKey(value) { return words(value).join(" "); }
 
+  // Separate dates from quantities. An explicit "on" date constrains matching pages.
+  function parseDate(query) {
+    const dates=[];
+    const text=String(query??'').replace(/\b(on\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s+(\d{4}))?\b/gi,(_,on,m,d,y)=>{
+      const month=1+'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(m.slice(0,3).toLowerCase());
+      dates.push((y||'2026')+'-'+String(month).padStart(2,'0')+'-'+d.padStart(2,'0'));
+      return ' ';
+    });
+    return {text,date:dates[0]||'',multiple:new Set(dates).size>1};
+  }
   function create(pages) {
     const counts = new Map();
     const indexed = pages.map(page => {
@@ -54,11 +65,13 @@
     });
 
     function search(query, filters = {}) {
-      const raw = words(query);
+      const parsed = parseDate(query);
+      if(parsed.multiple)return [];
+      const raw = words(parsed.text);
       const requested = new Map();
       for (const term of raw) if (!ignore.has(term)) requested.set(key(term), term);
       const terms = [...requested.keys()];
-      const browse = !String(query == null ? "" : query).trim();
+      const browse = !parsed.text.trim() || (parsed.date && !terms.length);
       if (!browse && !terms.length) return [];
       const codes = terms.filter(isCode);
       const orderCodes = codes.filter(term => /^po-\d/.test(term));
@@ -75,6 +88,7 @@
       const hits = [];
       for (const item of indexed) {
         const page = item.page;
+        if (parsed.date && page.date!==parsed.date) continue;
         if (order && item.order !== order) continue;
         if (kind && normalized(page.kind).trim() !== kind) continue;
         if (asOf && (!page.date || page.date > asOf)) continue;
@@ -115,13 +129,17 @@
         score += (lineHits.length ? lineHits[0].strength : 0) + pagePairs.size * 2 + bestWindow * bestWindow * 0.35;
         const matchedTerms = [...new Set(matched.map(term => requested.get(term)))];
         const lineIndexes = lineHits.map(line => line.index);
+        // Prefer a signed page for a receipt question only after PO, date and quantity checks.
+        const receiptIntent = terms.includes("signed") || terms.includes("dock") ||
+          (terms.includes("arrive") && (terms.includes("carton") || terms.includes("count")));
+        if (receiptIntent && /signed dock count/i.test(page.pageTitle)) score += 60;
         hits.push({ id: page.id, score, matchedTerms, lineIndexes, snippetLine: lineIndexes[0] ?? (item.lines.length ? 0 : -1) });
       }
       return hits.sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     }
     return { search };
   }
-  const api = { create };
+  const api = { create, parseDate };
   root.SearchIndex = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);

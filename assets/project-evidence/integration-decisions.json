@@ -57,17 +57,7 @@
     "invalid": {
       "disposition": "REJECTED_MISSING_REQUIRED_FIELD",
       "attempt_count": 0,
-      "target_state": {
-        "account_id": "ACCOUNT-4101",
-        "entitlement_status": "ENABLED",
-        "support_priority": "High",
-        "coverage_region": "Europe",
-        "product_scope": "ANALYTICS",
-        "source_version": 1,
-        "correlation_id": "TRACE-LOCAL-0001",
-        "last_event_id": "EVENT-4101",
-        "updated_at": "T+0001"
-      }
+      "target_state": null
     },
     "invalid_missing_field": "region",
     "duplicate_and_invalid_additional_target_writes": 0
@@ -90,7 +80,7 @@
       "updated_at": "T+0020"
     },
     "disposition": {
-      "disposition": "REPLAY_SUPERSEDED",
+      "disposition": "SUPERSEDED",
       "attempt_count": 0,
       "target_state": {
         "account_id": "ACCOUNT-1003",

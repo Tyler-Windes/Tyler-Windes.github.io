@@ -27,3 +27,5 @@
   .case-study-section tbody tr { break-inside: avoid; }
   .case-study-section dt { break-after: avoid; }
 }
+
+@media screen and (max-width:380px){h1#case-title{font-size:clamp(1.28rem,7vw,1.65rem);line-height:1.25;overflow-wrap:anywhere}}

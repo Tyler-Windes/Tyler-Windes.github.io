@@ -70,11 +70,11 @@ const SEARCH_PINS = Object.freeze({
   "previews/PO-0427-p1.png": "39F18AA9DF7553E5B52D05757BDB7E295BAC5D4950F83121B9EC590EA4BDBDF7",
   "previews/PO-0427-p2.png": "0621064DDDB63E5B69D44ED1B6DC6C42E9CD762F72CD185DBF66AB11C52966DB",
   "catalog.js": "44CFA7FDB5A845A305481F9415DBA1CD51EEC634EC1BC2EB931C72E5AC79AB47",
-  "engine.js": "6FFF5B72DBCA5D7EB607548F097A6AF8BE0D70893D9B0EED14CA28104CB4AE3B",
-  "app.js": "D0490C4FA6917CFB2E064EF565F0DDC6AA3063CA87589A1EEF40F5848F6F1BED",
-  "style.css": "1CA80FE5E0A5B9AEB6EB87B50A12CF61AA7E11EC9FFFFE55D865990ECBB0EED8"
+  "engine.js": "B2765217D09E29C17F7B9A70ADE403890FA0509418D9EC7FBEC7494D62A94C00",
+  "app.js": "5043FD1A97B6F94B65BE79E9206234299E1160C3131F20E8DDAFBFCDC7BA14C8",
+  "style.css": "7F2F7CCE6D0F89D3E6684FB041B3E62079029626579222208FCDEC549656ABCB"
 });
-const STATIC = ['.nojekyll', ...HTML, EXERCISE_SCRIPT, ...Object.keys(SEARCH_PINS).map(p => 'work/document-search/' + p), 'work/document-search/no-script.css',
+const STATIC = ['assets/documents/Catalog_Update_Guide.pdf','assets/documents/Support_Handoff_Review.pdf','work/storefront-rules/buyer.js','assets/project-evidence/report-and-review.csv','.nojekyll', ...HTML, EXERCISE_SCRIPT, ...Object.keys(SEARCH_PINS).map(p => 'work/document-search/' + p), 'work/document-search/no-script.css',
   ...['app.js','engine.js','style.css','expected-ledger.csv','supplier-promise.eml','sample-april17.json','sample-april21.json','sample-may18-review.json','records/GR-0513-R1.pdf','records/GR-0513.pdf','records/GR-0517.pdf','records/GR-0518.pdf','records/PO-0512.pdf','records/promise-0512.eml'].map(x=>'work/receiving-evidence/'+x), 'assets/favicon.svg', 'assets/irw-social-preview.png',
   'assets/social-preview-1200x630.png', IRW_PDF, IRW_HANDOUT, 'irw/case-study.css', RESUME_PDF, HOME_IMAGE, INTEGRATION_IMAGE,
   'assets/project-evidence/blocker-retests.json', 'assets/project-evidence/caller-event.example.json', 'assets/project-evidence/estimate-demo-702.eml', 'assets/project-evidence/intake-comparison.json', 'assets/project-evidence/integration-decisions.json', 'assets/project-evidence/order-demo-702.xlsx', 'assets/project-evidence/photo-results.json', 'assets/project-evidence/records-results.json', 'assets/project-evidence/scan-demo-702.pdf', 'assets/project-evidence/sharp-crop.png', 'assets/project-evidence/storefront-decisions.json', 'assets/project-evidence/whole-label.png',
@@ -321,7 +321,7 @@ export function runPortableValidation() {
       !!one(select(missing,'link'),n=>n.attrs.rel==='canonical'&&n.attrs.href===ORIGIN+'/404.html'),
       'The error page remains canonical and discourages indexing.');
     check('V3_HOME_METADATA', one(select(home, 'html'), n => n.attrs.lang === 'en') &&
-      /Workflow Automation & Data Integration/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
+      /ERP, SQL & Workflow Automation/.test(title ?? '') && /Business Systems Analyst/.test(title ?? '') &&
       /width=device-width/.test(meta('viewport') ?? '') && meta('robots') === 'index, follow' &&
       /business/i.test(meta('description') ?? '') && !/Amkha/.test(meta('description') ?? '') &&
       meta('og:description', 'property') === meta('description') &&
@@ -380,6 +380,7 @@ export function runPortableValidation() {
     check('V3_CREDENTIAL_SCOPE', ['Forge Fundamentals', 'Jira Service Management (JSM) Fundamentals with AI', 'SQL Analytics on Databricks', 'Derive Insights from BigQuery Data', 'Google Cloud hands-on skill badge', 'Databricks Academy accreditation'].every(s => home.text.includes(s)) &&
       !/PL-900|Workato|Looker skill badge earned/.test(home.text), 'Accepted compact awards remain distinct from planned awards; host evidence authenticity is an Owner preflight responsibility.');
     const issuerProofLabels = {"https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860": "Generative AI Fundamentals", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1": "Jira Service Management (JSM) Fundamentals with AI", "https://cp.certmetrics.com/atlassian/en/public/verify/credential/6f7b4d1ee8af4deeaa69b2919721f2af": "Forge Fundamentals", "https://www.credly.com/badges/23df599a-d7f4-46f5-be7c-6fef0ef5c958": "Derive Insights from BigQuery Data"};
+    Object.assign(issuerProofLabels,{"https://credentials.databricks.com/5f205b4a-3830-44d0-9428-5dcc2a380d53": "SQL Analytics on Databricks", "https://credentials.databricks.com/dab0ff85-c58d-41b9-bfcb-cb36a9a463dd": "AI/BI for Data Analysts"});
     const issuerProofs = select(home, 'a').filter(a => Object.hasOwn(issuerProofLabels,a.attrs.href));
     check('V3_APPROVED_ISSUER_PROOF_LINKS', issuerProofs.length === Object.keys(issuerProofLabels).length && same(issuerProofs.map(a => a.attrs.href), Object.keys(issuerProofLabels)) && issuerProofs.every(a => a.text.trim() === issuerProofLabels[a.attrs.href]), 'Homepage pairs each approved exact issuer URL with its named award.');
     const contact = one(home.nodes, n => hasClass(n, 'connect-links'));
@@ -416,7 +417,7 @@ export function runPortableValidation() {
     const heroActions = one(home.nodes, n => hasClass(n, 'hero-actions'));
     const opening = select(home, 'a').filter(a => heroActions && under(a, heroActions));
     check('V3_OPENING_CASE_ACTIONS', opening.length === 2 && opening[0].attrs.href === 'work/storefront-rules/' &&
-      /See why the cart blocked a sale/.test(opening[0].text) && opening[1].attrs.href === 'work/delivering-search/' && /Trace a search result to its source/.test(opening[1].text),
+      /Check available stock/.test(opening[0].text) && opening[1].attrs.href === 'work/delivering-search/' && /See how staff verify a receipt/.test(opening[1].text),
     'Opening actions link to the real storefront rule and the delivered search tool.');
     check('V3_CASE_DISCOVERY', articles.every((n, i) => {
       const links = select(home, 'a').filter(a => under(a, n));
@@ -477,7 +478,7 @@ export function runPortableValidation() {
     'New internal links use the direct IRW route while the original legacy redirect remains available.');
 
     const prohibited = [], linkErrors = [];
-    const allowed = new Set([...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
+    const allowed = new Set(['https://tyler-windes.com/','https://credentials.databricks.com/5f205b4a-3830-44d0-9428-5dcc2a380d53','https://credentials.databricks.com/dab0ff85-c58d-41b9-bfcb-cb36a9a463dd',...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
       'https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860',
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1',
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9',
@@ -502,7 +503,7 @@ export function runPortableValidation() {
         );
         const receivingScript = path === RECEIVING && n.tag === 'script' && n.attrs.src === 'app.js' &&
           n.attrs.type === 'module' && Object.keys(n.attrs).length === 2 && !n.text.trim();
-        const exerciseForm = Object.hasOwn(EXERCISES,path) && n.tag === 'form' &&
+        const exerciseForm = (path==='work/storefront-rules/index.html' && n.tag==='form' && n.attrs.id==='buyer' && Object.hasOwn(n.attrs,'hidden') && Object.keys(n.attrs).length===2) || Object.hasOwn(EXERCISES,path) && n.tag === 'form' &&
           n.attrs['data-exercise'] === EXERCISES[path] && Object.hasOwn(n.attrs,'hidden') && Object.keys(n.attrs).length === 2;
         const exerciseScript = Object.hasOwn(EXERCISES,path) && n.tag === 'script' &&
           n.attrs.src === '../decision-exercises.js' && n.attrs.type === 'module' &&
@@ -522,6 +523,9 @@ export function runPortableValidation() {
           let target = decodeURIComponent(url.pathname).slice(1);
           if (!target || target.endsWith('/')) target += 'index.html';
           const fragment = decodeURIComponent(url.hash.slice(1));
+          const directReceipt = n.tag==='a' && attribute==='href' &&
+          ((path==='index.html' && value==='work/document-search/records/GR-0417.pdf#page=2') ||
+          (path==='work/delivering-search/index.html' && ['../document-search/records/GR-0417.pdf#page=2','../document-search/records/GR-0421.pdf#page=1'].includes(value)));
           const scanPage = path === SEARCH && n.tag === 'a' && attribute === 'href' &&
             value === 'records/GR-0417.pdf#page=2' && target === 'work/document-search/records/GR-0417.pdf';
           const exhibitPdfPage = path === RECEIVING && n.tag === 'a' && attribute === 'href' &&
@@ -532,7 +536,7 @@ export function runPortableValidation() {
             value === '../../assets/project-evidence/scan-demo-702.pdf#page=1';
           const retestPage = path === CASES[0] && n.tag === 'a' && attribute === 'href' &&
             value === '../' + IRW_PDF + '#page=4' && target === IRW_PDF;
-          if (!built.includes(target) || (fragment && !scanPage && !exhibitPdfPage && !referenceScanPage && !retestPage && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
+          if (!built.includes(target) || (fragment && !directReceipt && !scanPage && !exhibitPdfPage && !referenceScanPage && !retestPage && !docs.get(target)?.nodes.some(x => x.attrs.id === fragment))) {
             linkErrors.push(path + ': missing ' + value);
           }
         }
@@ -557,7 +561,7 @@ export function runPortableValidation() {
       if (select(doc,'form').filter(n=>n.attrs['data-exercise']===type).length!==1 ||
           select(doc,'script').filter(n=>n.attrs.src==='../decision-exercises.js').length!==1) prohibited.push(path + ': exact local exercise contract missing');
     }
-    const exerciseJs=text('dist/'+EXERCISE_SCRIPT);
+    const exerciseJs=text('dist/'+EXERCISE_SCRIPT)+text('dist/work/storefront-rules/buyer.js');
     if (/(?:https?:|import\s*\(|\beval\s*\(|XMLHttpRequest|WebSocket|sendBeacon)/i.test(exerciseJs)) prohibited.push('Exercise script contains disallowed external or dynamic execution.');
     check('V3_STATIC_ONLY', prohibited.length === 0, prohibited.join('; ') || 'Only the approved local search route uses scripts and a search form.');
     const recovery = one(searchDoc.nodes,n=>n.attrs.id==='search-fallback');
@@ -571,6 +575,7 @@ export function runPortableValidation() {
         Object.keys(SEARCH_PINS).filter(name=>name.startsWith('records/'))) &&
       !!one(searchDoc.nodes,n=>n.attrs.id==='source-transcript'&&n.text.includes('108 received and 12 short')&&n.text.includes('April 21')),
       'Static recovery, signed page 2, and seven source records remain usable before search initialization.');
+    check('BUYER_EXAMPLE', select(docs.get('work/storefront-rules/index.html'),'form').filter(n=>n.attrs.id==='buyer').length===1 && text('src/work/storefront-rules/buyer.js').includes('function solve(') && text('dist/work/storefront-rules/buyer.js')===text('src/work/storefront-rules/buyer.js'), 'One local purchasing exercise.');
     const resume = docs.get(RESUME);
     const resumeSyntax = bytes(RESUME_PDF).toString('latin1');
     check('V3_PUBLIC_RESUME_PDF', resumeSyntax.startsWith('%PDF-') && /\/Lang\s*\(en\)/.test(resumeSyntax) &&
@@ -579,7 +584,7 @@ export function runPortableValidation() {
       !/\/(?:Encrypt|JavaScript|Launch|EmbeddedFiles|OpenAction|AA)\b|(?:file:|127\.0\.0\.1|localhost|mailto:|tel:)/i.test(resumeSyntax) &&
       !!one(select(resume,'a'),n=>n.attrs.href==='../'+RESUME_PDF),
       'One-page English tagged public résumé derived from the local semantic source; no local or private links.');
-    check('V3_PUBLIC_RESUME', select(resume,'h1').length===1 && /Business Systems Analyst \| Workflow Automation & Data Integration/.test(resume.text) &&
+    check('V3_PUBLIC_RESUME', select(resume,'h1').length===1 && /Business Systems Analyst \| ERP, SQL, Data Integration & Workflow Automation/.test(resume.text) &&
       !/(?:mailto:|tel:|@|\b\d{3}[-.]\d{3}[-.]\d{4}\b)/i.test(text('dist/'+RESUME)),
       'Dedicated public résumé contains professional links and no private contact fields.');
     check('V3_LINKS_AND_ASSETS', linkErrors.length === 0, linkErrors.join('; ') || 'Case-sensitive local targets/fragments/assets exist; external channels are exactly allowlisted.');

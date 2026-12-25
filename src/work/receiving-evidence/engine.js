@@ -134,12 +134,23 @@ export function candidates(order, asOf, filter = 'all', scenario = 'standard') {
 
 export function assess(order, asOf, records, unavailable = []) {
   const key = order.trim().toUpperCase();
-  const selection = records.filter(record => record.order === key && record.date <= asOf);
+  const inScope = records.filter(record => record.order === key && record.date <= asOf);
+  const expectedRow = inScope.find(r=>r.kind==='expected');
+  const invalid = inScope.filter(row=>row.kind==='receipt' && (
+    !Number.isSafeInteger(row.quantity) || row.quantity<1 ||
+    !Number.isSafeInteger(row.damaged??0) || (row.damaged??0)<0 || (row.damaged??0)>row.quantity ||
+    ['item','lot','unit'].some(k=>(row[k]??(k==='unit'?'cartons':null))!==(expectedRow?.[k]??(k==='unit'?'cartons':null))) ||
+    (row.unit!==undefined && row.unit!=='cartons')
+  ));
+  const selection = inScope.filter(r=>!invalid.includes(r));
   const failedReads = new Map(unavailable.map(failure => typeof failure === 'string'
     ? [failure, 'unavailable'] : [failure.id, failure.reason]));
   const extraReceipts = selection.filter(record => record.kind === 'receipt' && record.requiresSeparateReview);
   const usable = selection.filter(record => !failedReads.has(record.id) && !record.requiresSeparateReview);
-  const expected = usable.find(record => record.kind === 'expected')?.quantity ?? null;
+  const expectedRows = selection.filter(r=>r.kind==='expected');
+  const totals = new Set(expectedRows.map(r=>r.quantity));
+  const conflictingTotals = totals.size>1 || expectedRows.some(r=>!Number.isSafeInteger(r.quantity)||r.quantity<0);
+  const expected = conflictingTotals?null:usable.find(record => record.kind === 'expected')?.quantity ?? null;
   const groups = new Map();
   const duplicateIdentities = new Set();
   const conflictIdentities = new Set();
@@ -186,13 +197,30 @@ export function assess(order, asOf, records, unavailable = []) {
     }
   }
   const regularReceived = receipts.length ? receipts.reduce((sum, record) => sum + record.quantity, 0) : null;
-  const verifiedExtra = extraReceipts.filter(record => !failedReads.has(record.id));
+  const byExtraId = new Map();
+  for (const row of extraReceipts) {
+    const id = row.receipt ?? row.id;
+    const variants = byExtraId.get(id) ?? new Map();
+    const source = keyOf(row);
+    if (variants.has(source)) duplicateIdentities.add(id);
+    variants.set(source, row);
+    byExtraId.set(id, variants);
+  }
+  const verifiedExtra = [];
+  for (const [id, variants] of byExtraId) {
+    if (variants.size !== 1 || groups.has(id)) {
+      conflictIdentities.add(id);
+      continue;
+    }
+    const [row] = variants.values();
+    if (!failedReads.has(row.id)) verifiedExtra.push(row);
+  }
   const unverifiedExtra = extraReceipts.filter(record => failedReads.has(record.id));
   const heldSurplus = verifiedExtra.reduce((sum, record) => sum + record.quantity, 0);
   for (const record of extraReceipts) {
     const source = keyOf(record);
     uniqueSources.set(source, record);
-    dispositions.set(source, failedReads.has(record.id) ? 'unverified_extra_receipt' : 'held_surplus');
+    dispositions.set(source, failedReads.has(record.id) ? 'unverified_extra_receipt' : conflictIdentities.has(record.receipt ?? record.id) ? 'disputed' : 'held_surplus');
   }
   // An extra receipt staged for review never satisfies the original open balance.
   const regularComplete = regularReceived !== null && expected !== null && regularReceived >= expected;
@@ -201,7 +229,7 @@ export function assess(order, asOf, records, unavailable = []) {
   const delta = receipts.filter(record => record.date === asOf).reduce((sum, record) => sum + record.quantity, 0);
   const open = expected === null || received === null ? null : Math.max(0, expected - received);
   const surplus = expected === null || regularReceived === null ? null : Math.max(0, regularReceived - expected) + heldSurplus;
-  const decision = conflictIdentities.size ? 'review_conflicting_receipt'
+  const decision = invalid.length ? 'review_invalid_receipt' : conflictingTotals ? 'review_conflicting_order_totals' : conflictIdentities.size ? 'review_conflicting_receipt'
     : unverifiedExtra.length ? 'review_unverified_extra_receipt'
     : heldSurplus ? 'review_over_receipt'
     : open === null ? 'insufficient_receipt_evidence'
@@ -217,7 +245,7 @@ export function assess(order, asOf, records, unavailable = []) {
       ...(competing ? {evidenceRead:failed ? 'unverified' : 'verified'} : {}),
       ...(failed ? {evidenceReadIssue:failedReads.get(id)} : {})};
   };
-  return {order:key, asOf, expected, received, open, surplus, damaged, verifiedOnDate:delta,
+  return {order:key, asOf, ...(invalid.length ? {invalidReceipts:invalid.map(r=>r.id)} : {}), ...(conflictingTotals?{conflictingTotals}:{}), expected, received, open, surplus, damaged, verifiedOnDate:delta,
     ...(extraReceipts.length ? {regularReceived, heldSurplus,
       unverifiedExtraReceiptIds:unverifiedExtra.map(record => record.id)} : {}),
     postableOnDate:blocked ? 0 : delta, decision, duplicateReceipts:[...duplicateIdentities].sort(),
@@ -229,7 +257,7 @@ export function assess(order, asOf, records, unavailable = []) {
 export function inventoryRecord(evidence) {
   const unverifiedRevisions = evidence.sources.filter(source => source.receiptDisposition === 'unverified_revision');
   const extraReceipts = evidence.sources.filter(source => ['held_surplus','unverified_extra_receipt'].includes(source.receiptDisposition));
-  if (evidence.open === null && !unverifiedRevisions.length && !extraReceipts.length) return null;
+  if (evidence.open === null && !unverifiedRevisions.length && !extraReceipts.length && !evidence.conflictingTotals) return null;
   const receipts = evidence.sources.filter(source => source.receiptDisposition === 'accepted');
   const action = evidence.decision === 'close' ? 'close_shortage'
     : evidence.decision === 'post_verified_count_leave_balance_open' ? 'review_open_shortage' : evidence.decision;
@@ -244,4 +272,17 @@ export function inventoryRecord(evidence) {
       extraReceiptSources:extraReceipts.map(source => source.locator),
       unverifiedExtraReceiptSources:extraReceipts.filter(source => source.receiptDisposition === 'unverified_extra_receipt')
         .map(source => source.locator)} : {})};
+}
+
+// A date is necessary but not sufficient. Apply prior postings only to that signed receipt.
+export function comparePosting(answer,raw){
+  const supported=answer.postableOnDate;
+  const entered=String(raw??"").trim();
+  const prior=/^(0|[1-9][0-9]*)$/.test(entered)?Number(entered):null;
+  const count=answer.sources.filter(s=>s.date===answer.asOf&&s.receiptDisposition==="accepted").length;
+  if (!Number.isSafeInteger(prior)||prior>supported||!Number.isSafeInteger(supported)||supported<0||count>1)
+    return {posted:null,remaining:0,hold:true};
+  if(answer.decision.startsWith("review")||answer.open===null)
+    return {posted:prior,remaining:0,hold:true};
+  return {posted:prior,remaining:supported-prior,hold:false};
 }
