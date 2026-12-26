@@ -51,8 +51,10 @@
         <p class="hero-lead">I configured a service request workflow in Jira and documented the acceptance criteria in Confluence. When a test failed, I checked both ends of the issue link. The test had the dependency backward. I corrected the test and kept both results.</p><p class="case-evidence-jump"><a href="evidence.html#failure-and-retest">See the Jira failures and retests</a></p><p>10 passing Jira tests after retesting. The separate foundation has 8 cases.</p>
         
         <aside class="featured-exhibit" aria-labelledby="featured-exhibit-title">
-          <h2 id="featured-exhibit-title">What kept the handoff from being ready</h2>
-          <p>Atlassian UAT-004 (IRW-82) failed because the test record misread the dependency. I checked both issues, updated the test references and descriptions to show that IRW-76 blocks IRW-75, and reran the test. I kept the original failure alongside the passing retest.</p>
+          <h2 id="featured-exhibit-title">What passed and what still needs an owner</h2>
+          <p>The Jira workspace passed all ten acceptance tests after two retests. In UAT-004, I traced a failed dependency check to my test, confirmed IRW-76 blocks IRW-75 and retained both results.</p>
+          <p><strong>Separate handoff exercise</strong> · Hold the rollout until the team names a support owner, agrees on a rollback trigger and confirms who will carry out recovery.</p>
+          <a class="text-link" href="../assets/documents/Support_Handoff_Review.pdf">Read the handoff decision (one-page PDF)</a>
           <a class="text-link" href="evidence.html#failure-and-retest">Read the failure, correction and retest</a>
           <a class="text-link" href="../assets/documents/IRW_Case_Study_and_Selected_Evidence.pdf#page=4">Open the full case at the retests (PDF, page 4)</a>
         </aside>

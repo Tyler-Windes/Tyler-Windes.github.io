@@ -24,6 +24,7 @@ export function mediaReview() {
   let confirmed;
   return {
     reorder() { revision++; confirmed = undefined; },
+    clearConfirmation() { confirmed = undefined; },
     confirm(selection) {
       if (!Object.hasOwn(originals, selection)) return false;
       confirmed = { revision, selection };
@@ -78,21 +79,34 @@ function install(form) {
     return;
   }
   const review = mediaReview();
+  const comparison = form.closest('#review-exercise').querySelector('[data-comparison]');
+  const pending = form.querySelector('[data-pending]');
   const indexed = form.querySelector('[data-indexed]');
   const exportButton = form.querySelector('[data-action="export"]');
+  const position = id => Array.from(comparison.children).findIndex(card => card.dataset.file === id) + 1;
   const updateIndex = () => {
     form.querySelector('[data-action="undo"]').disabled = !review.canUndo();
-    const name = label(review.selected());
-    indexed.textContent = 'Indexed item: ' + name;
-    exportButton.textContent = 'Verify and download indexed original (' + name + ')';
+    const selected = values.selection.value;
+    const saved = review.selected();
+    pending.textContent = 'Selected: ' + label(selected) + ' · position ' + position(selected);
+    form.querySelector('[data-current-file]').textContent = originals[selected].filename;
+    indexed.textContent = 'Indexed item: ' + label(saved);
+    form.querySelector('[data-saved-file]').textContent = originals[saved].filename;
+    exportButton.textContent = 'Verify and download indexed original (' + label(saved) + ')';
+    for (const card of comparison.children) {
+      card.classList.toggle('working-file', card.dataset.file === selected);
+    }
   };
   let indexVersion = 0;
-  const preview=document.createElement("p");
-  preview.setAttribute("role","status");
-  const showPreview=()=>{preview.textContent="Pending index entry: "+values.selection.value+" · "+originals[values.selection.value].filename+". Both original files will be kept."};
-  form.querySelector("label").after(preview);
-  showPreview();
-  values.selection.addEventListener("change",()=>{indexVersion++;showPreview()});
+  let needsConfirmation = false;
+  values.selection.addEventListener('change', () => {
+    indexVersion++;
+    review.clearConfirmation();
+    updateIndex();
+    status.textContent = needsConfirmation
+      ? 'Selection changed. Confirm the current file before applying.'
+      : 'Selection changed. Apply now or change the sort to test the safeguard.';
+  });
   updateIndex();
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -104,14 +118,21 @@ function install(form) {
     }
     if (review.selected() !== before) indexVersion++;
     updateIndex();
-    status.textContent = 'Example index: ' + label(review.selected()) + '. Original files unchanged.';
+    status.textContent = 'Example index: ' + label(review.selected()) + '. Both originals are unchanged.'
+      + (review.canUndo() ? ' Verify the indexed download or undo the change.' : '');
   });
   form.querySelector('[data-action="reorder"]').addEventListener('click', () => {
-    review.reorder();indexVersion++;
+    review.reorder();
+    indexVersion++;
+    needsConfirmation = true;
     const value = values.selection.value;
     values.selection.append(values.selection.options[0]);
     values.selection.value = value;
-    status.textContent = 'Order changed. Confirm the selected item to protect the edit.';
+    const previous = position(value);
+    comparison.append(comparison.firstElementChild);
+    updateIndex();
+    status.textContent = label(value) + ' moved from position ' + previous + ' to ' + position(value)
+      + '. Confirm the selection before applying. The index still holds ' + label(review.selected()) + '.';
   });
   form.querySelector('[data-action="refresh"]').addEventListener('click', () => {
     if (review.confirm(values.selection.value)) {
@@ -123,7 +144,8 @@ function install(form) {
     if(!review.canUndo()) return;
     review.undo();
     if (review.selected() !== before) indexVersion++;
-    values.selection.value = review.selected();showPreview();
+    values.selection.value = review.selected();
+    needsConfirmation = true;
     updateIndex();
     status.textContent = 'Example index restored to ' + label(review.selected()) + '. Both originals are unchanged.';
   });

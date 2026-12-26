@@ -44,7 +44,7 @@
       <div class="hero-inner">
         <p class="overline"><span class="line-mark" aria-hidden="true"></span>Business Systems Analyst | ERP, SQL &amp; Workflow Automation</p>
         <h1 id="main-heading">I turn operating rules into <em>systems people can use.</em></h1>
-        <p class="hero-intro">I founded Amkha Seed and built the ERP we used to fulfill hundreds of Shopify orders a day at peak. Today I help teams define business rules, connect systems and check that the results match what actually happened.</p>
+        <p class="hero-intro">I lead business systems projects from requirements through rollout and training. I founded Amkha Seed and built the ERP we used to fulfill hundreds of Shopify orders a day at peak. For a consulting client, I built a search tool so staff could verify a record without exporting the entire collection.</p>
 <div class="hero-availability">
           <span>Colorado · Denver-area and U.S.-remote roles</span>
           <a href="resume/">View résumé</a>
@@ -72,7 +72,7 @@
         
       </div>
       <div class="delivered-cards" aria-label="Operating decisions and delivered tools">
-<article><h3>Which customers need a call?</h3><p>A delayed supplier puts two more orders at risk. Compare the cost of a backup shipment with the cost of protecting the original delivery dates.</p><p><a href="work/storefront-rules/#reservations">Check the reservation</a> · <a href="work/storefront-rules/#purchasing">Compare suppliers</a></p></article>
+<article><h3>Which customers need a call?</h3><p>A supplier is late. Raising the spending limit by $1 lets the buyer spend $27 more to cover two extra orders. See which customers still need a call.</p><p><a href="work/storefront-rules/#reservations">Check the reservation</a> · <a href="work/storefront-rules/#purchasing">Compare suppliers</a></p></article>
 <article><h3>Did all 120 cartons arrive?</h3><p>The packing slip says 120. The warehouse signed for 108. Check the original record and decide when the last 12 cartons count.</p><p><a href="work/delivering-search/#signed-receipt">See the receiving decision</a> · <a href="work/document-search/records/GR-0417.pdf#page=2">Signed page</a></p></article>
 <article><h3>Fix a data problem</h3><p>Identify incomplete requests before reporting. Check the saved account value before retrying an update.</p><p><a href="projects/workflow-intake-analysis.html#wf-005">SQL report and corrections</a> · <a href="projects/saas-integration-reliability-support-troubleshooting.html#replay-decision">Account recovery</a></p></article>
 <article><h3>Prepare a team to take over</h3><p>Give staff a repeatable way to check a catalog import. Make the support handoff clear when a test fails.</p><p><a href="#catalog-guide">Wholesale implementation</a> · <a href="irw/evidence.html#support-review">Handoff review</a></p></article>
@@ -95,7 +95,7 @@
 
     <section class="wrap project-proof" id="photo-curation" aria-labelledby="photo-curation-title">
       <h2 id="photo-curation-title">Protect a selection during a change</h2>
-      <p>I led development of Desktop Media Curation, a Windows app for organizing and comparing files. When a photo proves a lot number, keeping that evidence can matter more than picking the sharpest image.</p>
+      <p>I led development of Desktop Media Curation, a Windows app for organizing and comparing files. A reviewer can override the ranking to keep a readable lot number. Changing the sort order stops a pending edit until the reviewer confirms the file.</p>
       <p><a href="work/media-curation/#review-exercise">Choose between two images and check the export</a></p>
     </section>
     <section class="work-section wrap" id="work" aria-labelledby="work-heading">
@@ -109,9 +109,9 @@
         <div class="feature-copy">
           <div class="feature-topline"><span>01 / FEATURED CASE</span><span>Jira acceptance testing</span></div>
           <p class="case-name"><a href="irw/">Implementation Readiness Workspace</a></p>
-          <h3 id="featured-title">What kept the handoff from being ready</h3>
+          <h3 id="featured-title">When can support take over?</h3>
           <p class="feature-lead">I configured a service request workflow in Jira and documented the acceptance criteria in Confluence. When a test failed, I checked both ends of the issue link. The test had the dependency backward. I corrected the test and kept both results.</p>
-          <p>I kept <strong>Validation separate from Done</strong> and recorded passing retests alongside the original failures.</p>
+          <p>I kept <strong>Validation separate from Done</strong> and recorded passing retests alongside the original failures.</p><p>All ten Jira tests passed after two retests. In a separate handoff exercise, I recommended waiting until the team named a support owner and agreed on when to roll back. <a href="assets/documents/Support_Handoff_Review.pdf">Read the recommendation (PDF)</a></p>
           <div class="small-tags"><span>Requirements</span><span>Jira &amp; Confluence</span><span>UAT / retest</span><span>Support handoff</span></div>
           
         <div class="case-actions feature-actions">
@@ -142,12 +142,12 @@
             <a class="case-source" href="https://github.com/Tyler-Windes/workflow-intake-analysis-demo">View validation evidence on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <figure class="data-visual">
-            <p class="visual-kicker">Results for 30 requests</p>
+            <p class="visual-kicker">Original run · Results for 30 requests</p>
             <div class="data-rows">
               <div class="data-row"><span class="row-icon valid" aria-hidden="true">✓</span><span>Rules satisfied</span><strong>21</strong></div>
               <div class="data-row"><span class="row-icon review" aria-hidden="true">?</span><span>More context needed</span><strong>9</strong></div>
             </div>
-            <div class="unknown-note"><span>Unknown source value</span><span aria-hidden="true">→</span><strong>Review, not an invented fact</strong></div>
+            <div class="unknown-note"><span>After both corrections</span><strong>22 reportable · 8 held</strong></div>
           </figure>
           
         </article>
@@ -155,18 +155,18 @@
         <article class="case integration-case" aria-labelledby="integration-title">
           <div class="case-head"><span>03 / INTEGRATION RELIABILITY</span><span>Local API test run</span></div>
           <p class="case-name"><a href="projects/saas-integration-reliability-support-troubleshooting.html">Integration Reliability</a></p>
-          <h3 id="integration-title">A successful API call <em>isn't the finish line.</em></h3>
-          <p>I built and use a FastAPI and SQLite integration. To test whether a successful response was enough, I introduced a mismatch in the stored priority. The source called for High and the target showed Normal. I traced the difference and verified the correction against the source.</p>
+          <h3 id="integration-title">What did the account <em>actually save?</em></h3>
+          <p>I built a FastAPI and SQLite integration to test account updates. The API reported success for account 1002, but the saved priority was Normal instead of High. I traced the mismatch, corrected the field and checked the account again.</p>
           <div class="case-actions">
             <a class="case-primary" href="projects/saas-integration-reliability-support-troubleshooting.html#replay-decision">Inspect replay and field repair <span aria-hidden="true">→</span></a>
             <a class="case-source" href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting">View integration evidence on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <figure class="integration-visual">
-            <p class="visual-kicker">ONE FAILURE PATH FROM THE LOCAL TEST SET</p>
+            <p class="visual-kicker">SEPARATE DELIVERY FAILURE · ACCOUNT 1003</p>
             <div class="incident-events">
-              <span>503 error</span><span class="arrow" aria-hidden="true">→</span><span>3 attempts</span><span class="arrow" aria-hidden="true">→</span><span>Dead letter</span>
+              <span>Three 503 responses</span><span class="arrow" aria-hidden="true">→</span><span>Held for review</span><span class="arrow" aria-hidden="true">→</span><span>One successful replay</span>
             </div>
-            <div class="incident-end"><span>Linked replay after fault clearance</span><strong>3 matching final target records</strong></div>
+            <div class="incident-end"><span>Final check across all three accounts</span><strong>3 of 3 matched the source</strong></div>
             <figcaption>Illustration based on scenarios run against the local service. The suite reported 12/12 expected outcomes; no live SaaS or n8n execution is implied.</figcaption>
           </figure>
           
@@ -183,20 +183,20 @@
 
     <section class="wrap project-proof report" id="catalog-guide" aria-labelledby="catalog-title">
 <h2 id="catalog-title">Can staff run the next catalog update?</h2>
-<p>I built a fashion distributor’s website and trained staff to match prices, photos and listings by style number. We tested a small import and checked an item outside the batch. Staff handled the next seasonal catalog and individual changes independently.</p>
+<p>I built a fashion distributor’s website and trained staff to match prices, photos and listings by style number. We tested a small import and checked an item outside the batch. Staff handled the next seasonal update and individual changes independently.</p>
 <h3>Review the change before importing</h3>
 <p>In this example the approved list is S1, S2 and S3. The incoming file repeats S1, skips S2, leaves out the S3 photo and includes an unapproved S4. Stop the batch. Ask the catalog owner for a corrected file and confirm all prices use U.S. dollars.</p><div class="scroll" tabindex="0" role="region" aria-label="Corrected preview · apply one price change"><table class=""><caption>Corrected preview · apply one price change</caption><thead><tr><th scope="col">Style</th><th scope="col">Current</th><th scope="col">Approved</th><th scope="col">Photo check</th></tr></thead><tbody><tr><th scope="row">S1 · jacket</th><td>$34</td><td>$34</td><td>Keep navy jacket</td></tr><tr><th scope="row">S2 · shirt</th><td>$18</td><td>$19</td><td>Keep white shirt</td></tr><tr><th scope="row">S3 · skirt</th><td>$28</td><td>$28</td><td>Restore missing reference to plaid skirt</td></tr><tr><th scope="row">S9 · control</th><td>$25</td><td>No change</td><td>Outside import</td></tr></tbody></table></div>
-<h3>What if someone changes the price after the import?</h3>
+<h3>Should you restore the backup?</h3>
 <p>The approved batch moves the shirt from $18 to $19. Another merchandiser then updates it to $21. A full restore would erase their work.</p>
 <details><summary>Check the three versions before restoring</summary>
 <p>Compare S2 in the backup, the verified import and the current catalog. Restore $18 only while S2 still shows $19 at v9. If the version has advanced to v10, preserve the later edit and ask the catalog owner to check it, even when the price is still $19. Confirm that S9 still shows $25.</p>
 <p>Before signing off, have a staff member rerun the corrected import and show that no additional records changed. Keep the batch ID, the before and after values and the name of the person who verified the storefront.</p></details>
-<h3>Staff guide</h3>
+<details class="staff-checks"><summary>Staff guide · verify the import and prepare for recovery</summary>
 <ol><li>Save the current listings and images. Record the style number, price and image for an item outside the batch.</li>
 <li>Match each approved style once. Compare the actual photo and currency. A filename alone cannot establish that the image is right.</li>
 <li>Test a small batch. Only S2 should change from $18 to $19. Check its image, confirm the other styles and verify that the $25 control stayed unchanged.</li>
 <li>Stop if anything differs. Check the current record against the verified import. Restore only unchanged versions from the backup. Refer later edits to the catalog owner. Have staff preview the corrected file again and verify that nothing else would change.</li></ol>
-<p><strong>Before signing off</strong> · Record who checked the storefront, the time, which styles changed and the location of the saved copy. If S9 changes, stop even if S2 looks right.</p>
+<p><strong>Before signing off</strong> · Record who checked the storefront, the time, which styles changed and the location of the saved copy. If S9 changes, stop even if S2 looks right.</p></details>
 <p><a class="print-link" href="assets/documents/Catalog_Update_Guide.pdf">Open the one-page staff guide</a></p><p><a href="irw/evidence.html#failure-and-retest">See how I handled a failed acceptance test</a></p></section>
 <section class="experience-band" id="background" aria-labelledby="background-heading">
       <div class="wrap experience-grid">

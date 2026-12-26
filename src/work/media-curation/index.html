@@ -34,12 +34,12 @@
 <p class="reader-lead">For a receiving team, a clear lot number can matter more than a sharp crop. The example below uses two images to show how a reviewer can override a suggestion and check the original.</p>
 <section class="decision-proof" id="review-exercise" aria-labelledby="review-exercise-title">
 <h2 id="review-exercise-title">Choose what to keep and verify the original</h2>
-<p>A user selects a photo, then changes the sort order. If a different file moves into that row, the edit stops. The user can check the new selection before applying the change and can undo it afterward.</p>
+<p>Image A has sharper edges. Only Image B shows lot MAY-06. Choose B, change the sort and try to apply the edit. The index should keep A until you confirm B in its new position.</p>
 <details><summary>Which files can be grouped safely?</summary><p>Two copies with the same verified contents can share a review group. A sharp crop and a complete label may show the same subject but answer different questions. Keep both originals. For this receiving check, you need to read the lot number.</p></details>
-<p>The ranking favors A for sharpness. Only B shows lot MAY-06. Choose B, change the sort order, then try saving. The index should still point to A. Confirm the selection again, save B and verify the download. Undo returns the index to A. In this example, I scored the contrast between neighboring pixels in the same rectangle on each image. A wins on detail, but B preserves the lot number a buyer needs. The score here is separate from the desktop app’s ranking.</p>
-<div class="proof-images">
-<figure><a href="../../assets/project-evidence/sharp-crop.png"><img src="../../assets/project-evidence/sharp-crop.png" width="370" height="245" alt="Generated image of a sharp box label, with no visible lot number"></a><figcaption>Image A - suggested by the reference score</figcaption></figure>
-<figure><a href="../../assets/project-evidence/whole-label.png"><img src="../../assets/project-evidence/whole-label.png" width="370" height="245" alt="Separate generated label with the visible lot MAY-06"></a><figcaption>Image B - retains the evidence needed for review</figcaption></figure>
+<details><summary>How the reference score works</summary><p>I compared the contrast between neighboring pixels in the same rectangle on each image. A won on detail, but B preserves the lot number a buyer needs. This example uses a separate score from the desktop app.</p></details>
+<div class="proof-images" data-comparison>
+<figure data-file="sample-a"><a href="../../assets/project-evidence/sharp-crop.png"><img src="../../assets/project-evidence/sharp-crop.png" width="370" height="245" alt="Generated image of a sharp box label, with no visible lot number"></a><figcaption><strong>Image A</strong> · Sharper crop</figcaption></figure>
+<figure data-file="sample-b"><a href="../../assets/project-evidence/whole-label.png"><img src="../../assets/project-evidence/whole-label.png" width="370" height="245" alt="Separate generated label with the visible lot MAY-06"></a><figcaption><strong>Image B</strong> · Lot MAY-06 is visible</figcaption></figure>
 </div>
 <form data-exercise="media" hidden>
 <label>Working selection <select name="selection"><option value="sample-a">Image A</option><option value="sample-b">Image B</option></select></label>
@@ -47,11 +47,14 @@
 <button type="button" data-action="refresh">Confirm current selection</button>
 <button type="submit">Apply to the example index</button>
 <button type="button" data-action="undo" disabled>Undo last index change</button>
-<p data-indexed>Indexed item: Image A</p>
+<div class="selection-check" aria-live="polite" aria-atomic="true">
+  <div><strong data-pending></strong><span data-current-file></span></div>
+  <div><strong data-indexed>Indexed item: Image A</strong><span data-saved-file></span></div>
+</div>
 <button type="button" data-action="export">Verify and download indexed original (Image A)</button>
-<p role="status"></p>
+<p role="status">Select B and change the sort to test the safeguard. Both originals stay intact.</p>
 </form>
-<table><caption>Readable walkthrough when scripting is unavailable</caption><thead><tr><th scope="col">Step</th><th scope="col">Decision</th></tr></thead><tbody>
+<table><caption>How to verify the change without running the exercise</caption><thead><tr><th scope="col">Step</th><th scope="col">Decision</th></tr></thead><tbody>
 <tr><th scope="row">Review</th><td>The browser comparison suggests Image A. Select Image B for the visible lot.</td></tr>
 <tr><th scope="row">Protect</th><td>If the sort changes after selecting, confirm the intended selection in the new view before applying.</td></tr>
 <tr><th scope="row">Apply and undo</th><td>The example index changes to Image B. Undo restores Image A. The two image files stay unchanged.</td></tr>

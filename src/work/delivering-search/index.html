@@ -31,12 +31,25 @@
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Independent technical consulting · Delivered search workflow</p>
     <h1>Which record supports the count?</h1>
-<p class="lede-fact">A client asked for a bulk export. Watching the next step showed me that staff needed to verify individual records. I built a search that opens the original file from each result. When a known record went missing, I revised the indexing rules and tested the same query against the source.</p>
+<p class="lede-fact">A client asked for a bulk export. Watching the next step showed me that staff needed to verify individual records. I built a search that opens the original file from each result. The example below shows why that last step matters.</p>
 <section class="proof" id="signed-receipt"><h2>The supplier listed 120 cartons. The warehouse signed for 108.</h2>
 <p>The records below are examples. For PO-0427, the receiving team can verify 108 cartons on April 17. Leave the other 12 open. A supplier promise the next day adds nothing to the signed count.</p>
 <p><a href="../document-search/records/GR-0417.pdf#page=2">Open the signed count on page 2</a> · <a href="../document-search/#interactive-search">Search this order through April 17</a></p><div class="scroll" tabindex="0" role="region" aria-label="PO-0427 · cartons supported by signed receipts"><table class=""><caption>PO-0427 · cartons supported by signed receipts</caption><thead><tr><th scope="col">Cutoff</th><th scope="col">Signed to date</th><th scope="col">Newly supported</th><th scope="col">Still open</th></tr></thead><tbody><tr><th scope="row">April 17</th><td>108</td><td>108</td><td>12</td></tr><tr><th scope="row">April 18</th><td>108</td><td>0</td><td>12</td></tr><tr><th scope="row">April 21</th><td>120</td><td>12</td><td>0</td></tr></tbody></table></div>
-<p>Check previous inventory entries before posting. <a href="../receiving-evidence/#run-heading">Prepare a receiving note</a> or <a href="../document-search/records/GR-0421.pdf#page=1">check the second receipt</a>.</p>
+<p>Check the inventory history before posting the remaining 12. If someone already recorded the second receipt, leave the balance unchanged. <a href="../receiving-evidence/#run-heading">Prepare a receiving note</a> or <a href="../document-search/records/GR-0421.pdf#page=1">check the second receipt</a>.</p>
 <details><summary>Why I check the original record even when the totals match</summary><p>Suppose the inputs are A, B, C, D and E. The five extracted files are A, B, B, D and E. Checking counts would miss C. I compare the source IDs, set aside the duplicate and verify the missing result against its original. A table also needs its column types and source cells checked. A blank inserted in the wrong place can move a price into a quantity column.</p></details></section>
+    <h2>From a missed search to an acceptance test</h2>
+    <p>I asked users for records they knew were there but could not find. I treated those searches as acceptance tests for changes to classification and indexing. I checked each match against the original file before handing the search workflow over to staff. The tool remains in use.</p>
+    <h2>How users verify a result</h2>
+    <p>In a separate training session, I showed users how to check AI-assisted answers against the original record. When two answers conflicted, I added the example to the guide and coached a user to lead the next review.</p>
+    <h2>How the records pipeline works</h2>
+    <p>I built a Python and PowerShell pipeline for documents, spreadsheets and recordings. The format determines whether it uses a parser, optical character recognition, transcription or captioning. A shared index connects each result to its source so a reviewer can check the original.</p>
+    <div class="evidence-scroll" role="region" aria-label="Pipeline inputs and outputs" tabindex="0"><table><caption>Examples of source-linked inputs and outputs</caption><thead><tr><th scope="col">Input</th><th scope="col">Processing</th><th scope="col">Searchable output</th><th scope="col">Source locator</th></tr></thead><tbody>
+    <tr><th scope="row">Scanned PDF or image</th><td>OCR when text is unavailable</td><td>Extracted text</td><td>Original file and page where applicable</td></tr>
+    <tr><th scope="row">Email</th><td>Extract message content</td><td>Subject and body text</td><td>Original message and relevant passage</td></tr>
+    <tr><th scope="row">Spreadsheet</th><td>Parse structured values</td><td>Relevant fields and values</td><td>Source workbook and table context</td></tr>
+    <tr><th scope="row">Audio or video</th><td>Transcription, captioning or OCR on video frames</td><td>Text available for review</td><td>Original media file</td></tr>
+    </tbody></table></div>
+
 <section class="decision-proof" id="reference-exercise" aria-labelledby="reference-exercise-title">
 <h2 id="reference-exercise-title">A different order · compare a workbook, email and scan</h2>
 <p><strong>DEMO-702: 48 usable cartons verified, 12 unconfirmed.</strong> The lot or serial remains unknown. A purchase order and a promise do not establish what arrived.</p>
@@ -52,18 +65,6 @@
 <script type="module" src="../decision-exercises.js"></script>
 </section>
 
-    <h2>Turning examples into requirements</h2>
-    <p>I turned those examples into rules for classifying and indexing records, then checked revised searches against known source documents. I delivered that search workflow to users. The tool remains in use.</p>
-    <h2>Separate work on user training</h2>
-    <p>In separate workflow training, I taught end users to verify AI-assisted results against source records. After they ran workflows independently, I followed up to clarify confusing steps and help them interpret the outputs.</p>
-    <h2>How the records pipeline works</h2>
-    <p>I built the pipeline to extract and index content from scanned PDFs, images, email, spreadsheets, audio and video. I designed the rules a coordinating agent uses to select OCR, screen capture, captioning or a format-specific parser. Agents use the shared full-text index and source map to find related records across formats, trace each match to its original file and reuse verified content in downstream workflows.</p>
-    <div class="evidence-scroll" role="region" aria-label="Pipeline inputs and outputs" tabindex="0"><table><caption>Examples of source-linked inputs and outputs</caption><thead><tr><th scope="col">Input</th><th scope="col">Processing</th><th scope="col">Searchable output</th><th scope="col">Source locator</th></tr></thead><tbody>
-    <tr><th scope="row">Scanned PDF or image</th><td>OCR when text is unavailable</td><td>Extracted text</td><td>Original file and page where applicable</td></tr>
-    <tr><th scope="row">Email</th><td>Extract message content</td><td>Subject and body text</td><td>Original message and relevant passage</td></tr>
-    <tr><th scope="row">Spreadsheet</th><td>Parse structured values</td><td>Relevant fields and values</td><td>Source workbook and table context</td></tr>
-    <tr><th scope="row">Audio or video</th><td>Transcription, captioning or OCR on video frames</td><td>Text available for review</td><td>Original media file</td></tr>
-    </tbody></table></div>
     <p>The receiving example shows how another workflow can sort verified quantities from exceptions. The workflow writes no stock records.</p>
     <h2>Trace a receiving result</h2>
     <p>The public document-search uses seven receiving records created for this walkthrough. Try a query, compare a packing slip with the signed count and open the original source page. The walkthrough illustrates source checking with material created for public review.</p>

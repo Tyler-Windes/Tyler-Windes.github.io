@@ -431,3 +431,7 @@ em{font-family:var(--display);font-weight:400}
 }
 
 .mobile-balance{display:none}@media screen and (max-width:640px){.store-note .mobile-balance{display:block;font-weight:650}}
+
+#catalog-guide .staff-checks { margin: 1rem 0; padding: .85rem 1rem; border: 1px solid #bccfc6; border-radius: 4px; }
+#catalog-guide .staff-checks summary { color: #205c4f; font-weight: 700; cursor: pointer; }
+#catalog-guide .staff-checks summary:focus-visible { outline: 3px solid #205c4f; outline-offset: 3px; }

@@ -1581,3 +1581,16 @@ dd {
 }
 
 @media screen and (max-width:380px){h1#project-title.readiness-title{font-size:clamp(1.28rem,7vw,1.65rem);line-height:1.25;overflow-wrap:anywhere}}
+
+/* Keep the intended edit and saved result visible at the same time. */
+[data-comparison] figure { padding: .45rem; border: 2px solid transparent; border-radius: .35rem; }
+[data-comparison] figure.working-file { border-color: #266149; }
+[data-comparison] figure.working-file figcaption::after { content: " · Selected"; font-weight: 700; }
+[data-exercise="media"] .selection-check {
+  flex: 1 0 100%; display: grid; gap: .5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.selection-check > div { min-width: 0; background: #eef4f0; color: #123e30; padding: .75rem; border-radius: .25rem; }
+.selection-check span { display: block; margin-top: .2rem; overflow-wrap: anywhere; }
+[data-exercise="media"] button, [data-exercise="media"] label { max-width: 100%; white-space: normal; }
+[data-exercise="media"] :focus-visible { outline: 3px solid #16583c; outline-offset: 2px; }
