@@ -1,4 +1,4 @@
-import { candidates, assess, inventoryRecord, comparePosting } from './engine.js';
+import { candidates, assess, inventoryRecord, preparePosting } from './engine.js';
 const el = id => document.getElementById(id);
 let generation = 0;
 let current = null;
@@ -59,11 +59,9 @@ async function update() {
   if (step !== generation) return;
   const failedReads = subset.flatMap((source, i) => issues[i] ? [{id: source.id, reason: issues[i]}] : []);
   const evidence = assess(order, day, subset, failedReads);
-  const posted = comparePosting(evidence,active ? el("posted").value : '0');
+  const answer = preparePosting(evidence,active ? el("posted").value : '0');
+  const posted = answer.priorPosting;
   if (!active) posted.posted = null;
-  const answer = {...evidence,supportedBeforePriorPostings:evidence.postableOnDate,priorPosting:posted,
-    postableOnDate:posted.remaining};
-  if(posted.hold && !answer.decision.startsWith("review") && answer.open!==null)answer.decision="review_prior_posting";
   const record = inventoryRecord(answer);
   const post = record?.postableOnDate ?? 0;
   const action = post > 0
@@ -91,7 +89,7 @@ async function update() {
     : answer.open === null ? answer.received + ' confirmed received. Expected quantity unavailable. Review the balance.'
     : answer.surplus ? 'Review ' + answer.surplus + ' surplus cartons. ' + answer.received + ' received in total. Do not post the surplus or close this order.'
     : action
-      + answer.received + ' received in total. ' + answer.open + ' open.' + (answer.open === 0 ? ' Close after confirming prior postings.' : '');
+      + answer.received + ' received in total. ' + answer.open + ' open.' + (answer.open === 0 ? ' Match the inventory ledger to the receipts before closing.' : '');
   if (answer.damaged) el('result').textContent += ' ' + answer.damaged + ' damaged cartons tracked separately.';
   if (answer.duplicateReceipts.length) el('result').textContent += ' Identical reimport counted once.';
   subset.forEach((record, i) => {
@@ -113,7 +111,9 @@ async function update() {
   if (subset.length) {
     if(active && !posted.hold) el('result').textContent =
       evidence.verifiedOnDate+' signed · '+posted.posted+' posted · '+posted.remaining+' to add · '+answer.open+' still due. '+
-      (answer.open===0 ? 'Close once the balance is posted.' : 'Leave the order open.')+
+      (answer.open > 0 ? 'Leave the order open.' : posted.remaining > 0
+        ? 'Post only the remaining cartons for this receipt. Verify the ledger before closing.'
+        : 'Post nothing further. Verify the ledger before closing.')+
       (answer.damaged ? ' '+answer.damaged+' damaged cartons tracked separately.' : '')+
       (answer.duplicateReceipts.length ? ' Identical reimport counted once.' : '');
     if (active && posted.hold && answer.decision==='review_prior_posting')
@@ -128,9 +128,14 @@ async function update() {
       signedThrough:answer.regularReceived??answer.received, newlyEligible:derived?.postableOnDate??0,
       stillOpen:answer.open, decision:el('result').textContent,check:'Check for prior postings by order and signed receipt ID before entering inventory.'}};
     if (derived) {
-      const action = derived.action.replaceAll('_', ' ');
+      const action = ({
+        post_remaining_then_verify_ledger: 'post the balance and verify the ledger',
+        post_remaining_keep_open: 'post the verified balance and keep the order open',
+        verify_ledger_before_closure: 'verify the ledger before closing',
+        review_open_shortage: 'keep the shortage open'
+      })[derived.action] ?? derived.action.replaceAll('_', ' ');
       el('derived').textContent = 'Receiving lead · Check prior postings. Suggested action · ' + action + ' for ' + derived.order
-        + '. Verified on this date: ' + derived.receivedOnDate + ' cartons. Open: ' + (derived.remaining ?? 'unknown') + '.'
+        + '. Verified on this date: ' + derived.receivedOnDate + ' cartons. Still due from supplier: ' + (derived.remaining ?? 'unknown') + '.'
         + ' Eligible to post from this date: ' + derived.postableOnDate + '.';
     }
     el('download').hidden = false;

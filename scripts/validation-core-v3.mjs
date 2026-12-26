@@ -478,7 +478,7 @@ export function runPortableValidation() {
     'New internal links use the direct IRW route while the original legacy redirect remains available.');
 
     const prohibited = [], linkErrors = [];
-    const allowed = new Set(['https://tyler-windes.com/','https://credentials.databricks.com/5f205b4a-3830-44d0-9428-5dcc2a380d53','https://credentials.databricks.com/dab0ff85-c58d-41b9-bfcb-cb36a9a463dd',...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
+    const allowed = new Set(['https://tyler-windes.com/','https://credentials.databricks.com/5f205b4a-3830-44d0-9428-5dcc2a380d53','https://credentials.databricks.com/dab0ff85-c58d-41b9-bfcb-cb36a9a463dd',...REPOSITORIES, LINKEDIN, PROFILE, RUNBOOK_EXHIBIT, 'https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting/blob/2329e6a24319a693106433a159ff099f622eeb25/docs/SUPPORT_RUNBOOK.md#decide-whether-another-delivery-is-safe', 'https://tyler-windes.atlassian.net/wiki/external/ZTAyNWZlYmYyYTJiNGUwMzkyNGEyZWY4YmI3NGNhOTM', 'https://tyler-windes.atlassian.net/wiki/spaces/~7120203b004a0c07184b39860e66e497b78dd0/pages/426169',
       'https://credentials.databricks.com/964eacdb-df02-4f5e-9863-2e137986d860',
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/30431ed80038496e866ece0a11c52cd1',
       'https://cp.certmetrics.com/atlassian/en/public/verify/credential/cf108b7d839f4bcf8cba703acee104e9',

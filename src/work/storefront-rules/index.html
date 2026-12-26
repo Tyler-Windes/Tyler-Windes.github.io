@@ -80,7 +80,7 @@
 <p><a href="buyer.js">Inspect the allocation rules and tie breaks</a></p></section><h2>Matching a restriction to a variety</h2>
     <p>I tracked changes to rules and guidance from agriculture agencies in all 50 states. When a rule used a common name, scientific synonym or older classification, I matched it to the right catalog variety. I updated the product page to show restricted states and the cart to enforce the restriction by shipping ZIP. Shoppers could still see an item when its sale to their destination was blocked.</p>
     <h2>What I check after a rule changes</h2><p>These inputs demonstrate the rule. For a new order, verify current shipping guidance and resolve any uncertain plant name first.</p>
-<table><caption>Checkout test decisions by product and destination</caption><thead><tr><th scope="col">Case</th><th scope="col">Fixture outcome</th></tr></thead><tbody>
+<table><caption>Checkout test decisions by product and destination</caption><thead><tr><th scope="col">Case</th><th scope="col">Expected checkout result</th></tr></thead><tbody>
 <tr><th scope="row">Same product, two names</th><td>Prevent sale. Both names resolve to the restricted fixture at the same destination.</td></tr>
 <tr><th scope="row">Same product, different destination</th><td>Allow sale in the second test destination with no matching restriction.</td></tr>
 <tr><th scope="row">Rule changes</th><td>Update only the covered product and destination. Leave the unrelated product and destination decisions intact.</td></tr>

@@ -233,7 +233,7 @@ export function assess(order, asOf, records, unavailable = []) {
     : unverifiedExtra.length ? 'review_unverified_extra_receipt'
     : heldSurplus ? 'review_over_receipt'
     : open === null ? 'insufficient_receipt_evidence'
-    : surplus ? 'review_over_receipt' : open ? 'post_verified_count_leave_balance_open' : 'close';
+    : surplus ? 'review_over_receipt' : open ? 'receipt_partial' : 'receipt_complete';
   const blocked = decision.startsWith('review') || open === null;
   const row = (source,record) => {
     const {id,date,kind,quantity,locator,damaged,receipt,receiptDate,sha256} = record;
@@ -259,10 +259,14 @@ export function inventoryRecord(evidence) {
   const extraReceipts = evidence.sources.filter(source => ['held_surplus','unverified_extra_receipt'].includes(source.receiptDisposition));
   if (evidence.open === null && !unverifiedRevisions.length && !extraReceipts.length && !evidence.conflictingTotals) return null;
   const receipts = evidence.sources.filter(source => source.receiptDisposition === 'accepted');
-  const action = evidence.decision === 'close' ? 'close_shortage'
-    : evidence.decision === 'post_verified_count_leave_balance_open' ? 'review_open_shortage' : evidence.decision;
-  return {schema:'fictional_inventory_entry_v2', order:evidence.order, asOf:evidence.asOf, action,
-    receivedOnDate:evidence.verifiedOnDate, postableOnDate:evidence.postableOnDate,
+  // Signed quantities establish receipt. Only the inventory system can establish posting.
+  const action = ['receipt_complete','receipt_partial'].includes(evidence.decision)
+    ? 'review_prior_posting' : evidence.decision;
+  return {schema:'fictional_inventory_entry_v3', order:evidence.order, asOf:evidence.asOf, action,
+    receiptStatus:evidence.receiptStatus ?? evidence.decision,
+    previouslyPosted:evidence.priorPosting?.posted ?? null,
+    ledgerVerified:false, closureAuthorized:false,
+    receivedOnDate:evidence.verifiedOnDate, postableOnDate:evidence.priorPosting?.remaining ?? 0,
     totalVerifiedReceived:evidence.received, remaining:evidence.open, surplus:evidence.surplus,
     damaged:evidence.damaged, receiptSources:receipts.map(source => source.locator),
     disputedSources:evidence.sources.filter(source => source.receiptDisposition === 'disputed' || source.evidenceRead)
@@ -285,4 +289,21 @@ export function comparePosting(answer,raw){
   if(answer.decision.startsWith("review")||answer.open===null)
     return {posted:prior,remaining:0,hold:true};
   return {posted:prior,remaining:supported-prior,hold:false};
+}
+
+// Work from a fresh assessment so prior postings are subtracted exactly once.
+export function preparePosting(evidence, raw) {
+  if (evidence.priorPosting) throw new TypeError('Use an original receipt assessment.');
+  const priorPosting = comparePosting(evidence, raw);
+  const blocked = evidence.decision.startsWith('review') || evidence.open === null;
+  let decision = evidence.decision;
+  if (!blocked) {
+    if (priorPosting.hold) decision = 'review_prior_posting';
+    else if (priorPosting.remaining > 0)
+      decision = evidence.open > 0 ? 'post_remaining_keep_open' : 'post_remaining_then_verify_ledger';
+    else decision = evidence.open > 0 ? 'review_open_shortage' : 'verify_ledger_before_closure';
+  }
+  return {...evidence, receiptStatus:evidence.decision, decision,
+    supportedBeforePriorPostings:evidence.postableOnDate, priorPosting,
+    postableOnDate:priorPosting.remaining, ledgerVerified:false, closureAuthorized:false};
 }

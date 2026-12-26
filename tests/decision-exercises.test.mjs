@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash, webcrypto } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import {stockDecision,recordsDecision,mediaReview,verifiedOriginal} from '../src/work/decision-exercises.js';
-import { assess, candidates, inventoryRecord } from '../src/work/receiving-evidence/engine.js';
+import { assess, candidates, inventoryRecord, preparePosting } from '../src/work/receiving-evidence/engine.js';
 
 test('storefront eligibility stays separate from available stock and delivery', () => {
   assert.match(stockDecision('blocked',6,2,false), /restriction.*2 available/);
@@ -115,7 +115,7 @@ test('readable conflict and pre-issue cutoff preserve their existing decisions',
   assert.equal(inventoryRecord(readable).unverifiedRevisionSources,undefined);
   const beforeIssue=assess(order,'2026-05-17',conflict,['may-revision']);
   assert.equal(beforeIssue.received,60);
-  assert.equal(beforeIssue.decision,'close');
+  assert.equal(beforeIssue.decision,'receipt_complete');
   assert.equal(beforeIssue.postableOnDate,12);
   assert.equal(beforeIssue.sources.some(source=>source.locator===rev),false);
 });
@@ -128,7 +128,7 @@ test('same quantity revision, exact duplicate and distinct surplus retain separa
   assert.deepEqual(sameQty.duplicateReceipts,[]);
   const duplicate=assess(order,may18,candidates(order,may18,'all','duplicate'));
   assert.equal(duplicate.received,60);
-  assert.equal(duplicate.decision,'close');
+  assert.equal(duplicate.decision,'receipt_complete');
   assert.deepEqual(duplicate.duplicateReceipts,['GR-0513']);
   const surplus=assess(order,may18,candidates(order,may18,'all','surplus'));
   assert.equal(surplus.received,65);
@@ -144,7 +144,7 @@ test('three distributed static receiving exports match successful runtime record
     ['sample-may18-review.json',order,may18,'conflict'],
   ]) {
     const data=await readFile(new URL('../src/work/receiving-evidence/'+file,import.meta.url),'utf8');
-    const answer=assess(orderId,date,candidates(orderId,date,'all',scenario));
+    const answer=preparePosting(assess(orderId,date,candidates(orderId,date,'all',scenario)),'0');
     assert.equal(JSON.stringify({...answer,downstreamRecord:inventoryRecord(answer),exampleAssumption:'No cartons were previously posted from the selected receipt. Check actual prior postings before use.'},null,2)+'\n',data);
   }
 });
@@ -251,4 +251,51 @@ test('unknown postings, oversize forecasts and media history remain explicit', a
   const item=mediaReview();
   assert.equal(item.canUndo(),false); item.apply('sample-b');
   assert.equal(item.canUndo(),true); item.undo(); assert.equal(item.canUndo(),false);
+});
+
+test('A complete delivery still requires receipt-specific posting and ledger verification', () => {
+  const id='PO-0427', date='2026-04-21';
+  const evidence=assess(id,date,candidates(id,date,'all','standard'));
+  assert.equal(inventoryRecord(evidence).action,'review_prior_posting');
+  assert.equal(inventoryRecord(evidence).postableOnDate,0);
+  for (const [prior,additional,action] of [
+    ['0',12,'post_remaining_then_verify_ledger'],['5',7,'post_remaining_then_verify_ledger'],
+    ['12',0,'verify_ledger_before_closure'],['13',0,'review_prior_posting'],
+    ['',0,'review_prior_posting'],['1.5',0,'review_prior_posting'],['-1',0,'review_prior_posting']
+  ]) {
+    const result=preparePosting(evidence,prior), record=inventoryRecord(result);
+    assert.equal(record.receiptStatus,'receipt_complete');
+    assert.equal(record.action,action);
+    assert.equal(record.previouslyPosted,action==='review_prior_posting' ? null : Number(prior));
+    assert.equal(record.postableOnDate,additional);
+    assert.equal(record.remaining,0);
+    assert.equal(record.closureAuthorized,false);
+    assert.equal(record.ledgerVerified,false);
+    assert.throws(()=>preparePosting(result,prior),TypeError);
+  }
+});
+test('An incomplete delivery stays open even after all verified units have been posted', () => {
+  const id='PO-0427', date='2026-04-17';
+  const evidence=assess(id,date,candidates(id,date,'all','standard'));
+  for (const [prior,remaining,action] of [['0',108,'post_remaining_keep_open'],['108',0,'review_open_shortage']]) {
+    const record=inventoryRecord(preparePosting(evidence,prior));
+    assert.equal(record.action,action);
+    assert.equal(record.postableOnDate,remaining);
+    assert.equal(record.remaining,12);
+    assert.equal(record.closureAuthorized,false);
+  }
+  const later='2026-04-19';
+  const promise=assess(id,later,candidates(id,later,'all','standard'));
+  assert.equal(inventoryRecord(preparePosting(promise,'0')).postableOnDate,0);
+});
+test('Posting history cannot clear a disputed revision or surplus receipt', () => {
+  for (const scenario of ['conflict','surplus']) {
+    const evidence=assess(order,may18,candidates(order,may18,'all',scenario));
+    for(const raw of ['0','5','12','13','','1.5']) {
+      const rec=inventoryRecord(preparePosting(evidence,raw));
+      assert.equal(rec.action,evidence.decision);
+      assert.equal(rec.postableOnDate,0);
+      assert.equal(rec.closureAuthorized,false);
+    }
+  }
 });

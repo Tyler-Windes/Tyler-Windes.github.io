@@ -8,7 +8,7 @@
   "damaged": 0,
   "verifiedOnDate": 108,
   "postableOnDate": 108,
-  "decision": "post_verified_count_leave_balance_open",
+  "decision": "post_remaining_keep_open",
   "duplicateReceipts": [],
   "conflictingReceipts": [],
   "sources": [
@@ -31,11 +31,24 @@
     }
   ],
   "unavailable": [],
+  "receiptStatus": "receipt_partial",
+  "supportedBeforePriorPostings": 108,
+  "priorPosting": {
+    "posted": 0,
+    "remaining": 108,
+    "hold": false
+  },
+  "ledgerVerified": false,
+  "closureAuthorized": false,
   "downstreamRecord": {
-    "schema": "fictional_inventory_entry_v2",
+    "schema": "fictional_inventory_entry_v3",
     "order": "PO-0427",
     "asOf": "2026-04-17",
-    "action": "review_open_shortage",
+    "action": "post_remaining_keep_open",
+    "receiptStatus": "receipt_partial",
+    "previouslyPosted": 0,
+    "ledgerVerified": false,
+    "closureAuthorized": false,
     "receivedOnDate": 108,
     "postableOnDate": 108,
     "totalVerifiedReceived": 108,
