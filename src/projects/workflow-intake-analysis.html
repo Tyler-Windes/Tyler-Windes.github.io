@@ -49,7 +49,7 @@
         <p class="eyebrow">Python · SQL · Systems analysis</p>
         <h1 id="project-title">Intake rules and SQL reporting</h1><p class="case-evidence-jump"><a href="#wf-005">See the intake decision for WF-005</a></p><section class="decision-proof" id="wf-005" aria-labelledby="wf-005-title">
 <h2 id="wf-005-title">Why request 005 stayed out of the report</h2>
-<p>I built a Python and SQL workflow to check 30 service requests. Nine needed review. Assigning a team to one request fixed the ownership gap, but the request stayed out of the report until the missing information was supplied.</p>
+<p>My Python and SQL checks found 17 issues across nine of 30 service requests. I grouped the findings by request so the team could see which nine needed attention and which 21 were ready to report.</p>
 <table><caption>WF-005 (raw CSV row 6), across three runs of the same 30 example requests</caption><thead><tr><th scope="col">Change</th><th scope="col">WF-005 rule still open</th><th scope="col">Reportable</th><th scope="col">Review</th></tr></thead><tbody>
 <tr><th scope="row">Original: team empty, missing information true</th><td>OWNERSHIP-REQUIRED and BOOL-MISSING-INFO</td><td>21</td><td>9</td></tr>
 <tr><th scope="row">Assign Operations</th><td>BOOL-MISSING-INFO</td><td>21</td><td>9</td></tr>
@@ -79,7 +79,7 @@ ORDER BY input_row, source_locator;</code></pre></div><p>From the existing query
 <p><a href="../assets/project-evidence/intake-comparison.json">Compare the three runs and exact rule findings (JSON)</a> · <a href="#order-example">Check an independent forward-reference decision</a></p>
 </section>
 
-        <p class="hero-lead">I built a Python and SQL validator that checks each intake request against the rules for reporting. Assigning a team cleared one issue on WF-005. The request stayed in the review queue until the missing information was supplied.</p>
+        <p class="hero-lead">A single request can fail more than one check. I kept a separate list of findings so an analyst can see every correction a request needs while counting it only once in the backlog.</p>
         <aside class="featured-exhibit" aria-labelledby="order-example">
           <h2 id="order-example">Why the same rows gave different answers</h2>
           <p>In the order-validation fixture, WF-806 refers to WF-807 before that target appears. A batch-wide identity check sees both rows. A separate test checks that WF-911 and WF-910 pass validation in either order.</p>

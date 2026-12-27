@@ -43,8 +43,8 @@
     <section class="hero wrap" id="home" aria-labelledby="main-heading">
       <div class="hero-inner">
         <p class="overline"><span class="line-mark" aria-hidden="true"></span>Business Systems Analyst | ERP, SQL &amp; Workflow Automation</p>
-        <h1 id="main-heading">I turn operating rules into <em>systems people can use.</em></h1>
-        <p class="hero-intro">I lead business systems projects from requirements through rollout and training. I founded Amkha Seed and built the ERP we used to fulfill hundreds of Shopify orders a day at peak. For a consulting client, I built a search tool so staff could verify a record without exporting the entire collection.</p>
+        <h1 id="main-heading">I build business systems <em>for the people who use them.</em></h1>
+<p class="hero-intro">I lead business systems projects from requirements through rollout and training. I built a search tool that cut retrieval and verification from minutes to seconds across more than 140,000 files. I founded Amkha Seed and built the ERP we used to fulfill hundreds of Shopify orders a day at peak.</p>
 <div class="hero-availability">
           <span>Colorado · Denver-area and U.S.-remote roles</span>
           <a href="resume/">View résumé</a>
@@ -156,7 +156,7 @@
           <div class="case-head"><span>03 / INTEGRATION RELIABILITY</span><span>Local API test run</span></div>
           <p class="case-name"><a href="projects/saas-integration-reliability-support-troubleshooting.html">Integration Reliability</a></p>
           <h3 id="integration-title">What did the account <em>actually save?</em></h3>
-          <p>I built a FastAPI and SQLite integration to test account updates. The API reported success for account 1002, but the saved priority was Normal instead of High. I traced the mismatch, corrected the field and checked the account again.</p>
+          <p>I built a FastAPI and SQLite integration to test account updates. I deliberately changed the saved priority on account 1002 after a successful response. My reconciliation check caught Normal where the source called for High. I verified the correction against the saved account.</p>
           <div class="case-actions">
             <a class="case-primary" href="projects/saas-integration-reliability-support-troubleshooting.html#replay-decision">Inspect replay and field repair <span aria-hidden="true">→</span></a>
             <a class="case-source" href="https://github.com/Tyler-Windes/saas-integration-reliability-support-troubleshooting">View integration evidence on GitHub <span aria-hidden="true">↗</span></a>
@@ -183,7 +183,7 @@
 
     <section class="wrap project-proof report" id="catalog-guide" aria-labelledby="catalog-title">
 <h2 id="catalog-title">Can staff run the next catalog update?</h2>
-<p>I built a fashion distributor’s website and trained staff to match prices, photos and listings by style number. We tested a small import and checked an item outside the batch. Staff handled the next seasonal update and individual changes independently.</p>
+<p>I built a wholesale website and inventory system for three employees managing seasonal fashion lines from 10–15 suppliers and vendors. Suppliers checked their listings and stock before and during trade shows. I trained staff to match prices, quantities and photos by style number and verify the import against the storefront. An employee ran the next seasonal update independently and handled individual changes.</p>
 <h3>Review the change before importing</h3>
 <p>In this example the approved list is S1, S2 and S3. The incoming file repeats S1, skips S2, leaves out the S3 photo and includes an unapproved S4. Stop the batch. Ask the catalog owner for a corrected file and confirm all prices use U.S. dollars.</p><div class="scroll" tabindex="0" role="region" aria-label="Corrected preview · apply one price change"><table class=""><caption>Corrected preview · apply one price change</caption><thead><tr><th scope="col">Style</th><th scope="col">Current</th><th scope="col">Approved</th><th scope="col">Photo check</th></tr></thead><tbody><tr><th scope="row">S1 · jacket</th><td>$34</td><td>$34</td><td>Keep navy jacket</td></tr><tr><th scope="row">S2 · shirt</th><td>$18</td><td>$19</td><td>Keep white shirt</td></tr><tr><th scope="row">S3 · skirt</th><td>$28</td><td>$28</td><td>Restore missing reference to plaid skirt</td></tr><tr><th scope="row">S9 · control</th><td>$25</td><td>No change</td><td>Outside import</td></tr></tbody></table></div>
 <h3>Should you restore the backup?</h3>

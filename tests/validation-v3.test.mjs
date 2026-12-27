@@ -330,9 +330,9 @@ test('F-03 HTTP-backed missing-page assets and recovery', {
     check('F03_VIEWPORT', details.scroll <= details.client + 1, { client: details.client, scroll: details.scroll });
     const navigations = [];
     for (const [selector, path, heading, name] of [
-      ['.button-primary', '/index.html', 'I turn operating rules into', 'PRIMARY'],
+      ['.button-primary', '/index.html', 'I build business systems for the people who use them.', 'PRIMARY'],
       ['.button-secondary', '/projects/workflow-intake-analysis.html', 'Intake rules and SQL reporting', 'SECONDARY'],
-      ['.brand', '/index.html', 'I turn operating rules into', 'BRAND'],
+      ['.brand', '/index.html', 'I build business systems for the people who use them.', 'BRAND'],
     ]) {
       await navigate(url);
       const target = details.links.find(x => x.selector === selector).url;

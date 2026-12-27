@@ -107,7 +107,19 @@ test('new case pages distinguish operating work, illustrative examples and publi
   assert.match(storefront, /Prevent sale/);
   assert.match(storefront, /Allow sale/);
   const search = readFileSync(join(root, 'src/work/delivering-search/index.html'), 'utf8');
-  assert.match(search, /The tool remains in use/);
+  assert.match(search, /Independent project/);
+  assert.match(search, /more than 140,000 files/);
+  assert.match(search, /Five to seven people used it regularly/);
+  assert.match(search, /several minutes per record to seconds/);
+  assert.doesNotMatch(search, /consulting client|A client asked|handing the search workflow over to staff|The tool remains in use/i);
   assert.match(search, /seven receiving records created for this walkthrough/);
   assert.match(search, /href="\.\.\/document-search\/"/);
+});
+
+test('independent project, separate sample records and deliberately introduced drift',()=>{
+ const demo=read('work/document-search/index.html');
+ assert.doesNotMatch(demo,/people still use|client|remains in use/i);
+ assert.match(demo,/seven example records/);
+ assert.match(read('work/delivering-search/index.html'),/legacy and archived/);
+ for(const path of ['index.html','projects/saas-integration-reliability-support-troubleshooting.html']) assert.match(read(path),/deliberately changed the saved priority/);
 });

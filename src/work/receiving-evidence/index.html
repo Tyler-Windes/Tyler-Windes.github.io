@@ -14,7 +14,7 @@
 <main class="shell reader-document" id="main" tabindex="-1">
 <p><a href="../../">Portfolio home</a> · <a href="../delivering-search/">Delivered search case</a></p>
 <p class="case-attribution">Purchase-order decision · example records</p>
-<h1>How many cartons can we post?</h1><p>The packing slip lists 120 cartons. The dock signed for 108 on April 17. Check for prior entries before posting those units. The supplier’s April 18 promise adds nothing to inventory. A second signed receipt accounts for the remaining 12 on April 21. This example shows signed quantities. It cannot see your inventory ledger.</p>
+<h1>How many cartons can we post?</h1><p>The packing slip lists 120 cartons. The dock signed for 108 on April 17. Check for prior entries before posting those units. The supplier’s April 18 promise adds nothing to inventory. A second signed receipt accounts for the remaining 12 on April 21. Compare the signed quantities with the example ledger below to see whether inventory control has any work left.</p>
     <p class="lede-fact">I compared the purchase order and packing slip with the signed dock count. The receiving record shows which units were verified on each date and which still needed follow-up.</p>
 <p class="reader-lead">Compare what the signed receipts verify with what the supplier promised. Check whether a duplicate, a disputed revision or an extra receipt holds the example open.</p>
 <h2 id="run-heading">Compare two orders by receipt date</h2>
@@ -48,6 +48,54 @@
 <p>The evaluator uses reviewed values from the records created for this walkthrough. It checks that those exact files can be read before counting them.</p>
 <p><a href="../document-search/">Compare the signed receipt with the packing slip</a></p>
 <script type="module" src="app.js"></script>
+<section class="review-r32" id="check-posted"><h2>What did the ledger miss?</h2><p>The supplier delivered all 120 cartons on PO-0427. In this example the ledger has only 100 from GR-0417 and 5 from GR-0421. How much still needs review? Choose the date and adjust the posted counts.</p><div id="check-posted-fields" hidden><label>As of <select id="case-day"><option value="17">April 17</option><option value="18">April 18</option><option selected value="21">April 21</option></select></label>
+<label>Posted for GR-0417 <input id="case-posted1" type="number" min="0" max="108" value="100"></label>
+<label>Posted for GR-0421 <input id="case-posted2" type="number" min="0" max="12" value="5"></label>
+<label>Ledger evidence <select id="case-issue"><option value="clean">Complete for the selected date</option><option value="duplicate">Duplicate posting</option><option value="incomplete">Partial ledger</option><option value="dispute">Conflicting receipt revision</option></select></label><p id="case-result" role="status"></p></div><details><summary>Check the original example</summary><p>On April 21 the two signed receipts account for all 120 cartons. The first ledger gap is 8 and the second is 7. Inventory control still needs to reconcile 15. The supplier owes zero.</p></details><details><summary>Check the difference with SQL</summary><p>This fixed example has two postings for one receipt. I group postings by receipt before joining them to the signed quantities. A direct join would count the 108 cartons twice. The query also catches repeated event IDs and records that appear on just one side.</p><pre><code>-- SQLite 3. One self-contained, read-only example. No tables to create.
+-- GR-0417 and GR-0421 are signed example receipts. The ledger rows are illustrative.
+-- The April 18 promise and the packing slip are deliberately outside signed receipts.
+WITH
+receipts(receipt_id,qty) AS (VALUES (&#x27;GR-0417&#x27;,108),(&#x27;GR-0421&#x27;,12)),
+postings(event_id,receipt_id,qty) AS (
+  VALUES (&#x27;T1&#x27;,&#x27;GR-0417&#x27;,60),(&#x27;T2&#x27;,&#x27;GR-0417&#x27;,40),(&#x27;T3&#x27;,&#x27;GR-0421&#x27;,5)
+),
+receipt_totals AS (
+  SELECT receipt_id, COUNT(*) AS copies, SUM(qty) AS signed_qty,
+    SUM(CASE WHEN typeof(qty) &lt;&gt; &#x27;integer&#x27; OR qty &lt; 0 THEN 1 ELSE 0 END) AS bad
+  FROM receipts GROUP BY receipt_id
+),
+event_counts AS (
+  SELECT event_id, COUNT(*) AS copies FROM postings GROUP BY event_id
+),
+ledger_totals AS (
+  SELECT p.receipt_id, SUM(p.qty) AS posted_qty,
+    SUM(CASE WHEN e.copies &lt;&gt; 1 OR NULLIF(trim(p.event_id),&#x27;&#x27;) IS NULL
+      OR typeof(p.qty) &lt;&gt; &#x27;integer&#x27; OR p.qty &lt; 0 THEN 1 ELSE 0 END) AS bad
+  FROM postings AS p LEFT JOIN event_counts AS e ON p.event_id IS e.event_id
+  GROUP BY p.receipt_id
+),
+all_ids AS (
+  SELECT receipt_id FROM receipts UNION SELECT receipt_id FROM postings
+),
+joined AS (
+  SELECT k.receipt_id, r.signed_qty, COALESCE(l.posted_qty,0) AS posted_qty,
+    CASE
+      WHEN NULLIF(trim(k.receipt_id),&#x27;&#x27;) IS NULL THEN &#x27;Hold - missing receipt ID&#x27;
+      WHEN r.copies IS NULL THEN &#x27;Hold - no signed receipt&#x27;
+      WHEN r.copies &lt;&gt; 1 THEN &#x27;Hold - conflicting receipt&#x27;
+      WHEN r.bad &gt; 0 OR l.bad &gt; 0 THEN &#x27;Hold - check quantities and event IDs&#x27;
+      WHEN l.posted_qty &gt; r.signed_qty THEN &#x27;Hold - posted above signed count&#x27;
+      WHEN COALESCE(l.posted_qty,0) = r.signed_qty THEN &#x27;Matched&#x27;
+      ELSE &#x27;Reconcile&#x27;
+    END AS decision
+  FROM all_ids AS k
+  LEFT JOIN receipt_totals AS r ON k.receipt_id IS r.receipt_id
+  LEFT JOIN ledger_totals AS l ON k.receipt_id IS l.receipt_id
+)
+SELECT receipt_id, signed_qty, posted_qty,
+       CASE WHEN decision NOT LIKE &#x27;Hold%&#x27; THEN signed_qty - posted_qty END AS gap,
+       decision
+FROM joined ORDER BY receipt_id;</code></pre></details></section>
 </main>
 </body>
 </html>

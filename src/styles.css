@@ -1594,3 +1594,5 @@ dd {
 .selection-check span { display: block; margin-top: .2rem; overflow-wrap: anywhere; }
 [data-exercise="media"] button, [data-exercise="media"] label { max-width: 100%; white-space: normal; }
 [data-exercise="media"] :focus-visible { outline: 3px solid #16583c; outline-offset: 2px; }
+
+.review-r32{margin:2rem auto;padding:1rem;max-width:64rem;line-height:1.55}.review-r32 summary{cursor:pointer;font-weight:bold}.review-r32 label{display:block;margin:.75rem 0}.review-r32 input,.review-r32 select{max-width:100%;font:inherit;padding:.35rem}.review-r32 input[type=number]{width:6rem}.review-r32 details{margin:.75rem 0}.review-r32 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}.review-r32 [role=status]{white-space:pre-line;border-left:.25rem solid currentColor;padding-left:.8rem}

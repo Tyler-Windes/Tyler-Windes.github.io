@@ -31,7 +31,7 @@
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
     <p class="case-attribution">Amkha Seed LLC · Founder and store operator</p>
     <h1>What can the next customer buy?</h1>
-<p class="lede-fact">I built the ERP we used at Amkha Seed to manage purchasing, inventory and fulfillment. The system reserved stock for open orders before updating Shopify. When an order changed, I checked how much could go back on sale and followed the next purchase to verify the count.</p>
+<p class="lede-fact">I built the ERP we used at Amkha Seed to manage purchasing, inventory and fulfillment. At peak, we fulfilled hundreds of Shopify orders a day. The ERP reserved stock for open orders before updating availability. When an order changed, I checked how much could go back on sale and followed the next purchase to verify the count.</p>
 <p><a href="#reservations">Check an order change</a> · <a href="#purchasing">Plan a supplier purchase</a> · <a href="#checkout-and-stock">Check a destination</a></p>
 <section id="reservations" class="proof"><h2>Two units go back on sale</h2>
 <p>Eight units are on the shelf. Six are already promised. In this example the first customer reduces an order by two before picking. Only those two units become available again.</p>
@@ -93,6 +93,7 @@
 <h3>Match the payout to the bank deposit</h3><p>A customer pays $100 on Thursday, April 16. Friday’s payout deducts a $20 refund and $3 in fees. The expected settlement is $77 on Monday, April 20. If the bank posts $75 that day, keep the $2 difference open and check the payout detail before adjusting a transaction.</p></details>
 <p class="case-next"><a href="../delivering-search/">See how user examples shaped a delivered search tool</a></p>
 
-  </main>
+  <section class="review-r32" id="check-stock"><h2>Who can still ship after a short delivery?</h2><p>The $76 plan calls for 3 expedited A and 4 backup B on top of 2 free A. The shipment arrives one A short. Which customers need a call? Check all six orders below. Complete the most orders, choosing older ones first in a tie. Protecting order 6 gives it priority if it can be filled.</p><p>Orders 1 and 2 need two A each. Order 3 needs one A and one B. Orders 4 and 5 each need one B. Order 6 needs two A and one B.</p><div id="check-stock-fields" hidden><label>A received <input id="case-aQty" type="number" min="0" max="3" value="2"></label><label>B received <input id="case-bQty" type="number" min="0" max="4" value="4"></label><label><input type="checkbox" id="case-vip"> Protect order 6</label><p id="case-result" role="status"></p></div><details><summary>Check the original example</summary><p>With two A received and four B received, orders 1, 2, 4 and 5 can ship. Protecting order 6 displaces order 2. Four orders can still ship, but a different customer needs a call.</p></details></section>
+</main>
 </body>
 </html>

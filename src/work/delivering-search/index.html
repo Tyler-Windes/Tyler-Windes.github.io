@@ -29,16 +29,16 @@
   <header class="site-header"><div class="shell header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">TW</span> Tyler Windes</a></div></header>
   <main class="shell reader-document operating-case" id="main" tabindex="-1">
     <p><a href="../../">Portfolio home</a> · <a href="../../resume/">Résumé</a></p>
-    <p class="case-attribution">Independent technical consulting · Delivered search workflow</p>
-    <h1>Which record supports the count?</h1>
-<p class="lede-fact">A client asked for a bulk export. Watching the next step showed me that staff needed to verify individual records. I built a search that opens the original file from each result. The example below shows why that last step matters.</p>
+<p class="case-attribution">Independent project · Records search and source verification</p>
+    <h1>Find a record and verify it in seconds</h1>
+<p class="lede-fact">I built a full-text index of more than 140,000 files, including legacy and archived records. Five to seven people used it regularly, often several times a day during busy periods. Direct links to the originals cut retrieval and verification from several minutes per record to seconds.</p>
 <section class="proof" id="signed-receipt"><h2>The supplier listed 120 cartons. The warehouse signed for 108.</h2>
 <p>The records below are examples. For PO-0427, the receiving team can verify 108 cartons on April 17. Leave the other 12 open. A supplier promise the next day adds nothing to the signed count.</p>
 <p><a href="../document-search/records/GR-0417.pdf#page=2">Open the signed count on page 2</a> · <a href="../document-search/#interactive-search">Search this order through April 17</a></p><div class="scroll" tabindex="0" role="region" aria-label="PO-0427 · cartons supported by signed receipts"><table class=""><caption>PO-0427 · cartons supported by signed receipts</caption><thead><tr><th scope="col">Cutoff</th><th scope="col">Signed to date</th><th scope="col">Newly supported</th><th scope="col">Still open</th></tr></thead><tbody><tr><th scope="row">April 17</th><td>108</td><td>108</td><td>12</td></tr><tr><th scope="row">April 18</th><td>108</td><td>0</td><td>12</td></tr><tr><th scope="row">April 21</th><td>120</td><td>12</td><td>0</td></tr></tbody></table></div>
 <p>Check the inventory history before posting the remaining 12. If someone already recorded the second receipt, leave the balance unchanged. <a href="../receiving-evidence/#run-heading">Prepare a receiving note</a> or <a href="../document-search/records/GR-0421.pdf#page=1">check the second receipt</a>.</p>
 <details><summary>Why I check the original record even when the totals match</summary><p>Suppose the inputs are A, B, C, D and E. The five extracted files are A, B, B, D and E. Checking counts would miss C. I compare the source IDs, set aside the duplicate and verify the missing result against its original. A table also needs its column types and source cells checked. A blank inserted in the wrong place can move a price into a quantity column.</p></details></section>
     <h2>From a missed search to an acceptance test</h2>
-    <p>I asked users for records they knew were there but could not find. I treated those searches as acceptance tests for changes to classification and indexing. I checked each match against the original file before handing the search workflow over to staff. The tool remains in use.</p>
+<p>I asked users for records they knew were present but couldn’t find. I used those searches to test changes to the indexing rules, then opened each original to verify the match. I also matched outputs to source files to detect missing documents that duplicate results could hide.</p><p>The example below uses separate receiving records to show how the same source check works.</p>
     <h2>How users verify a result</h2>
     <p>In a separate training session, I showed users how to check AI-assisted answers against the original record. When two answers conflicted, I added the example to the guide and coached a user to lead the next review.</p>
     <h2>How the records pipeline works</h2>

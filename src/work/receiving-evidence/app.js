@@ -188,3 +188,19 @@ if (window.crypto?.subtle) {
   }
   update();
 }
+
+// Additional review of receipt quantities. Local decisions only.
+if(typeof document!=='undefined' && document.getElementById?.('check-posted-fields')){
+function qty(x,max){let s=String(x).trim();return /^(0|[1-9]\d*)$/.test(s)&&Number(s)<=max?Number(s):null}
+function receiving(date,x,y,entry){
+ const late=date==='21',a=qty(x,108),b=late?qty(y,12):0;
+ if(!['17','18','21'].includes(date)||a===null||b===null)return {stop:true,text:'Hold for review. Enter a whole posted count from zero through the signed amount for each receipt. Check any overposting against the ledger before continuing.'};
+ let due=late?0:12,signed=120-due;
+ if(entry!=='clean')return {stop:true,text:'Hold all proposed adjustments. '+({duplicate:'Receiving must match both entries to their original receipt IDs and identify any reversal.',incomplete:'The inventory lead needs a complete ledger extract as of this date.',dispute:'Receiving must resolve which signed revision controls before counting either copy.'}[entry]||'Confirm the record history.')+' A supplier promise adds no stock.'};
+ let gap=signed-a-b;
+ return {signed,due,gap,stop:false,text:signed+' signed  ·  '+(a+b)+' posted  ·  '+due+' still due from supplier\n'+(date==='18'?'The supplier promised 12 cartons. That adds zero to inventory.\n':'')+(gap?'Reconcile '+gap+' cartons. GR-0417 has '+(108-a)+' unmatched.'+(late?' GR-0421 has '+(12-b)+' unmatched.':'')+' Check the ledger for pending entries, reversals and unit differences before any adjustment.':'The signed and posted totals agree for the selected date. No new posting is indicated.')+'\n'+(due?'Purchasing should follow up on the missing 12 cartons.':gap?'The supplier delivered all 120. Inventory control still has an open reconciliation.':'The example balances. Verify the complete history before closing the case.')};
+}
+
+const elem=k=>document.getElementById('case-'+k),area=document.getElementById('check-posted-fields');function showCheck(){const date=elem('day').value;elem('posted2').disabled=date!=='21';elem('result').textContent=receiving(date,elem('posted1').value,elem('posted2').value,elem('issue').value).text;}
+area.addEventListener('input',showCheck);area.addEventListener('change',showCheck);showCheck();area.hidden=false;
+}

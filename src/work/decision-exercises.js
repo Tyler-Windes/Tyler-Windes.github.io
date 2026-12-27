@@ -216,3 +216,27 @@ if(typeof document!=="undefined"&&document.getElementById("revision-select")){
   document.getElementById("stock-movement").hidden=false;
   selection.addEventListener("change",render);render();
 }
+
+// Additional review of receipt quantities. Local decisions only.
+if(typeof document!=='undefined' && document.getElementById?.('check-stock-fields')){
+const demand=[[2,0],[2,0],[1,1],[0,1],[0,1],[2,1]];
+function qty(x,max){let s=String(x).trim();return /^(0|[1-9]\d*)$/.test(s)&&Number(s)<=max?Number(s):null}
+function purchase(x,y,protect){
+ const u=qty(x,3),v=qty(y,4);
+ if(u===null||v===null)return {stop:true,text:'Enter the actual receipt. A must be a whole number from 0 to 3 and B from 0 to 4.'};
+ let best=null;
+ for(let mask=0;mask<64;mask++){
+  let a=2+u,b=v,ship=[],wait=[];
+  demand.forEach(([ca,cb],i)=>{if(mask&(32>>i)){a-=ca;b-=cb;ship.push(i+1)}else wait.push(i+1)});
+  if(a<0||b<0)continue;
+  let score=(protect&&ship.includes(6)?1000:0)+ship.length*64+mask;
+  if(!best||score>best.score)best={score,ship,wait,a,b}
+ }
+ let base=protect?purchase(x,y,false):best, displaced=base.ship.filter(i=>!best.ship.includes(i));
+ best.text=(2+u)+' A and '+v+' B available  ·  '+best.ship.length+' complete orders\nCan cover '+(best.ship.join(', ')||'none')+'. Contact customers for '+(best.wait.join(', ')||'none')+'. Remaining stock is '+best.a+' A and '+best.b+' B.\n'+(protect?(best.ship.includes(6)?(displaced.length?'Protecting 6 displaces '+displaced.join(', ')+'. Get approval for the change in service priority.':'Order 6 is covered without displacing another order.'):'Order 6 needs 2 A and 1 B. The receipt cannot cover it.'):'Standard priority applies.')+'\n'+(u<3||v<4?'Purchasing should trace '+(3-u)+' missing A and '+(4-v)+' missing B with suppliers. ':'The planned receipt arrived in full. ')+'Confirm reservations with fulfillment before promising a date.';
+ return best
+}
+
+const elem=k=>document.getElementById('case-'+k),area=document.getElementById('check-stock-fields');function showCheck(){elem('result').textContent=purchase(elem('aQty').value,elem('bQty').value,elem('vip').checked).text;}
+area.addEventListener('input',showCheck);area.addEventListener('change',showCheck);showCheck();area.hidden=false;
+}
