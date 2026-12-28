@@ -47,9 +47,9 @@
         <a class="breadcrumb" href="../index.html#work">← Back to selected work</a>
         <p class="eyebrow">FastAPI and SQLite · Recovery and verification</p>
         <h1 id="project-title">SaaS Integration Reliability &amp; Support Troubleshooting</h1>
-        <p class="hero-lead">I built a FastAPI and SQLite integration and tested 12 scenarios. After one successful response, I deliberately changed the saved priority to Normal. My reconciliation check caught the difference. I verified that the corrected account matched the source priority of High.</p><details><summary>What if two updates carry the same event ID?</summary>
+        <p class="hero-lead">I built a FastAPI and SQLite integration and tested 12 scenarios. After a successful response, I deliberately changed the saved priority to Normal. My reconciliation check caught the mismatch. I verified the repair by reading the account again and comparing it with the source priority of High.</p><details><summary>What if two updates carry the same event ID?</summary>
 <p>An exact repeat needs no second write. I changed the account, version and support tier in separate tests while keeping the same event ID. All three went to review without a call to the receiving system. With an incomplete identity, the workflow keeps a separate receipt so support can trace the rejected input.</p><p>These checks extend the original 12 scenarios. The example runs locally with FastAPI and SQLite.</p></details>
-<p>Compare <a href="#retry-result">delivery recovery</a> with <a href="#reconciliation">stored-value verification</a>.</p>
+<p><strong>Before replaying an update, read the account.</strong> If the change is missing, <a href="#delivery-log">check whether it still applies</a>. If a newer change arrived, <a href="#newer-log">keep the newer value</a>. If the saved field is wrong, <a href="#value-log">verify the repair against the source</a>.</p>
         <section class="featured-exhibit" aria-labelledby="retry-result">
           <h2 id="retry-result">Recover the failed update and verify what the target stored</h2>
 <p><a href="#replay-decision">Recover a failed update</a> · <a href="#reconciliation">Verify the stored priority</a></p>
